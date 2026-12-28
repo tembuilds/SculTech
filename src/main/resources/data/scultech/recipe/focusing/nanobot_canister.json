@@ -1,0 +1,11 @@
+{
+  "type": "scultech:focusing",
+  "ingredients": [
+    { "ingredient": "scultech:nano_wafer", "count": 2 },
+    { "ingredient": "scultech:homing_chip", "count": 2 },
+    { "ingredient": "minecraft:shulker_shell", "count": 1 }
+  ],
+  "result": { "id": "scultech:nanobot_canister" },
+  "ticks": 750,
+  "energy_per_tick": 2000
+}

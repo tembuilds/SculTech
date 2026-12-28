@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:nanobot_canister", "minecraft:phantom_membrane", "minecraft:phantom_membrane"],
+  "result": { "id": "scultech:dust_form", "count": 1 }
+}

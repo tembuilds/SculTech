@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "#c:ingots/copper", "#c:bones"],
+  "result": { "id": "scultech:guide_book", "count": 1 }
+}

@@ -1,0 +1,19 @@
+{
+  "scultech.config.networkInterval": "Sculk Network: Interval",
+  "scultech.config.networkInterval.tooltip": "Ticks between transfers on a channel. Idle channels wait up to 40.",
+  "scultech.config.networkItems": "Sculk Network: Items",
+  "scultech.config.networkItems.tooltip": "Items per transfer, for each node and channel.",
+  "scultech.config.networkFluid": "Sculk Network: Fluid",
+  "scultech.config.networkFluid.tooltip": "mB of fluid or ichor per transfer, for each node and channel.",
+  "scultech.config.networkEnergy": "Sculk Network: Energy",
+  "scultech.config.networkEnergy.tooltip": "FE per tick, for each node and channel.",
+  "scultech.config.networkBudget": "Sculk Network: Work per Tick",
+  "scultech.config.networkBudget.tooltip": "Transfers all networks together may try per tick. Lower it if large networks slow the server down.",
+  "scultech.config.pipeItems": "Item Pipe: Items",
+  "scultech.config.pipeItems.tooltip": "Items an item pipe takes out of a block every 10 ticks.",
+  "scultech.config.pipeFluid": "Fluid Pipe: Fluid",
+  "scultech.config.pipeFluid.tooltip": "mB a fluid pipe takes out of a block every 10 ticks.",
+  "scultech.config.pipeEnergy": "Flux Conduit: Energy",
+  "scultech.config.pipeEnergy.tooltip": "FE a line of flux conduits moves per tick.",
+  "jei.scultech.ichor_bucket": "Right-click an Incubation Cradle or Ichor Tank that holds at least 1,000 mB of ichor with an empty bucket."
+}

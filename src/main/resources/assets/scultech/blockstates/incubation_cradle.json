@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,half=lower": { "model": "scultech:block/incubation_cradle_basin" },
+    "facing=north,half=upper": { "model": "scultech:block/incubation_cradle_glass" },
+    "facing=east,half=lower": { "model": "scultech:block/incubation_cradle_basin", "y": 90 },
+    "facing=east,half=upper": { "model": "scultech:block/incubation_cradle_glass", "y": 90 },
+    "facing=south,half=lower": { "model": "scultech:block/incubation_cradle_basin", "y": 180 },
+    "facing=south,half=upper": { "model": "scultech:block/incubation_cradle_glass", "y": 180 },
+    "facing=west,half=lower": { "model": "scultech:block/incubation_cradle_basin", "y": 270 },
+    "facing=west,half=upper": { "model": "scultech:block/incubation_cradle_glass", "y": 270 }
+  }
+}

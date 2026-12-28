@@ -1,0 +1,6 @@
+{
+  "model": {"type": "minecraft:composite", "models": [
+    {"type": "minecraft:model", "model": "scultech:block/die_press"},
+    {"type": "minecraft:model", "model": "scultech:block/die_press_ram_up"}
+  ]}
+}

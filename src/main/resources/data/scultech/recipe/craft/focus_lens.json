@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "#c:gems/diamond", "#c:gems/amethyst", "#c:gems/amethyst"],
+  "result": { "id": "scultech:focus_lens", "count": 1 }
+}

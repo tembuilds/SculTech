@@ -1,0 +1,184 @@
+{
+  "item.scultech.guide_book": "SculTech Guide",
+  "key.scultech.guide": "Open the guide (hold, over an item)",
+  "tooltip.scultech.guide": "Hold [%s] for the guide",
+
+  "guide.scultech.recipe": "Recipe",
+  "guide.scultech.recipes": "Recipes",
+
+  "guide.scultech.chapter.first_steps": "Getting Started",
+  "guide.scultech.chapter.keys": "Keybinds",
+  "guide.scultech.chapter.materials": "Materials",
+  "guide.scultech.chapter.machines": "Machines",
+  "guide.scultech.chapter.tech_suits": "Tech Suits",
+  "guide.scultech.chapter.rivet": "RIVET",
+  "guide.scultech.chapter.modules": "Modules",
+  "guide.scultech.chapter.starling": "STARLING",
+  "guide.scultech.chapter.symbiotes": "Symbiotes",
+  "guide.scultech.chapter.logistics": "Logistics",
+  "guide.scultech.chapter.creative": "Creative",
+  "guide.scultech.list.up": "Scroll up",
+  "guide.scultech.list.down": "Scroll down",
+
+  "guide.scultech.page.welcome": "Welcome",
+  "guide.scultech.page.welcome.text": "Build a powered suit, or grow a symbiote that lives in you. You can own both, but use only one at a time.\nPoint at any SculTech item in a menu and hold {guide} to open its page.",
+
+  "guide.scultech.page.choice": "Which first?",
+  "guide.scultech.page.choice.text": "- Rivet suit: needs metal, redstone and machines. Start with a Thermal Dynamo and a Die Press.\n- Symbiote: needs sculk and a trip to the deep dark, but no machines. Start by mining sculk with Silk Touch.\n# Switching\nYou cannot wear the suit while you host a symbiote, or bond while you wear the suit. Return the symbiote to a cradle, or the suit to a gantry, to switch.",
+
+  "guide.scultech.page.keys": "Keybinds",
+  "guide.scultech.page.keys.text": "- {form}, hold: suit on or off, symbiote out or in\n- {strike}: strike. STARLING: hold for the laser. SILT: hold for the dust stream\n- {move}: move. STARLING: jump start, hold to boost\n- {sneak} + {move}: sense with a symbiote, ability card of a tech suit\n- {upgrades}: what your symbiote can learn\nChange them in Options, Controls. They do not work in menus, where {guide} opens this book.",
+
+  "guide.scultech.page.thermal_dynamo": "Thermal Dynamo",
+  "guide.scultech.page.thermal_dynamo.text": "Add furnace fuel to make {dynamo} FE per tick. It powers every machine it touches. Use Flux Conduits to reach others.\n# Cooling\nPlace something cold against any side to get more from the same fuel. Only the coldest block counts.\n- Water: x1.5\n- Packed ice: x2\n- Blue ice: x3\nIt stops burning when it is full. Hoppers can fill it, and take empty buckets out from below.",
+
+  "guide.scultech.page.flux_conduit": "Flux Conduit",
+  "guide.scultech.page.flux_conduit.text": "Place conduits between a generator and a machine to carry energy. They connect to each other and to any block that gives or takes energy, also from other mods.\nThe wire glows while energy flows.\nSee \"Moving energy\" in Logistics for speed and settings.",
+
+  "guide.scultech.page.die_press": "Die Press",
+  "guide.scultech.page.die_press.text": "Power it, then insert:\n- Iron ingot: makes an Iron Plate\n- Layered Plate: makes a Composite Plate\n- Layered Cindersteel: makes a Cindersteel Plate\n- Layered Wafer: makes a Nano Wafer\nHoppers fill it from the top and sides and empty it from below. Without power it pauses and keeps its progress.",
+
+  "guide.scultech.page.symbiote_generator": "Generator",
+  "guide.scultech.page.symbiote_generator.text": "A symbiote runs in its wheel and makes energy.\n- Insert any grown symbiote. You get it back unchanged\n- Without ichor: {generator_idle} FE per tick\n- With ichor: {generator_fed} FE per tick. Uses {generator_ichor} mB per tick\n- Each upgrade it has learned adds {generator_bonus}% to that, up to {generator_most} FE per tick\nWhen its energy is full it stops and uses no ichor.\n# Connecting it\nEnergy leaves only through the marked face at the back. Put ichor into any other side by bucket, pipe or node.",
+  "guide.scultech.page.laser_focuser": "Laser Focuser",
+  "guide.scultech.page.laser_focuser.text": "Burns items together where its lasers meet.\n- Power it and insert the items\n- Hoppers and pipes fill it from the top and sides and empty it from below\n- Without power it pauses and keeps its progress\n# What it makes\n{made}",
+  "guide.scultech.page.core_drill": "Core Drill",
+  "guide.scultech.page.core_drill.text": "Brings up random ores. It works anywhere and breaks no blocks.\n- Uses {drill_cost} FE per tick\n- Brings up one ore every {drill_time} seconds\n- Take the ores out by hand, hopper, pipe or node\nIt pauses without power or room, and keeps its progress.\n# Chances\n{made}",
+  "guide.scultech.page.spawner_harvester": "Harvester",
+  "guide.scultech.page.spawner_harvester.text": "Sculk that grows around a monster spawner and draws ichor from it.\n- Right-click a spawner to attach it. The spawner stops making mobs\n- Makes {harvester_ichor} mB of ichor every {harvester_time} seconds, also while nobody is near\n- Holds {harvester_tank} mB and pauses when full\n# Getting the ichor out\nIt fills Ichor Tanks, pipes and machines that touch the spawner. Sculk Nodes work on it too.\n# With a Resonator\n- Right-click: shows how much ichor is inside\n- {sneak} and right-click: takes it off. The spawner makes mobs again\nIchor still inside turns into experience. An empty spawner gives nothing.",
+  "guide.scultech.page.ichor_geode": "Crystallarium",
+  "guide.scultech.page.ichor_geode.text": "The Ichor Crystallarium grows copies of a gem from ichor, without power.\n- Insert one gem. It is not used up, and you can take it out at any time\n- Add ichor by bucket, pipe or node\n- Hoppers, pipes and nodes take the copies and leave the gem\nWithout the gem it pauses. With another kind of gem you lose what has grown so far.\n# What a copy costs\n{made}",
+  "guide.scultech.page.fluid_tank": "Fluid Tank",
+  "guide.scultech.page.fluid_tank.text": "Holds {fluid_tank} mB of one fluid.\n- Fill and empty it by bucket, pipe or node. Bottles work for water\n- Look at it to see how much is inside\n- Break it and it keeps its contents",
+  "guide.scultech.page.ichor_tank": "Ichor Tank",
+  "guide.scultech.page.ichor_tank.text": "Holds {ichor_tank} mB of ichor and nothing else.\n- Fill and empty it by bucket, pipe or node\n- Look at it to see how much is inside\n- Break it and it keeps its contents\nPlace it between your cradles and a Symbiote Generator or Ichor Crystallarium as a store.",
+
+  "guide.scultech.page.plates": "Plates",
+  "guide.scultech.page.plates.text": "- Iron Plate: press an iron ingot. Iron plates from other mods work too\n- Layered Plate: craft it by hand\n- Composite Plate: press a Layered Plate",
+
+  "guide.scultech.page.parts": "Parts",
+  "guide.scultech.page.parts.text": "Craft these for machines and the suit. All but the coil need plates.\n- Copper Coil: for machines and most other parts\n- Servo: for the gantry, the suit and the Core Drill\n- Logic Board: for the Gantry Pad, machines, both suits and modules\n- Flux Core: for both suits, machines and the Reserve Cell",
+
+  "guide.scultech.page.gantry": "The gantry",
+  "guide.scultech.page.gantry.text": "Builds the suit, puts it on you and stores it. You need one Gantry Pad and two Gantry Arms.\n# Placing the arms\nPlace one arm left and one right of the pad, at the same height, with exactly one empty block in between. The front of the pad faces you when you place it.\nRight-click an arm in the wrong place to see where it belongs.\n# Power\nPower the pad. The arms take their energy from it.\n# The monitor\nRight-click the pad to open it. The hologram shows your suit: blue lines are missing parts, orange lines carry a module, violet ones on a STARLING.",
+
+  "guide.scultech.page.rivet_suit": "Building it",
+  "guide.scultech.page.rivet_suit.text": "- Craft the RIVET Core\n- Dock it: put it into the pad's screen, or sneak and right-click the pad with it\n- Add parts by hand or with a hopper\n- Stay off the pad while the arms weld\nThe arms weld one section after another while there are parts and power.\n# Parts per section\n{sections}",
+
+  "guide.scultech.page.dressing": "Dressing",
+  "guide.scultech.page.dressing.text": "Dock a finished suit and charge the pad to {dress} FE. Then do one of these:\n- Step onto the pad\n- Press \"Suit up\" in its screen\n- Stand on it and hold {form}\nYour armour moves to your inventory.\n# Taking it off\nHold {form} on the pad to hang the suit up. Hold it anywhere else and the suit folds into a pack on your back.\n# The pack\n- Hold {form}: it unfolds and dresses you again\n- Hold {form} on an empty pad: it hangs itself up\n- {sneak} and hold {form}: you get the suit as an item\nYou can wear armour with it, but not host a symbiote. If you die it drops with your items.\n# Paint\nDock the suit, open the pad's screen and click the tab with the colours. Set three colours, each by hand or by its code:\n- Primary: the plates\n- Secondary: shoulders and trim. STARLING: the frame\n- Lights: everything that glows, also in the dark\nPress Clear to take a colour off.",
+
+  "guide.scultech.page.energy": "Energy, heat",
+  "guide.scultech.page.energy.text": "The suit holds {suit} FE. Wearing it, using abilities and taking hits cost energy. Charge it on the pad, docked or worn, or near a Sculk Coil.\nAt zero you are slow, have no abilities and are protected much less.\n# Heat\nThe lance and the leap add heat. It cools by itself. At full heat both stop working for three seconds.\n# Weaknesses\n- Lightning: drains a quarter of the energy\n- Sonic boom: cuts the power for two seconds",
+
+  "guide.scultech.page.rivet_abilities": "Abilities",
+  "guide.scultech.page.rivet_abilities.text": "- {strike}, tap: arc lance. Hits at once, at long range\n- {strike}, hold and release: charged lance. Pierces everything in line and knocks it back\n- {move}, hold and release: servo leap. Hold longer to jump higher\n- {sneak} + {move}: locked until you fit an ability card: Ground Slam or Bulwark\n- Night vision: comes on by itself in the dark\n# While worn\n{stats_rivet}\nWithout energy only the drawbacks and part of the armour are left.",
+
+  "guide.scultech.page.modules": "Modules",
+  "guide.scultech.page.modules_starling": "For Flying Suits",
+  "guide.scultech.page.modules_starling.text": "These need a suit that flies.\n{modules}\nWith the Reflex Beacon nobody needs to press a key: a STARLING leaves its pad and a SILT deploys by itself, but not within half a minute after you sent it away.",
+  "guide.scultech.page.ability_cards": "Ability Cards",
+  "guide.scultech.page.ability_cards.text": "Each tech suit has one more ability. A lock on the ability bar shows that it is still missing.\n- Put a card into the suit like any module\n- Use it with {sneak} + {move}\n- Each card fits one suit. A suit takes one card at a time: swap it for another ability\n# What they do\n{modules}",
+  "guide.scultech.page.modules_both": "For All Suits",
+  "guide.scultech.page.modules_both.text": "These fit every suit. They stop when the suit has no power.\n{modules}\nThe Magnet Coil leaves alone what you threw away yourself, and what you have no room for.",
+  "guide.scultech.page.modules.text": "Dock a finished suit and open the pad's screen. Click the tab with the module and put them in: up to three into a Rivet, five into a STARLING, each only once. A SILT takes seven, at the Nanobot Fabricator. Swap them as often as you like, nothing is lost.\nCraft a Blank Module first. Every module is made from one.\n# What they do\n{modules}",
+
+  "guide.scultech.page.starling_parts": "STARLING parts",
+  "guide.scultech.page.starling_parts.text": "You need materials from the Nether, trial chambers and the deep dark.\n- Layered Cindersteel: craft it by hand\n- Cindersteel Plate: press Layered Cindersteel. All other parts but the chip need plates\n- Homing Chip: lets a section find you\n- Thruster: for arms, legs and back",
+  "guide.scultech.page.star_core": "The star core",
+  "guide.scultech.page.star_core.text": "- Star Core: made in a Laser Focuser. This takes a lot of energy\n- Cutter Emitter: the laser. The Laser Focuser needs one too",
+  "guide.scultech.page.starling_suit": "Building it",
+  "guide.scultech.page.starling_suit.text": "The STARLING flies to you, wherever you are, and lets you fly. Build it on the same gantry as the Rivet.\n- Craft the STARLING Core\n- Dock it: put it into the pad's screen, or sneak and right-click the pad with it\n- Add parts by hand or with a hopper\n- Stay off the pad while the arms weld\nEach section takes {weld} FE.\n# Parts per section\n{sections}",
+  "guide.scultech.page.calling": "Calling it",
+  "guide.scultech.page.calling.text": "# Link it\nYou can only call a STARLING you are linked with. Hang it on a gantry, open the pad and press \"Link\". You can also link the one you wear with {upgrades}.\n- Only you can call and wear it then\n- The link stays when you die or log out\n- See or remove it: {upgrades}. With a symbiote: {sneak} + {upgrades}\n# Put it on\nCharge the pad to {dress} FE and step onto it.\n# Call it\nHold {form} anywhere in the dimension of its pad. It cannot reach you in another one. The suit comes in eight parts, and each one protects you once it locks.\n- It costs {call} FE from the suit\n- You cannot attack until it is on\n- Hold {form} again to send the parts back\n# Take it off\nLand and hold {form}. It flies back to its pad, even from another dimension, but you cannot call it from there. Do it on another free pad, and that one is its new home.\n# Without a free pad\nThe suit stays with you, unseen. Until you hang it up you cannot use another suit or bond with a symbiote.\n- Hold {form}: you wear it again\n- Hold {form} on an empty pad: it hangs itself up\n- {sneak} and hold {form}: you get it as an item\n# Good to know\n- Taking it off the pad by hand removes the link\n- When you die, it flies home or stays with you",
+  "guide.scultech.page.flying": "Flying",
+  "guide.scultech.page.flying.text": "- Start: press {jump} twice, or press {move}. {move} also catches a fall\n- Hover: walk keys to move, {jump} to rise, {sneak} to sink\n- Fly: {sprint} and {forward}. You go where you look\n- Boost: hold {move}\n- Stop: land, or press {jump} twice\n# Speed and energy\n- Hover: {hover_speed} blocks per second, {hover_cost} FE per tick\n- Fly: {fly_speed} blocks per second, {fly_cost} FE per tick\n- Boost: {boost_speed} blocks per second, {boost_cost} FE per tick\n- Start with {move}: {launch_cost} FE\n# Low power\nAt {low_power}% the suit warns you. At {last_power}% it stops boosting. At zero you sink slowly and land unhurt.",
+  "guide.scultech.page.laser": "The laser",
+  "guide.scultech.page.laser.text": "Hold {strike}, on foot or in flight. It does not work while you boost.\n- Reaches {cutter_range} blocks and stops at the first creature or block\n- Sets its target on fire. Breaks no blocks without the Quarry Lens\n- {cutter_damage} damage every half second\n- {cutter_most} damage after {cutter_warm} seconds on the same target\n- {cutter_cost} FE per tick\n# Heat\nThe laser adds heat. At full heat the vents open, and it stays off for {cutter_vent} seconds. Let go in time to cool down. You can still fly.",
+  "guide.scultech.page.starling_stats": "Energy, stats",
+  "guide.scultech.page.starling_stats.text": "The suit holds {starling} FE. Wearing it uses {starling_worn} FE per tick. Flying, the laser and taking hits cost more.\nCharge it on the pad, docked or worn, or near a Sculk Coil. At home it charges only while someone is near.\n- Night vision: comes on by itself in the dark\n- No fall damage while it has power\n- {sneak} + {move}: locked until you fit an ability card: Sonic Burst or Stasis Pulse\n- Takes all modules made for flying suits or for every suit\n# While worn\n{stats_starling}\n# Weaknesses\n- Lightning: drains a quarter of the energy\n- Sonic boom: cuts the power for two seconds",
+
+  "guide.scultech.page.spore": "The spore",
+  "guide.scultech.page.spore.text": "Right-click sculk, sensors, shriekers and catalysts with the Biopsy Probe to pick them up without Silk Touch.\n# Getting a spore\n- Find a shrieker that generated in the deep dark\n- Make it shriek\n- Right-click it with the probe while it shrieks\nThis can still call a warden. Each shrieker gives one spore, then never summons again.\nSneak and right-click to pick the shrieker up as a block instead.\n# Spawners\nThe probe can cut monster spawners loose.\n- Right-click the spawner and press Start\n- A pulse runs along the sculk vein. Press Space or click while it is on the glowing node to cut a root\n- Cut every root and the spawner goes into your inventory, with its mob and all settings\nFail or close the screen, and the spawner is destroyed.",
+
+  "guide.scultech.page.living_parts": "Living parts",
+  "guide.scultech.page.living_parts.text": "Mine your first sculk with Silk Touch. No machines needed.\n- Sculk Fibre: smelt sculk. Makes nodes, the Resonator, membranes and Gene Vials\n- Resonant Membrane: makes the Biopsy Probe, all sculk machines and the Ichor Tank\nThe probe then picks up sculk without Silk Touch.",
+
+  "guide.scultech.page.cradle": "The cradle",
+  "guide.scultech.page.cradle.text": "Insert a spore and add {growth} mB of ichor to grow it, in four stages. The cradle holds {tank} mB.\n# Ichor\nIchor is liquid experience. To get it:\n- Kill things within {kill_range} blocks of the cradle. A zombie gives {kill} mB, stronger creatures give more. Cradles in reach share it\n- Sneak and right-click the cradle with an empty hand to pour in your own experience: {pour} mB per point\nUpgrades, the Symbiote Generator and the Ichor Crystallarium use ichor too. Wearing a symbiote does not.\n# Colour\nRight-click the cradle with a dye to change the glow.",
+
+  "guide.scultech.page.research": "Research",
+  "guide.scultech.page.research.text": "Research gives you DNA samples. A culture needs one to become a symbiote.\n- Put a Gene Vial into a Sculk Researcher\n- Click the strands to see their looks, abilities and stats\n- Press \"Research\"\n- Solve the dish: pick a part on the left, click the dish to place it, then press \"Pulse\"\n- Take the DNA sample out of the slot\nOne vial, one dish, one sample. Progress stays in the vial.\nEach sample makes one symbiote.",
+  "guide.scultech.page.dishes": "Solving dishes",
+  "guide.scultech.page.dishes.text": "Growth starts at the catalyst and spreads one cell each beat. Place organs to steer it, then press \"Pulse\".\nA pulse is free. The numbers show the beat on which each cell was reached. Red ones are wrong.\nStuck? \"Hint\" costs experience levels and shows one correct step. It stays visible.\n# Strands\n- Reaver: reach every claw on the same beat\n- Stalker: reach the prey in order, before any ear\n- Howler: reach every bell on the beat written on it\n- Brood: wake every host. Each corpse must be reached first by the host of its colour\n- Grappler: reach every anchor from the side with the arrow\n# Organs\nEach dish shows the ones it offers.\n- Bone, 1 marrow: blocks growth\n- Cyst, 2 marrow: growth reaches it one beat later\n- Throat, 3 marrow: sends growth to every cell in a straight line on the next beat. Press R or scroll to turn it\n# Controls\n- Left-click: place or remove\n- Right-click: remove",
+  "guide.scultech.page.waking": "Waking a strand",
+  "guide.scultech.page.waking.text": "A symbiote needs a strand: Reaver, Stalker, Howler, Brood or Grappler.\nPut a DNA sample into the slot under the glass. Its strand is awake while the sample is in there.\nYou can take the sample out at any time. Growth is kept.\nWhen the culture is grown, press \"Bond\", or click it to take it. Then the sample is used up. If the symbiote refuses you, you keep the sample.",
+
+  "guide.scultech.page.symbiote": "Living with it",
+  "guide.scultech.page.symbiote.text": "Once it is grown and a strand is awake, use the cradle:\n- Press \"Bond\": it lives in you\n- Click the symbiote in the tank: you get it as an item. Any empty cradle takes it back\nHold {form} to call it out or retract it. Using it is free.\nYour armour moves to your inventory while it is out. It protects you, makes you faster and softens falls.\n# Weaknesses\nFire and sonic booms hurt more while you wear it.",
+
+  "guide.scultech.page.reaver": "Reaver",
+  "guide.scultech.page.reaver.text": "Strong in close combat.\n- {strike}: lash. Cuts everything in a half circle in front of you\n- Feast: kill at close range to heal\n# Every symbiote\n- {move}, hold: tendril. Pulls you to a block, and you keep the speed when you let go. Pulls small creatures to you, and you to big ones\n- {sneak} + {move}: echo. Shows living things through walls\n# While worn\n{stats_reaver}",
+
+  "guide.scultech.page.stalker": "Stalker",
+  "guide.scultech.page.stalker.text": "Fast and silent.\n- {strike}: pounce. Leaps at your target, with double damage from behind\n- Cling: push against a wall to climb it, sneak to hold still\n- Your steps make no sound\n# Every symbiote\n- {move}, hold: tendril. Pulls you to a block, and you keep the speed when you let go. Pulls small creatures to you, and you to big ones\n- {sneak} + {move}: echo. Shows living things through walls\n# While worn\n{stats_stalker}",
+  "guide.scultech.page.howler": "Howler",
+  "guide.scultech.page.howler.text": "Fights from far away.\n- {strike}: blast. Takes a moment to charge, then hits everything in a straight line. It ignores armour, but walls stop it\n- The corners around your crosshair show when something is in range\n- Keen Ears: creatures that move nearby are outlined. Sneaking and standing still hide them\nKeep your distance: it is slow between shots.\n# Every symbiote\n- {move}, hold: tendril. Pulls you to a block, and you keep the speed when you let go. Pulls small creatures to you, and you to big ones\n- {sneak} + {move}: echo. Shows living things through walls\n# While worn\n{stats_howler}",
+  "guide.scultech.page.brood": "Brood",
+  "guide.scultech.page.brood.text": "Lets others fight for you.\n- {strike}: call. A creature climbs out of the ground, follows you and attacks what you hit and what hits you\n- Bloom: each kill lets all of them live longer\nThe display right of your hotbar shows their health and the seconds they have left.\nThey never harm you, your pets or your team. They drop nothing, and vanish when you retract the symbiote, die, log out or change dimension.\n# Every symbiote\n- {move}, hold: tendril. Pulls you to a block, and you keep the speed when you let go. Pulls small creatures to you, and you to big ones\n- {sneak} + {move}: echo. Shows living things through walls\n# While worn\n{stats_brood}",
+
+  "guide.scultech.page.grappler": "Grappler",
+  "guide.scultech.page.grappler.text": "Four tentacles that climb, wrestle and build.\n# Fighting\n- {strike}: strike\n- {strike}, hold: grab the creature you look at\n- {sneak} + {strike}: ground slam\n# Holding a creature\n- {strike}: slam it into the ground\n- {strike}, hold: throw it. Longer means farther\n- {sneak} + {strike}: set it down\nYou let go after a few seconds, or when something hits you hard. Bosses and very big creatures cannot be grabbed.\n# Moving\n- {jump}, twice quickly: the tentacles take hold. On the ground, at a wall or in the air\n- {jump}, twice quickly again: they let go\n- In Creative: hold {sneak} as well, or you fly\nThey never take hold by themselves. While they do:\n- Walk: they carry you and step over gaps\n- Walk into a wall to climb it. Move where you look, also along ceilings\n- {jump}: a normal jump, then they catch you again. On a wall, hold {forward} too, and you leap where you look\n- {sneak}: walk on your own feet\n# Building\nBreak, place and use blocks from {block_reach} blocks away. When a stack runs out, the next one of the same block comes from your inventory.\n# Every symbiote\n- {move}, hold: tendril. Pulls you to a block, and you keep the speed when you let go. Pulls small creatures to you, and you to big ones\n- {sneak} + {move}: echo. Shows living things through walls\n# While worn\n{stats_grappler}",
+
+  "guide.scultech.page.kin": "One of them",
+  "guide.scultech.page.kin.text": "While you host a symbiote, worn or hidden:\n- Wardens leave you alone\n- Shriekers do not darken your sight\n- Sculk sensors do not hear you",
+
+  "guide.scultech.page.upgrades": "Upgrades",
+  "guide.scultech.page.upgrades.text": "Press {upgrades} to see what your symbiote can learn. Choose an upgrade and press \"Learn\". Each one needs the one below it.\n# Ichor reserve\nUpgrades cost ichor from your symbiote's own reserve. Higher tiers cost more. To fill it:\n- Kill things while you wear the symbiote. A zombie gives {kill_worn} mB, and you keep the experience\n- Within {kill_range} blocks of a cradle with room, your symbiote and the cradle get half of the kill each, and no experience drops\n- Press \"Feed\" at a cradle. It gives {feed} mB\n# The last two\nYou can learn both, but only one works at a time. Switch whenever you like, for free.\n# Yours to keep\nReserve and upgrades stay with the symbiote through death, and when you let it go.",
+  "guide.scultech.chapter.upgrade_list": "All upgrades",
+  "guide.scultech.page.upgrades_shared": "Every strand",
+  "guide.scultech.page.upgrades_shared.text": "Any symbiote can learn these.\n{upgrades_shared}",
+  "guide.scultech.page.upgrades_reaver": "Reaver",
+  "guide.scultech.page.upgrades_reaver.text": "{upgrades_reaver}",
+  "guide.scultech.page.upgrades_stalker": "Stalker",
+  "guide.scultech.page.upgrades_stalker.text": "{upgrades_stalker}",
+  "guide.scultech.page.upgrades_howler": "Howler",
+  "guide.scultech.page.upgrades_howler.text": "{upgrades_howler}",
+  "guide.scultech.page.upgrades_brood": "Brood",
+  "guide.scultech.page.upgrades_brood.text": "{upgrades_brood}",
+  "guide.scultech.page.upgrades_grappler": "Grappler",
+  "guide.scultech.page.upgrades_grappler.text": "{upgrades_grappler}",
+
+  "guide.scultech.page.letting_go": "Letting go",
+  "guide.scultech.page.letting_go.text": "Go to an empty cradle, press \"Let go\" and stand still until it is done. It costs nothing, and the symbiote keeps its strand, colour and upgrades.\nBond again whenever you like, or click it in the tank to take it as an item. Now you can wear a suit.",
+
+  "guide.scultech.page.energy_network": "Moving energy",
+  "guide.scultech.page.energy_network.text": "Flux Conduits that touch form one network.\n- It moves up to {conduit} FE per tick\n- Machines get equal shares. What one cannot take goes to the others\n- It stores nothing, so breaking it loses nothing\n- It carries energy that is pushed into it, as a Thermal Dynamo does\n# Changing an end\nRight-click an end with the Resonator to make it take energy out of a block, or to turn it off.",
+
+  "guide.scultech.page.pipes": "Pipes",
+  "guide.scultech.page.pipes.text": "Place pipes between chests, tanks or machines to move items or fluid.\n- The first pipe you put onto a block empties it\n- All other blocks on the line are filled, in equal shares\nSo start at the full chest. Sneak to put a pipe onto a chest.\n# Changing an end\nRight-click it with the Resonator: in, out, off. Between two pipes this separates or joins them.\n# Speed\n{pipe_items} items or {pipe_fluid} mB, twice a second. A line carries one fluid at a time.",
+
+  "guide.scultech.page.sculk_network": "Sculk nodes",
+  "guide.scultech.page.sculk_network.text": "Right-click a chest, tank, battery or machine to attach a node to that side. Right-click the node with a Resonator to set it up.\nNodes on the same channel move things between them without pipes, at any distance in the same dimension.\n- Both ends must be loaded\n- Break the block, and the node drops\n- Dye changes its colour\n- It glows once it has work to do\n# Speed per node and channel\n- {node_items} items or {node_fluid} mB, twice a second\n- {node_energy} FE per tick\nThe node's screen shows its speed. Upgrades make it faster.",
+  "guide.scultech.page.sculk_coil": "Sculk Coil",
+  "guide.scultech.page.sculk_coil.text": "Charges everyone within {coil_range} blocks, without wires.\n# Setting it up\n- Attach a sculk node to a block with energy. Connect it to an energy channel on Extract\n- Right-click the coil and click that channel\nClick it again to disconnect. The coil needs no node of its own. Cables cannot feed it.\n# What it charges\nYour suit first, worn or folded up. Then everything else you carry that holds FE.\nIt gives up to {coil_rate} FE per tick, in equal shares. It takes only what it gives, and stops when all is full.\n# Its light\n- Bright and sparking: it charges\n- Dim blue: ready, nothing to charge\n- Red: disconnected, or no energy comes in. Right-click it to see why",
+  "guide.scultech.page.coil_upgrades": "Coil upgrades",
+  "guide.scultech.page.coil_upgrades.text": "Right-click a Sculk Coil and put one of them into its slot.\n- Infinite Range Upgrade: charges players at any distance in the coil's dimension\n- Dimensional Upgrade: charges players at any distance, in every dimension\nYou can take it out or swap it at any time. A broken coil drops it.\n# While you are away\nA connected coil with an upgrade keeps its own chunk loaded, and the chunks around it work too. Put its power source there, or keep that loaded in another way.",
+  "guide.scultech.page.node_upgrades": "Node upgrades",
+  "guide.scultech.page.node_upgrades.text": "Open a node with the Resonator and put an upgrade into its slot. It speeds up every channel of that node.\n- I: {tier1} times the speed\n- II: {tier2} times\n- III: {tier3} times\nThe faster of two linked nodes sets the speed, so one upgrade is enough for a pair.\nEach tier is made from the one before. A new upgrade gives the old one back, and a node that comes off drops its upgrade.",
+
+  "guide.scultech.page.resonator": "Resonator",
+  "guide.scultech.page.resonator.text": "The wrench for nodes, pipes and conduits.\nWhile you hold it, you see your channels: a line from node to node, and their names. Nobody else sees them.\n- Right-click a node: open its screen\n- Sneak and right-click a node: remove it\n- Right-click the end of a pipe or conduit: in, out, off\nOnly you and your team can use your nodes.",
+
+  "guide.scultech.page.channels": "Channels",
+  "guide.scultech.page.channels.text": "Press \"+ New\" to make a channel, and choose items, fluid, energy or ichor. All your nodes share the same channels.\nA node joins a channel only when you click Connect. Choose what it does there first:\n- Extract: takes out of its block\n- Insert: puts into its block\n- Both: does both, but only gives to Insert, or to Both with a higher priority\n- Disconnect: leaves the channel, keeps its filter\nExample: connect one chest on Extract and another on Insert.",
+
+  "guide.scultech.page.filters": "Filters, priority",
+  "guide.scultech.page.filters.text": "Nodes with a higher priority are served first. Equal ones share.\n# Filters\nClick a filter slot with an item, or shift-click one in your inventory. You keep the item. Click with an empty hand to clear.\n- Whitelist: moves only these\n- Blacklist: moves everything but these\n- Empty: moves everything\nFor fluids, use something that holds the fluid, like a bucket. If both nodes have a filter, both must allow it.",
+
+  "guide.scultech.page.ichor_fluid": "Moving ichor",
+  "guide.scultech.page.ichor_fluid.text": "- Right-click a cradle that holds enough ichor with an empty bucket to fill it\n- Right-click another cradle with the full bucket to empty it, or pour it out\n- Store it in an Ichor Tank\n- Move ichor with Fluid Pipes or ichor channels\nFluid channels never carry ichor.",
+
+  "guide.scultech.page.creative": "Creative",
+  "guide.scultech.page.creative.text": "These blocks never run out and cannot be crafted.\n- Creative Energy Source: place it against a machine, a pad or a conduit to fill it with energy\n- Creative Ichor Source: place it against a cradle to fill it with ichor"
+}

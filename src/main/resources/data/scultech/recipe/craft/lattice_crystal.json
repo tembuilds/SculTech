@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["AQA", "QDQ", "AEA"],
+  "key": { "A": "minecraft:amethyst_shard", "Q": "minecraft:quartz", "D": "minecraft:diamond", "E": "minecraft:echo_shard" },
+  "result": { "id": "scultech:lattice_crystal" }
+}

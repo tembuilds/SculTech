@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:thruster", "scultech:resonant_membrane", "minecraft:breeze_rod"],
+  "result": { "id": "scultech:sonic_burst", "count": 1 }
+}

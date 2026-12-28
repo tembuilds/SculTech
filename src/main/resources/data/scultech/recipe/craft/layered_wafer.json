@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" C ", "LYL"],
+  "key": { "C": "scultech:lattice_crystal", "L": "scultech:logic_board", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:layered_wafer", "count": 2 }
+}

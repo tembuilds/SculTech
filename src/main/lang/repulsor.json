@@ -1,0 +1,4 @@
+{
+  "scultech.config.repulsorRange": "Repulsor Range",
+  "scultech.config.repulsorRange.tooltip": "Range of the suit's hand repulsor, in blocks. Stops at unloaded chunks."
+}

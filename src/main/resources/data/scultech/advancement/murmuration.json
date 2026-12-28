@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:some_assembly_required",
+  "display": {
+    "icon": { "id": "scultech:starling_suit", "components": { "scultech:suit": { "kind": "starling", "sections": 8, "energy": 1600000 } } },
+    "title": { "translate": "advancements.scultech.murmuration.title" },
+    "description": { "translate": "advancements.scultech.murmuration.description" },
+    "frame": "challenge"
+  },
+  "criteria": { "murmuration": { "trigger": "minecraft:impossible" } },
+  "requirements": [["murmuration"]]
+}

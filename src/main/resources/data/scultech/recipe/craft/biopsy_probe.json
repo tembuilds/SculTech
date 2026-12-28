@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["  A", "CM ", "BC "],
+  "key": { "A": "#c:gems/amethyst", "C": "#c:ingots/copper", "M": "scultech:resonant_membrane", "B": "minecraft:glass_bottle" },
+  "result": { "id": "scultech:biopsy_probe", "count": 1 }
+}

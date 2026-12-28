@@ -1,0 +1,7 @@
+{
+  "type": "scultech:pressing",
+  "ingredient": "scultech:layered_plate",
+  "result": { "id": "scultech:composite_plate" },
+  "ticks": 100,
+  "energy_per_tick": 60
+}

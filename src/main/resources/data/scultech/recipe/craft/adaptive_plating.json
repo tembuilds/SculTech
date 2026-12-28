@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:nano_wafer", "scultech:nano_wafer", "scultech:cindersteel_plate", "scultech:cindersteel_plate"],
+  "result": { "id": "scultech:adaptive_plating", "count": 1 }
+}

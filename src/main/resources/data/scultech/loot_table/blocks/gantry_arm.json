@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [{ "type": "minecraft:item", "name": "scultech:gantry_arm", "condition": { "type": "minecraft:match_block", "blocks": "scultech:gantry_arm", "state": { "part": "0" } } }],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "scultech:blocks/gantry_arm"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["scultech:resonant_membrane", "scultech:resonant_membrane", "scultech:sculk_fibre", "scultech:sculk_fibre"],
+  "result": { "id": "scultech:node_upgrade_1", "count": 1 }
+}

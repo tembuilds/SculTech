@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" N ", "BXB"],
+  "key": { "N": "minecraft:netherite_scrap", "B": "minecraft:blaze_powder", "X": "scultech:composite_plate" },
+  "result": { "id": "scultech:layered_cindersteel", "count": 2 }
+}

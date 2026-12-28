@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:it_shrieked_back",
+  "display": {
+    "icon": { "id": "scultech:symbiote", "components": { "scultech:symbiote": { "genome": { "strain": "reaver" }, "ichor": 2000 } } },
+    "title": { "translate": "advancements.scultech.second_skin.title" },
+    "description": { "translate": "advancements.scultech.second_skin.description" },
+    "frame": "goal"
+  },
+  "criteria": { "second_skin": { "trigger": "scultech:bonded" } },
+  "requirements": [["second_skin"]]
+}

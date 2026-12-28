@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" C ", "CIC", " C "],
+  "key": { "C": "#c:ingots/copper", "I": "#c:ingots/iron" },
+  "result": { "id": "scultech:copper_coil", "count": 2 }
+}

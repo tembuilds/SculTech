@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [{ "type": "minecraft:item", "name": "scultech:symbiote_generator" }],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "scultech:blocks/symbiote_generator"
+}

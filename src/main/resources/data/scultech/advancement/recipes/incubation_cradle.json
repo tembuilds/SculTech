@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": ["scultech:symbiote_spore", "scultech:biopsy_probe", "minecraft:sculk_sensor"] }] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "scultech:craft/incubation_cradle" } }
+  },
+  "requirements": [["has_the_recipe", "has_material"]],
+  "rewards": { "recipes": ["scultech:craft/incubation_cradle"] }
+}

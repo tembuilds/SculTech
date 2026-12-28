@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,lit=false": {"model": "scultech:block/ichor_geode"},
+    "facing=east,lit=false": {"model": "scultech:block/ichor_geode", "y": 90},
+    "facing=south,lit=false": {"model": "scultech:block/ichor_geode", "y": 180},
+    "facing=west,lit=false": {"model": "scultech:block/ichor_geode", "y": 270},
+    "facing=north,lit=true": {"model": "scultech:block/ichor_geode_on"},
+    "facing=east,lit=true": {"model": "scultech:block/ichor_geode_on", "y": 90},
+    "facing=south,lit=true": {"model": "scultech:block/ichor_geode_on", "y": 180},
+    "facing=west,lit=true": {"model": "scultech:block/ichor_geode_on", "y": 270}
+  }
+}

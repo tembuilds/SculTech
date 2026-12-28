@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["SXS", "YLY", "DDD"],
+  "key": { "S": "scultech:servo", "X": "scultech:flux_core", "Y": "scultech:cindersteel_plate", "L": "scultech:logic_board", "D": "#c:gems/diamond" },
+  "result": { "id": "scultech:core_drill", "count": 1 }
+}

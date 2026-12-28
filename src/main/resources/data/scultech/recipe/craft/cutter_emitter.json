@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["DAD", " F ", " Y "],
+  "key": { "D": "#c:gems/diamond", "A": "minecraft:amethyst_block", "F": "scultech:flux_core", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:cutter_emitter", "count": 1 }
+}

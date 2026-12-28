@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [" M ", "KXK", "FPF"],
+  "key": { "M": "scultech:resonant_membrane", "K": "scultech:copper_coil", "X": "scultech:flux_core", "F": "scultech:sculk_fibre", "P": "#c:plates/iron" },
+  "result": { "id": "scultech:sculk_coil", "count": 1 }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:second_skin",
+  "display": {
+    "icon": { "id": "minecraft:iron_boots" },
+    "title": { "translate": "advancements.scultech.it_will_not_share.title" },
+    "description": { "translate": "advancements.scultech.it_will_not_share.description" },
+    "frame": "task", "hidden": true
+  },
+  "criteria": { "it_will_not_share": { "trigger": "scultech:refused" } },
+  "requirements": [["it_will_not_share"]]
+}

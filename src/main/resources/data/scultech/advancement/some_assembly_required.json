@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:root",
+  "display": {
+    "icon": { "id": "scultech:rivet_suit", "components": { "scultech:suit": { "sections": 3, "energy": 200000 } } },
+    "title": { "translate": "advancements.scultech.some_assembly_required.title" },
+    "description": { "translate": "advancements.scultech.some_assembly_required.description" },
+    "frame": "goal"
+  },
+  "criteria": { "some_assembly_required": { "trigger": "scultech:finished_suit" } },
+  "requirements": [["some_assembly_required"]]
+}

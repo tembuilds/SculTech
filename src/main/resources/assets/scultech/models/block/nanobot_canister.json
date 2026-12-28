@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "scultech:block/gantry_dark", "casing": "scultech:block/nanobot_casing", "nanobot_swarm": "scultech:block/nanobot_swarm", "nanobot_light_on": "scultech:block/nanobot_light_on"},
+  "elements": [
+    {"from": [6.9, 0, 6.9], "to": [9.1, 0.8, 9.1], "faces": {"west": {"texture": "#casing", "uv": [2.125, 3.75, 2.375, 3.875]}, "east": {"texture": "#casing", "uv": [2.125, 3.75, 2.375, 3.875]}, "down": {"texture": "#casing", "uv": [3.375, 3.75, 3.625, 4]}, "up": {"texture": "#casing", "uv": [3.375, 3.75, 3.625, 4]}, "north": {"texture": "#casing", "uv": [2.125, 3.75, 2.375, 3.875]}, "south": {"texture": "#casing", "uv": [2.125, 3.75, 2.375, 3.875]}}},
+    {"from": [7.1, 0.8, 7.1], "to": [8.9, 3.6, 8.9], "faces": {"west": {"texture": "#nanobot_swarm"}, "east": {"texture": "#nanobot_swarm"}, "north": {"texture": "#nanobot_swarm"}, "south": {"texture": "#nanobot_swarm"}}},
+    {"from": [6.9, 3.6, 6.9], "to": [9.1, 4.3, 9.1], "faces": {"west": {"texture": "#casing", "uv": [8.125, 5.625, 8.375, 5.75]}, "east": {"texture": "#casing", "uv": [8.125, 5.625, 8.375, 5.75]}, "down": {"texture": "#casing", "uv": [8.875, 5.625, 9.125, 5.875]}, "up": {"texture": "#casing", "uv": [8.875, 5.625, 9.125, 5.875]}, "north": {"texture": "#casing", "uv": [8.125, 5.625, 8.375, 5.75]}, "south": {"texture": "#casing", "uv": [8.125, 5.625, 8.375, 5.75]}}},
+    {"from": [7.5, 4.1, 7.5], "to": [8.5, 4.6, 8.5], "light_emission": 15, "faces": {"west": {"texture": "#nanobot_light_on"}, "east": {"texture": "#nanobot_light_on"}, "up": {"texture": "#nanobot_light_on"}, "north": {"texture": "#nanobot_light_on"}, "south": {"texture": "#nanobot_light_on"}}}
+  ]
+}

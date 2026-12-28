@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["CKC", "IFI", "CRC"],
+  "key": { "C": "#c:ingots/copper", "K": "scultech:copper_coil", "I": "#c:ingots/iron", "F": "#c:player_workstations/furnaces", "R": "#c:dusts/redstone" },
+  "result": { "id": "scultech:thermal_dynamo", "count": 1 }
+}

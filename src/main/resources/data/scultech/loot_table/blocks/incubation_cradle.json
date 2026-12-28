@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [{ "type": "minecraft:item", "name": "scultech:incubation_cradle", "condition": { "type": "minecraft:match_block", "blocks": "scultech:incubation_cradle", "state": { "half": "lower" } } }],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "scultech:blocks/incubation_cradle"
+}

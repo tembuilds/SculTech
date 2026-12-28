@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary
+*.nbt binary
+*.ogg binary
+src/generated/**/.cache/* text eol=lf
+src/generated/**/*.json text eol=lf

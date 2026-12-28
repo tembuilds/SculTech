@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:servo", "scultech:servo", "minecraft:anvil"],
+  "result": { "id": "scultech:ground_slam", "count": 1 }
+}

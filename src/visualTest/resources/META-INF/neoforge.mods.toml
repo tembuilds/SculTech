@@ -1,0 +1,13 @@
+license="Development only"
+
+[[mods]]
+modId="scultech_visualtest"
+version="1"
+displayName="SculTech visual test"
+
+[[dependencies.scultech_visualtest]]
+    modId="scultech"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="CLIENT"

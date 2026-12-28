@@ -1,0 +1,6 @@
+{
+  "model": {"type": "minecraft:composite", "models": [
+    {"type": "minecraft:model", "model": "scultech:block/symbiote_generator"},
+    {"type": "minecraft:model", "model": "scultech:block/symbiote_generator_wheel"}
+  ]}
+}

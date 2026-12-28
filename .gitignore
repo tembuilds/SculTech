@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.run/
+out/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+.vscode/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Folders the game runs in
+/run/
+/run-*/
+/logs/
+/repo/
+**/src/generated/**/.cache/
+
+# Local only: quotes Minecraft's code, which may not be redistributed
+/docs/api/
+# Local only: how parallel workspaces on one PC are split
+/docs/team/
+/team.sh

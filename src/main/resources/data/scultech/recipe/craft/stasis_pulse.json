@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:homing_chip", "minecraft:clock", "minecraft:amethyst_block"],
+  "result": { "id": "scultech:stasis_pulse", "count": 1 }
+}

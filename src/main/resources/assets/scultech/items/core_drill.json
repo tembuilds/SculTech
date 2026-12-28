@@ -1,0 +1,6 @@
+{
+  "model": {"type": "minecraft:composite", "models": [
+    {"type": "minecraft:model", "model": "scultech:block/core_drill"},
+    {"type": "minecraft:model", "model": "scultech:block/core_drill_bit"}
+  ]}
+}

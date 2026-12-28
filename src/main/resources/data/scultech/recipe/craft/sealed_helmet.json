@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:turtle_scute", "minecraft:turtle_scute"],
+  "result": { "id": "scultech:sealed_helmet", "count": 1 }
+}

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,lit=false": {"model": "scultech:block/laser_focuser"},
+    "facing=east,lit=false": {"model": "scultech:block/laser_focuser", "y": 90},
+    "facing=south,lit=false": {"model": "scultech:block/laser_focuser", "y": 180},
+    "facing=west,lit=false": {"model": "scultech:block/laser_focuser", "y": 270},
+    "facing=north,lit=true": {"model": "scultech:block/laser_focuser_on"},
+    "facing=east,lit=true": {"model": "scultech:block/laser_focuser_on", "y": 90},
+    "facing=south,lit=true": {"model": "scultech:block/laser_focuser_on", "y": 180},
+    "facing=west,lit=true": {"model": "scultech:block/laser_focuser_on", "y": 270}
+  }
+}

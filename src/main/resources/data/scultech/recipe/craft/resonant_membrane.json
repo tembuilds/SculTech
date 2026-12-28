@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" F ", "ASA", " F "],
+  "key": { "F": "scultech:sculk_fibre", "A": "#c:gems/amethyst", "S": "#c:slime_balls" },
+  "result": { "id": "scultech:resonant_membrane", "count": 1 }
+}

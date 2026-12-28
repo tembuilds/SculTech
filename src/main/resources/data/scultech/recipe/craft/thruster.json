@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["SWS", "R R", "Y Y"],
+  "key": { "S": "scultech:servo", "W": "#c:rods/breeze", "R": "#c:rods/blaze", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:thruster", "count": 2 }
+}

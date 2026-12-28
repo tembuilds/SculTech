@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["FMF", "MTM", "BUB"],
+  "key": { "F": "scultech:sculk_fibre", "M": "scultech:resonant_membrane", "T": "minecraft:sculk_catalyst", "B": "minecraft:bone_block", "U": "minecraft:cauldron" },
+  "result": { "id": "scultech:spawner_harvester" }
+}

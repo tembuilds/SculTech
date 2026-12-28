@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:copper_coil", "scultech:copper_coil", "#c:storage_blocks/iron"],
+  "result": { "id": "scultech:magnet_coil", "count": 1 }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "state=disconnected": {"model": "scultech:block/sculk_coil_disconnected"},
+    "state=idle": {"model": "scultech:block/sculk_coil_idle"},
+    "state=active": {"model": "scultech:block/sculk_coil_active"}
+  }
+}

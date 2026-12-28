@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["PSP", " K ", "XSX"],
+  "key": { "P": "#c:plates/iron", "S": "scultech:servo", "K": "minecraft:piston", "X": "scultech:composite_plate" },
+  "result": { "id": "scultech:gantry_arm", "count": 1 }
+}

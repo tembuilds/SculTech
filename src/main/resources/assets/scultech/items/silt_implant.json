@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model", "model": "scultech:item/silt_implant",
+    "tints": [{"type": "scultech:paint", "channel": "primary", "built": "#8995A0"}, {"type": "scultech:paint", "channel": "secondary", "built": "#262D33"},
+      {"type": "scultech:paint", "channel": "glow", "built": "#C8FF50"}]
+  }
+}

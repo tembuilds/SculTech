@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["BGB", "GMG", "BGB"],
+  "key": { "B": "minecraft:bone_block", "G": "#c:glass_blocks/cheap", "M": "scultech:resonant_membrane" },
+  "result": { "id": "scultech:ichor_tank", "count": 1 }
+}

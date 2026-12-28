@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:glass_bottle", "scultech:sculk_fibre", "#c:gems/amethyst"],
+  "result": { "id": "scultech:gene_vial", "count": 1 }
+}

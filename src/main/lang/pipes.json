@@ -1,0 +1,14 @@
+{
+  "block.scultech.item_pipe": "Item Pipe",
+  "block.scultech.fluid_pipe": "Fluid Pipe",
+  "message.scultech.pipe.item.in": "Fills %s",
+  "message.scultech.pipe.item.out": "Empties %s",
+  "message.scultech.pipe.fluid.in": "Fills %s",
+  "message.scultech.pipe.fluid.out": "Empties %s",
+  "message.scultech.pipe.energy.in": "Powers %s and accepts its output",
+  "message.scultech.pipe.energy.out": "Takes energy from %s",
+  "message.scultech.pipe.off": "Disconnected from %s",
+  "message.scultech.pipe.joined": "Pipes joined",
+  "message.scultech.pipe.split": "Pipes separated",
+  "message.scultech.pipe.nothing": "Nothing to connect here"
+}

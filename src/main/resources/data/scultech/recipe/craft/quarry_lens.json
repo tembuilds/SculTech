@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:cutter_emitter", "minecraft:diamond_pickaxe"],
+  "result": { "id": "scultech:quarry_lens", "count": 1 }
+}

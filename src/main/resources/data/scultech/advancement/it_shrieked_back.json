@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:root",
+  "display": {
+    "icon": { "id": "scultech:symbiote_spore" },
+    "title": { "translate": "advancements.scultech.it_shrieked_back.title" },
+    "description": { "translate": "advancements.scultech.it_shrieked_back.description" },
+    "frame": "task"
+  },
+  "criteria": { "it_shrieked_back": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "scultech:symbiote_spore" }] } } },
+  "requirements": [["it_shrieked_back"]]
+}

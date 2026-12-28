@@ -1,0 +1,11 @@
+{
+  "type": "scultech:focusing",
+  "ingredients": [
+    { "ingredient": "scultech:cindersteel_plate", "count": 4 },
+    { "ingredient": "scultech:flux_core", "count": 4 },
+    { "ingredient": "#c:nether_stars", "count": 1 }
+  ],
+  "result": { "id": "scultech:star_core" },
+  "ticks": 1500,
+  "energy_per_tick": 2000
+}

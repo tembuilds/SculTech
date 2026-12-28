@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:nanobot_canister", "scultech:homing_chip", "minecraft:armor_stand"],
+  "result": { "id": "scultech:mirror_swarm", "count": 1 }
+}

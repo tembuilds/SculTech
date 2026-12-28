@@ -1,0 +1,7 @@
+{
+  "type": "scultech:pressing",
+  "ingredient": "scultech:layered_wafer",
+  "result": { "id": "scultech:nano_wafer" },
+  "ticks": 400,
+  "energy_per_tick": 500
+}

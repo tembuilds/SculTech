@@ -1,0 +1,1 @@
+{ "model": { "type": "minecraft:model", "model": "scultech:item/symbiote_spore", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "scultech:glow" } ] } }

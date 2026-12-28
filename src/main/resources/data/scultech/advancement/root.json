@@ -1,0 +1,14 @@
+{
+  "display": {
+    "icon": { "id": "scultech:servo" },
+    "title": { "translate": "advancements.scultech.root.title" },
+    "description": { "translate": "advancements.scultech.root.description" },
+    "background": "scultech:gui/advancements/backgrounds/scultech",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "first_steps": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "#scultech:first_steps" }] } }
+  },
+  "requirements": [["first_steps"]]
+}

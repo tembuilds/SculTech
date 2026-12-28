@@ -1,0 +1,13 @@
+{
+  "model": {
+    "type": "minecraft:select", "property": "minecraft:component", "component": "scultech:strand",
+    "cases": [
+      { "when": "reaver", "model": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 16747039 } ] } },
+      { "when": "stalker", "model": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 2744299 } ] } },
+      { "when": "grappler", "model": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 16740256 } ] } },
+      { "when": "howler", "model": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 11562239 } ] } },
+      { "when": "brood", "model": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 10215484 } ] } }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "scultech:item/dna_sample", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 16777215 } ] }
+  }
+}

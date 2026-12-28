@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:lightning_rod", "scultech:copper_coil", "scultech:copper_coil"],
+  "result": { "id": "scultech:shock_plating", "count": 1 }
+}

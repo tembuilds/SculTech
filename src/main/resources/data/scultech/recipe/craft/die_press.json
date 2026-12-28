@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["IPI", "KBK", "IRI"],
+  "key": { "I": "#c:ingots/iron", "P": "minecraft:piston", "K": "scultech:copper_coil", "B": "#c:storage_blocks/iron", "R": "#c:dusts/redstone" },
+  "result": { "id": "scultech:die_press", "count": 1 }
+}

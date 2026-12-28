@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["SLS", "XBX"],
+  "key": { "S": "scultech:servo", "L": "scultech:logic_board", "X": "scultech:composite_plate", "B": "#c:storage_blocks/redstone" },
+  "result": { "id": "scultech:gantry_pad", "count": 1 }
+}

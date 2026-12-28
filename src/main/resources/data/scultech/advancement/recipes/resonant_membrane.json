@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "scultech:sculk_fibre" }] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "scultech:craft/resonant_membrane" } }
+  },
+  "requirements": [["has_the_recipe", "has_material"]],
+  "rewards": { "recipes": ["scultech:craft/resonant_membrane"] }
+}

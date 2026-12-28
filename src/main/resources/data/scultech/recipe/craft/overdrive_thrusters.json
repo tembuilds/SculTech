@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:thruster", "scultech:thruster", "#c:rods/breeze", "#c:rods/breeze"],
+  "result": { "id": "scultech:overdrive_thrusters", "count": 1 }
+}

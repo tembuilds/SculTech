@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "SCULTECH_SCENE",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": { "class": "dev/scultech/client/render/FormPoses", "field": "SCENE" }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["GMG", "BSB", "KUK"],
+  "key": { "G": "#c:glass_blocks/cheap", "M": "scultech:resonant_membrane", "B": "minecraft:bone_block", "S": "minecraft:sculk_sensor", "K": "scultech:copper_coil", "U": "minecraft:cauldron" },
+  "result": { "id": "scultech:incubation_cradle", "count": 1 }
+}

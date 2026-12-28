@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:armor_stand",
+    "minecraft:mannequin",
+    "minecraft:shulker",
+    "minecraft:warden",
+    "minecraft:elder_guardian",
+    "minecraft:ender_dragon",
+    "minecraft:wither"
+  ]
+}

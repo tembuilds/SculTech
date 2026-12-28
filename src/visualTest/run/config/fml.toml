@@ -1,0 +1,4 @@
+# No early loading window: it has its own size settings.
+earlyWindowControl = false
+# No update check over the internet.
+versionCheck = false

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" K ", "RPR", " C "],
+  "key": { "K": "scultech:copper_coil", "R": "#c:dusts/redstone", "P": "#c:plates/iron", "C": "#c:ingots/copper" },
+  "result": { "id": "scultech:servo", "count": 2 }
+}

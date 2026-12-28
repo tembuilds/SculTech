@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:nanobot_canister", "minecraft:totem_of_undying"],
+  "result": { "id": "scultech:reconstruction", "count": 1 }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["scultech:node_upgrade_1", "scultech:resonant_membrane", "scultech:resonant_membrane", "#c:ingots/gold", "#c:ingots/gold"],
+  "result": { "id": "scultech:node_upgrade_2", "count": 1 }
+}

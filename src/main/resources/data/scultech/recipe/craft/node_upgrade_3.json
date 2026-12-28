@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["scultech:node_upgrade_2", "minecraft:echo_shard", "#c:gems/diamond"],
+  "result": { "id": "scultech:node_upgrade_3", "count": 1 }
+}

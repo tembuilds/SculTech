@@ -1,0 +1,6 @@
+{
+  "model": {"type": "minecraft:composite", "models": [
+    {"type": "minecraft:model", "model": "scultech:block/fluid_tank"},
+    {"type": "minecraft:special", "base": "scultech:block/fluid_tank", "model": {"type": "scultech:tank"}}
+  ]}
+}

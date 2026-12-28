@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "minecraft:echo_shard" }] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "scultech:craft/lattice_crystal" } }
+  },
+  "requirements": [["has_the_recipe", "has_material"]],
+  "rewards": { "recipes": ["scultech:craft/lattice_crystal"] }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:compass", "minecraft:nautilus_shell", "scultech:servo"],
+  "result": { "id": "scultech:gyro_frame", "count": 1 }
+}

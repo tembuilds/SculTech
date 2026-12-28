@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "scultech:block/gantry_iron", "casing": "scultech:block/machine_casing"},
+  "elements": [
+    {"from": [7, 8, 7], "to": [9, 12, 9], "faces": {"west": {"texture": "#casing", "uv": [12.875, 8.5, 13.125, 9]}, "east": {"texture": "#casing", "uv": [12.875, 8.5, 13.125, 9]}, "north": {"texture": "#casing", "uv": [12.875, 8.5, 13.125, 9]}, "south": {"texture": "#casing", "uv": [12.875, 8.5, 13.125, 9]}}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [" E ", "LPL", " K "],
+  "key": { "E": "minecraft:echo_shard", "L": "scultech:logic_board", "P": "#c:ender_pearls", "K": "scultech:copper_coil" },
+  "result": { "id": "scultech:homing_chip", "count": 2 }
+}

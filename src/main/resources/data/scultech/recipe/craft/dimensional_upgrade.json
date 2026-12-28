@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["YNY", "SUS", "YIY"],
+  "key": { "Y": "scultech:cindersteel_plate", "N": "#c:nether_stars", "S": "minecraft:shulker_shell", "U": "scultech:infinite_range_upgrade", "I": "#c:ingots/netherite" },
+  "result": { "id": "scultech:dimensional_upgrade", "count": 1 }
+}

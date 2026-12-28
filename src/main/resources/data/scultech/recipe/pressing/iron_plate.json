@@ -1,0 +1,7 @@
+{
+  "type": "scultech:pressing",
+  "ingredient": "#c:ingots/iron",
+  "result": { "id": "scultech:iron_plate" },
+  "ticks": 60,
+  "energy_per_tick": 40
+}

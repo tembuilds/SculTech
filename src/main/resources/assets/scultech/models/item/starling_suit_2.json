@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "scultech:item/starling_suit_2", "layer1": "scultech:item/starling_suit_2_paint", "layer2": "scultech:item/starling_suit_2_trim", "layer3": "scultech:item/starling_suit_2_lamp"}
+}

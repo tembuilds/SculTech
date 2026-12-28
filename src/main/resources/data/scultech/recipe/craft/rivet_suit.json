@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["GLG", "XFX", "GDG"],
+  "key": { "G": "#c:ingots/gold", "L": "scultech:logic_board", "X": "scultech:composite_plate", "F": "scultech:flux_core", "D": "#c:gems/diamond" },
+  "result": { "id": "scultech:rivet_suit", "count": 1 }
+}

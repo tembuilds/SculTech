@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["GEG", "LSL", "G G"],
+  "key": { "G": "#c:ingots/gold", "E": "scultech:cutter_emitter", "L": "scultech:logic_board", "S": "scultech:star_core" },
+  "result": { "id": "scultech:starling_suit", "count": 1 }
+}

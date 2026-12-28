@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["P", "B", "C"],
+  "key": { "P": "#c:plates/iron", "B": "#c:bricks/normal", "C": "#c:ingots/copper" },
+  "result": { "id": "scultech:layered_plate", "count": 1 }
+}

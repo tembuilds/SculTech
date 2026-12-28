@@ -1,0 +1,33 @@
+{
+  "message.scultech.starling_linked": "STARLING linked. Hold %s anywhere to call it.",
+  "message.scultech.starling_unlinked": "STARLING link removed.",
+  "message.scultech.starling_no_link": "You have no link with a STARLING. Link one at its Gantry Pad.",
+  "message.scultech.starling_link_at_pad": "Link it at a Gantry Pad.",
+  "message.scultech.starling_link_hint": "Not linked yet. Press %s to link this STARLING.",
+
+  "gui.scultech.gantry.link": "Link",
+  "gui.scultech.gantry.link.mine": "Linked to you",
+  "gui.scultech.gantry.link.other": "Linked to another player",
+  "gui.scultech.gantry.link.none": "Not linked",
+  "gui.scultech.gantry.link.set": "Link",
+  "gui.scultech.gantry.link.remove": "Unlink",
+  "gui.scultech.gantry.link.set.hint": "Lets you call this STARLING from anywhere",
+  "gui.scultech.gantry.link.replace.hint": "Lets you call this STARLING. Replaces your link with the other one",
+  "gui.scultech.gantry.link.remove.hint": "You can no longer call it. Others can use it",
+  "gui.scultech.gantry.link.other.hint": "Only that player can remove the link. Or take the suit off the pad by hand",
+
+  "gui.scultech.link.title": "STARLING link",
+  "gui.scultech.link.linked": "Linked",
+  "gui.scultech.link.linked.other": "Linked to another STARLING",
+  "gui.scultech.link.none": "Not linked",
+  "gui.scultech.link.guest": "The STARLING with you has no link.",
+  "gui.scultech.link.how": "Link a STARLING at its Gantry Pad.",
+  "gui.scultech.link.with_you": "It is with you.",
+  "gui.scultech.link.pad": "Its pad: %s, %s, %s",
+  "gui.scultech.link.set": "Link",
+  "gui.scultech.link.set.hint": "Lets you call it from anywhere",
+  "gui.scultech.link.replace.hint": "Replaces your link with the other STARLING",
+  "gui.scultech.link.remove": "Remove link",
+  "gui.scultech.link.remove.hint": "You can no longer call it. Linking again needs the suit",
+  "gui.scultech.link.sure": "Remove it?"
+}

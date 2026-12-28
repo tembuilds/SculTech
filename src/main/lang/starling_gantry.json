@@ -1,0 +1,19 @@
+{
+  "gui.scultech.gantry.suit_core": "Suit core",
+  "gui.scultech.gantry.section.left_leg": "Left leg",
+  "gui.scultech.gantry.section.right_leg": "Right leg",
+  "gui.scultech.gantry.section.pelvis": "Pelvis",
+  "gui.scultech.gantry.section.chest": "Chest",
+  "gui.scultech.gantry.section.back": "Back",
+  "gui.scultech.gantry.section.left_arm": "Left arm",
+  "gui.scultech.gantry.section.right_arm": "Right arm",
+  "gui.scultech.gantry.section.visor": "Helmet",
+  "gui.scultech.gantry.supply.cindersteel": "Cindersteel",
+  "gui.scultech.gantry.supply.thruster": "Thruster",
+  "gui.scultech.gantry.supply.chip": "Chip",
+  "gui.scultech.gantry.supply.glass": "Tinted glass",
+  "gui.scultech.gantry.wanted.cindersteel": "Cindersteel plates",
+  "gui.scultech.gantry.wanted.thruster": "Thrusters",
+  "gui.scultech.gantry.wanted.chip": "Homing chips",
+  "gui.scultech.gantry.wanted.glass": "Tinted glass"
+}

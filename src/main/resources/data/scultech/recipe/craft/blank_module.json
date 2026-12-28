@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:logic_board", "scultech:composite_plate", "#c:plates/iron", "#c:plates/iron"],
+  "result": { "id": "scultech:blank_module", "count": 1 }
+}

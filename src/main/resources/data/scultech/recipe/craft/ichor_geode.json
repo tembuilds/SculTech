@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["AEA", "MAM", "BUB"],
+  "key": { "A": "minecraft:amethyst_block", "E": "minecraft:echo_shard", "M": "scultech:resonant_membrane", "B": "minecraft:bone_block", "U": "minecraft:cauldron" },
+  "result": { "id": "scultech:ichor_geode", "count": 1 }
+}

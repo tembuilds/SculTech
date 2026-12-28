@@ -1,0 +1,15 @@
+{
+  "flight.hum": {"subtitle": "subtitles.scultech.flight.hum", "sounds": [{"name": "minecraft:block/beacon/ambient", "stream": true, "attenuation_distance": 24}]},
+  "flight.air": {"subtitle": "subtitles.scultech.flight.hum", "sounds": [{"name": "minecraft:item/elytra/elytra_loop", "stream": true, "attenuation_distance": 16}]},
+  "flight.start": {"subtitle": "subtitles.scultech.flight.start", "sounds": [{"name": "minecraft:block/beacon/activate", "stream": true, "attenuation_distance": 24}]},
+  "flight.boost": {"subtitle": "subtitles.scultech.flight.boost", "sounds": [{"name": "minecraft:block/beacon/power1", "stream": true, "attenuation_distance": 32}]},
+  "flight.stop": {"subtitle": "subtitles.scultech.flight.stop", "sounds": [{"name": "minecraft:block/beacon/deactivate", "stream": true, "attenuation_distance": 24}]},
+  "silt.swarm": {"subtitle": "subtitles.scultech.silt.hum", "sounds": [{"name": "minecraft:block/beacon/ambient", "stream": true, "attenuation_distance": 24}]},
+  "silt.air": {"subtitle": "subtitles.scultech.silt.hum", "sounds": [{"name": "minecraft:item/elytra/elytra_loop", "stream": true, "attenuation_distance": 16}]},
+  "silt.start": {"subtitle": "subtitles.scultech.silt.start", "sounds": [{"name": "minecraft:block/beacon/activate", "stream": true, "attenuation_distance": 24}]},
+  "silt.boost": {"subtitle": "subtitles.scultech.silt.boost", "sounds": [{"name": "minecraft:block/beacon/power1", "stream": true, "attenuation_distance": 32}]},
+  "silt.stop": {"subtitle": "subtitles.scultech.silt.stop", "sounds": [{"name": "minecraft:block/beacon/deactivate", "stream": true, "attenuation_distance": 24}]},
+  "silt.scatter": {"sounds": [{"name": "minecraft:block/beacon/power1", "stream": true, "attenuation_distance": 24}]},
+  "silt.rustle": {"subtitle": "subtitles.scultech.silt.swarm", "sounds": [{"name": "minecraft:block/beacon/activate", "stream": true, "attenuation_distance": 16}]},
+  "silt.hush": {"subtitle": "subtitles.scultech.silt.swarm", "sounds": [{"name": "minecraft:block/beacon/deactivate", "stream": true, "attenuation_distance": 16}]}
+}

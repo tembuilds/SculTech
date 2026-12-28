@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:servo", "scultech:servo", "minecraft:phantom_membrane", "minecraft:phantom_membrane"],
+  "result": { "id": "scultech:leap_jets", "count": 1 }
+}

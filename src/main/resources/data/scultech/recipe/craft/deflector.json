@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:shield", "minecraft:wind_charge", "minecraft:wind_charge"],
+  "result": { "id": "scultech:deflector", "count": 1 }
+}

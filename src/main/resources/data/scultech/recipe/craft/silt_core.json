@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["NWN", "SES", "NWN"],
+  "key": { "N": "#c:ingots/netherite", "W": "scultech:nano_wafer", "S": "scultech:star_core", "E": "scultech:cutter_emitter" },
+  "result": { "id": "scultech:silt_core", "count": 1 }
+}

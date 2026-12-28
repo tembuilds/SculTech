@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:daylight_detector"],
+  "result": { "id": "scultech:solar_skin", "count": 1 }
+}

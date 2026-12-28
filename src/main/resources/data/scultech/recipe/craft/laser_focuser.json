@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["TOT", "XLX", "YYY"],
+  "key": { "T": "minecraft:tinted_glass", "O": "scultech:cutter_emitter", "X": "scultech:flux_core", "L": "scultech:logic_board", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:laser_focuser", "count": 1 }
+}

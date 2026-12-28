@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["CPC", "G G", "CPC"],
+  "key": { "G": "#c:glass_blocks/cheap", "P": "#c:plates/iron", "C": "#c:ingots/copper" },
+  "result": { "id": "scultech:fluid_pipe", "count": 8 }
+}

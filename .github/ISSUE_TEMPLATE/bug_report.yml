@@ -1,0 +1,34 @@
+name: Bug report
+description: Something crashes, looks wrong or does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Also say what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How can it be repeated?
+      placeholder: |
+        1. Put on the RIVET
+        2. ...
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Versions
+      placeholder: SculTech 0.1.0, NeoForge 26.4.1.5-beta
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Where?
+      options: [Singleplayer, LAN, Dedicated server]
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Other mods, log or crash report
+      description: Attach logs/latest.log or the file from crash-reports. Check it for private details first.

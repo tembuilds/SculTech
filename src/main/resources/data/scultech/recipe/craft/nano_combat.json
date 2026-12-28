@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:nano_wafer", "minecraft:diamond_sword", "minecraft:shield"],
+  "result": { "id": "scultech:nano_combat", "count": 1 }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "minecraft:sculk" }] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "scultech:smelting/sculk_fibre" } }
+  },
+  "requirements": [["has_the_recipe", "has_material"]],
+  "rewards": { "recipes": ["scultech:smelting/sculk_fibre", "scultech:smoking/sculk_fibre"] }
+}

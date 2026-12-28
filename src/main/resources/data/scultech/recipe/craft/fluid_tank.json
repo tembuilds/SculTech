@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["PGP", "GUG", "PGP"],
+  "key": { "P": "#c:plates/iron", "G": "#c:glass_blocks/cheap", "U": "minecraft:cauldron" },
+  "result": { "id": "scultech:fluid_tank", "count": 1 }
+}

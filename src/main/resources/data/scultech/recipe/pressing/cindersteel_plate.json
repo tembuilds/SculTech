@@ -1,0 +1,7 @@
+{
+  "type": "scultech:pressing",
+  "ingredient": "scultech:layered_cindersteel",
+  "result": { "id": "scultech:cindersteel_plate" },
+  "ticks": 200,
+  "energy_per_tick": 200
+}

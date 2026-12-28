@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["HEH", "TPT", "YYY"],
+  "key": { "H": "scultech:homing_chip", "E": "scultech:cutter_emitter", "T": "scultech:thruster", "P": "scultech:gantry_pad", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:nanobot_fabricator", "count": 1 }
+}

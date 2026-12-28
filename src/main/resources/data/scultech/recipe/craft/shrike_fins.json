@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:homing_chip", "scultech:homing_chip", "scultech:thruster", "scultech:thruster", "scultech:cindersteel_plate", "scultech:cindersteel_plate"],
+  "result": { "id": "scultech:shrike_fins", "count": 1 }
+}

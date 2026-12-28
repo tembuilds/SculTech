@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:homing_chip", "scultech:homing_chip", "scultech:homing_chip", "scultech:homing_chip", "minecraft:compass"],
+  "result": { "id": "scultech:reflex_beacon", "count": 1 }
+}

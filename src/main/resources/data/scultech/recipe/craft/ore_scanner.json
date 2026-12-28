@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:spyglass", "#c:gems/amethyst", "#c:gems/amethyst"],
+  "result": { "id": "scultech:ore_scanner", "count": 1 }
+}

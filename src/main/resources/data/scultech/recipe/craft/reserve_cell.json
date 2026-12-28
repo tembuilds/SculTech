@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:flux_core"],
+  "result": { "id": "scultech:reserve_cell", "count": 1 }
+}

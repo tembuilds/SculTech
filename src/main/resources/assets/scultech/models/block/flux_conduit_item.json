@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"all": "scultech:block/flux_conduit", "particle": "scultech:block/flux_conduit", "lamp": "scultech:block/flux_conduit_wire_1"},
+  "elements": [
+    {"from": [2, 5, 5], "to": [14, 11, 11], "faces": {"down": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#all"}, "up": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#all"}, "north": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#all"}, "south": {"uv": [0.0, 0.0, 6.0, 3.0], "texture": "#all"}}},
+    {"from": [0, 4, 4], "to": [2, 12, 12], "faces": {"down": {"uv": [8.0, 0.0, 9.0, 4.0], "texture": "#all"}, "up": {"uv": [8.0, 0.0, 9.0, 4.0], "texture": "#all"}, "north": {"uv": [7.0, 0.0, 8.0, 4.0], "texture": "#all"}, "south": {"uv": [8.0, 0.0, 9.0, 4.0], "texture": "#all"}, "west": {"uv": [8.0, 6.0, 12.0, 10.0], "texture": "#all", "cullface": "west"}, "east": {"uv": [4.0, 6.0, 8.0, 10.0], "texture": "#all"}}},
+    {"from": [14, 4, 4], "to": [16, 12, 12], "faces": {"down": {"uv": [7.0, 0.0, 8.0, 4.0], "texture": "#all"}, "up": {"uv": [7.0, 0.0, 8.0, 4.0], "texture": "#all"}, "north": {"uv": [8.0, 0.0, 9.0, 4.0], "texture": "#all"}, "south": {"uv": [7.0, 0.0, 8.0, 4.0], "texture": "#all"}, "west": {"uv": [4.0, 6.0, 8.0, 10.0], "texture": "#all"}, "east": {"uv": [8.0, 6.0, 12.0, 10.0], "texture": "#all", "cullface": "east"}}},
+    {"from": [6.0, 4.5, 7.0], "to": [10.0, 11.5, 9.0], "light_emission": 11, "faces": {"down": {"texture": "#lamp"}, "up": {"texture": "#lamp"}, "north": {"texture": "#lamp"}, "south": {"texture": "#lamp"}, "west": {"texture": "#lamp"}, "east": {"texture": "#lamp"}}},
+    {"from": [6.0, 7.0, 4.5], "to": [10.0, 9.0, 11.5], "light_emission": 11, "faces": {"down": {"texture": "#lamp"}, "up": {"texture": "#lamp"}, "north": {"texture": "#lamp"}, "south": {"texture": "#lamp"}, "west": {"texture": "#lamp"}, "east": {"texture": "#lamp"}}}
+  ]
+}

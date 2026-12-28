@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "scultech:servo", "scultech:servo", "#c:ender_pearls"],
+  "result": { "id": "scultech:long_arm", "count": 1 }
+}

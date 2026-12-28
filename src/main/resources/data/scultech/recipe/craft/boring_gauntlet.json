@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:diamond_pickaxe"],
+  "result": { "id": "scultech:boring_gauntlet", "count": 1 }
+}

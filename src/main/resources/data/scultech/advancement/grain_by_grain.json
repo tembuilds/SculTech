@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:murmuration",
+  "display": {
+    "icon": { "id": "scultech:silt_implant" },
+    "title": { "translate": "advancements.scultech.grain_by_grain.title" },
+    "description": { "translate": "advancements.scultech.grain_by_grain.description" },
+    "frame": "challenge"
+  },
+  "criteria": { "grain_by_grain": { "trigger": "minecraft:impossible" } },
+  "requirements": [["grain_by_grain"]]
+}

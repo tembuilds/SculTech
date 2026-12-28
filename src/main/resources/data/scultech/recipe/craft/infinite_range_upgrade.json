@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["EME", "XOX", "YEY"],
+  "key": { "E": "minecraft:echo_shard", "M": "scultech:resonant_membrane", "X": "scultech:flux_core", "O": "#c:ender_pearls", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:infinite_range_upgrade", "count": 1 }
+}

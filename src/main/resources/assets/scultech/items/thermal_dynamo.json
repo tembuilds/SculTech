@@ -1,0 +1,6 @@
+{
+  "model": {"type": "minecraft:composite", "models": [
+    {"type": "minecraft:model", "model": "scultech:block/thermal_dynamo"},
+    {"type": "minecraft:model", "model": "scultech:block/thermal_dynamo_wheel"}
+  ]}
+}

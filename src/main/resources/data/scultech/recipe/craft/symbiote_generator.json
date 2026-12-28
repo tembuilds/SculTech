@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["MGM", "KXK", "PGP"],
+  "key": { "M": "scultech:resonant_membrane", "G": "#c:glass_blocks/cheap", "K": "scultech:copper_coil", "X": "scultech:flux_core", "P": "#c:plates/iron" },
+  "result": { "id": "scultech:symbiote_generator", "count": 1 }
+}

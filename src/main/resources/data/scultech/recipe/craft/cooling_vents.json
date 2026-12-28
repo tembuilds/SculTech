@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["scultech:blank_module", "minecraft:blue_ice", "minecraft:blue_ice"],
+  "result": { "id": "scultech:cooling_vents", "count": 1 }
+}

@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:condition", "property": "minecraft:has_component", "component": "scultech:research",
+    "on_false": { "type": "minecraft:model", "model": "scultech:item/gene_vial" },
+    "on_true": { "type": "minecraft:model", "model": "scultech:item/gene_vial_begun", "tints": [ { "type": "minecraft:constant", "value": -1 }, { "type": "minecraft:constant", "value": 2744299 } ] }
+  }
+}

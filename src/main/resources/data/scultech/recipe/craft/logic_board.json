@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["NQN", "RKR", " P "],
+  "key": { "N": "#c:nuggets/gold", "Q": "#c:gems/quartz", "R": "#c:dusts/redstone", "K": "scultech:copper_coil", "P": "#c:plates/iron" },
+  "result": { "id": "scultech:logic_board", "count": 1 }
+}

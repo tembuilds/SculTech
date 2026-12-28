@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" F ", "FCF"],
+  "key": { "F": "scultech:sculk_fibre", "C": "#c:ingots/copper" },
+  "result": { "id": "scultech:sculk_node", "count": 4 }
+}

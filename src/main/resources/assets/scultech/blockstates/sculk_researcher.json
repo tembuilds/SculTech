@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,lit=false": { "model": "scultech:block/sculk_researcher" },
+    "facing=north,lit=true": { "model": "scultech:block/sculk_researcher_lit" },
+    "facing=east,lit=false": { "model": "scultech:block/sculk_researcher", "y": 90 },
+    "facing=east,lit=true": { "model": "scultech:block/sculk_researcher_lit", "y": 90 },
+    "facing=south,lit=false": { "model": "scultech:block/sculk_researcher", "y": 180 },
+    "facing=south,lit=true": { "model": "scultech:block/sculk_researcher_lit", "y": 180 },
+    "facing=west,lit=false": { "model": "scultech:block/sculk_researcher", "y": 270 },
+    "facing=west,lit=true": { "model": "scultech:block/sculk_researcher_lit", "y": 270 }
+  }
+}

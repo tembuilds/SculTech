@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "scultech:block/gantry_iron", "plate": "scultech:block/gantry_plate", "iron": "scultech:block/gantry_iron", "copper": "scultech:block/gantry_copper", "dark": "scultech:block/gantry_dark", "lamp": "scultech:block/gantry_lamp_idle"},
+  "elements": [
+    {"from": [5, 0, 6], "to": [11, 2, 12], "faces": {"north": {"texture": "#plate"}, "east": {"texture": "#plate"}, "south": {"texture": "#plate"}, "west": {"texture": "#plate"}, "up": {"texture": "#plate"}}},
+    {"from": [4.5, 0, 7], "to": [11.5, 2, 11], "faces": {"north": {"texture": "#dark"}, "east": {"texture": "#dark"}, "south": {"texture": "#dark"}, "west": {"texture": "#dark"}, "up": {"texture": "#dark"}}},
+    {"from": [2, 0, 3], "to": [3.5, 2, 4.5], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}}},
+    {"from": [2.2, 0, 0.5], "to": [3.3, 0.10000000000000142, 3], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"from": [2.2, 0.10000000000000142, 0.5], "to": [3.3, 1, 1.4], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [12.5, 0, 3], "to": [14, 2, 4.5], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}}},
+    {"from": [12.7, 0, 0.5], "to": [13.8, 0.10000000000000142, 3], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"from": [12.7, 0.10000000000000142, 0.5], "to": [13.8, 1, 1.4], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"from": [1.5, 0, 4.5], "to": [14.5, 1.5, 6], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"from": [4, 0, 5.5], "to": [12, 2, 12.5], "faces": {"north": {"texture": "#iron"}, "east": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"from": [3, 2, 3], "to": [13, 3.5, 13], "faces": {"north": {"texture": "#dark"}, "east": {"texture": "#dark"}, "south": {"texture": "#dark"}, "west": {"texture": "#dark"}, "up": {"texture": "#dark"}, "down": {"texture": "#dark"}}},
+    {"from": [3.5, 3.5, 3.5], "to": [12.5, 4, 12.5], "faces": {"north": {"texture": "#copper"}, "east": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}}
+  ]
+}

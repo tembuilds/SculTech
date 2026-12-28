@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["GKG", "XBX", "GKG"],
+  "key": { "G": "#c:dusts/glowstone", "K": "scultech:copper_coil", "X": "scultech:composite_plate", "B": "#c:storage_blocks/redstone" },
+  "result": { "id": "scultech:flux_core", "count": 1 }
+}

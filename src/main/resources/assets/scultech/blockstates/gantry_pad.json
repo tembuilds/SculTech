@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north,light=0": {"model": "scultech:block/gantry_pad_off"},
+    "facing=north,light=1": {"model": "scultech:block/gantry_pad_idle"},
+    "facing=north,light=2": {"model": "scultech:block/gantry_pad_on"},
+    "facing=east,light=0": {"model": "scultech:block/gantry_pad_off", "y": 90},
+    "facing=east,light=1": {"model": "scultech:block/gantry_pad_idle", "y": 90},
+    "facing=east,light=2": {"model": "scultech:block/gantry_pad_on", "y": 90},
+    "facing=south,light=0": {"model": "scultech:block/gantry_pad_off", "y": 180},
+    "facing=south,light=1": {"model": "scultech:block/gantry_pad_idle", "y": 180},
+    "facing=south,light=2": {"model": "scultech:block/gantry_pad_on", "y": 180},
+    "facing=west,light=0": {"model": "scultech:block/gantry_pad_off", "y": 270},
+    "facing=west,light=1": {"model": "scultech:block/gantry_pad_idle", "y": 270},
+    "facing=west,light=2": {"model": "scultech:block/gantry_pad_on", "y": 270}
+  }
+}

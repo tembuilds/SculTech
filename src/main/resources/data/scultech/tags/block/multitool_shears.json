@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#minecraft:shears_major_breaking_speed", "#minecraft:shears_minor_breaking_speed", "minecraft:cobweb",
+    "minecraft:hanging_roots", "minecraft:nether_sprouts", "minecraft:seagrass", "minecraft:tall_seagrass", "minecraft:small_dripleaf",
+    "minecraft:twisting_vines", "minecraft:twisting_vines_plant", "minecraft:weeping_vines", "minecraft:weeping_vines_plant",
+    "minecraft:bush", "minecraft:short_dry_grass", "minecraft:tall_dry_grass", "minecraft:pale_hanging_moss"
+  ]
+}
