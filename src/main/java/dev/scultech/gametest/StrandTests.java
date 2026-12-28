@@ -42,7 +42,8 @@ import net.minecraft.world.level.gameevent.GameEvent;
 /** Howler and Brood. The player looks south, towards higher z. */
 final class StrandTests {
     static void add(Tests tests) {
-        tests.test("howler_blast_line", 60, helper -> {
+        // Blasts of the tests around it reach 24 blocks and would hit the golem that must stay unhurt.
+        tests.apart("howler_blast_line", 60, 24, helper -> {
             ServerPlayer player = wearing(helper, FormType.HOWLER, new BlockPos(4, 0, 0));
             LivingEntity near = golem(helper, 4, 3), far = golem(helper, 4, 7), beside = golem(helper, 7, 5);
             wish(player, Wish.BLAST);
