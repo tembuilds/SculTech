@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -26,7 +27,8 @@ final class FormWatch {
     private static final double WORKSHOP = 16;
     private static final Map<ServerPlayer, Scene> LAST = new WeakHashMap<>();
 
-    @SubscribeEvent
+    /** Before the rules of the forms, which may end a scene in the same tick. Without a priority the order would depend on the operating system. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
     static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         FormState form = ModAttachments.form(player);
