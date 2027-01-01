@@ -304,7 +304,7 @@ Quick start in creative: take the finished STARLING and a creative energy source
 All new modules are in the creative tab. Put them in on the pad.
 
 **Both suits**
-- [ ] Every module says "Fits: Rivet", "Fits: Starling" or "Fits: Rivet, Starling". The pad refuses the wrong ones: Leap Jets in a Starling, the four Starling modules in a Rivet.
+- [ ] Every module says "Fits: RIVET", "Fits: Starling" or "Fits: RIVET, Starling". The pad refuses the wrong ones: Leap Jets in a Starling, the four Starling modules in a RIVET.
 - [ ] Long Arm: mine and place a block 7 blocks away. With an empty suit it is the usual reach.
 - [ ] Gyro Frame: mine stone while hovering and under water, as fast as on the ground.
 - [ ] Magnet Coil: break blocks a few steps away, items and experience fly to you. Hold sneak: they stay. What you throw away stays too.

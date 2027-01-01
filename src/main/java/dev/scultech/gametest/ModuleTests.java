@@ -333,7 +333,7 @@ final class ModuleTests {
         for (SuitModule module : SuitModule.values()) {
             helper.assertTrue(module.fits(FormType.RIVET) == rivet.contains(module) && module.fits(FormType.STARLING) == starling.contains(module) && module.fits(FormType.SILT) == silt.contains(module) && !module.fits(FormType.REAVER), "fits: " + module);
         }
-        helper.assertTrue(SuitModule.MAGNET_COIL.suits().getString().contains("rivet") || SuitModule.MAGNET_COIL.suits().getString().contains("Rivet, STARLING"), "tooltip: " + SuitModule.MAGNET_COIL.suits().getString());
+        helper.assertTrue(SuitModule.MAGNET_COIL.suits().getString().contains("rivet") || SuitModule.MAGNET_COIL.suits().getString().contains("RIVET, STARLING"), "tooltip: " + SuitModule.MAGNET_COIL.suits().getString());
         helper.succeed();
     }
 
