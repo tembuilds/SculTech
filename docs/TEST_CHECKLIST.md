@@ -672,3 +672,34 @@ Blocks and parts are in the SculTech tab. Creative sources of energy and ichor f
 ## Guide
 - [ ] The first page and the chapter SculTech show the suit, large and turning.
 - [ ] Every page of the chapter fits its sheets, also with GUI scale 4.
+
+# Update 10, final check
+
+## Never lost, never doubled
+- [ ] Die with the suit on, and again with it inside you: after the respawn it is in you, with its FE, paint, modules and upgrades. Your armour dropped once, or is on you with keepInventory.
+- [ ] Leave the world while the suit closes over you, and come back: one suit, one set of armour.
+- [ ] Go through a Nether portal while you fly: the suit stays on.
+- [ ] With your gravestone mod: die with the suit on. The armour is in the grave, or beside it, once. The suit is in you, never in the grave.
+- [ ] Hardcore: the suit drops, like a SILT.
+
+## Alone
+- [ ] With the suit in you, a Rivet, a STARLING and a SILT refuse you, and no symbiote bonds with you.
+- [ ] While you wear a suit, host a SILT or a symbiote, the Fusion Chamber does not let you in and says why.
+
+## Old worlds
+- [ ] Your old world opens. Suits, symbiotes, modules and upgrades are as before.
+
+## With a friend
+- [ ] They see the suit deploy, both arms at work, the risen monsters and Confluence.
+- [ ] Both of you stand at one Fusion Chamber: both see the needles move.
+
+## What the automatic checks covered
+| Point | State |
+|---|---|
+| Death, logout, dimension change at every stage of deploying | Tested |
+| Gravestone mods | Played in a test, in two ways: emptying the inventory early, and collecting the drops. Not tried with a real mod |
+| Dedicated server with a real client | `bash server.sh dedicatedScultech 0` |
+| An old world (a copy, from before the Grappler update) on the server | Opens, no errors |
+| Two players | `bash lan.sh lanScultech lanScultechGuest`, `bash lan.sh lanFusion lanFusionGuest` |
+| Recipes, textures, texts, JEI, guide | Checked for all items. The suit has no crafting recipe: JEI shows the fusion |
+| Sounds | Only that they exist and play. Nobody listened |

@@ -38,7 +38,10 @@ public final class DedicatedSuit {
         script.check("armour back", DedicatedSuit::armoured);
         key();
         out();
-        script.hold(V).ticks(2).release(V).until("hovers", 60, () -> form().flight() == FlightMode.HOVER).ticks(10).shot("suit_server_hover");
+        // The move key of the SculTech suit is its tendril.
+        if (type == FormType.SCULTECH) script.hold("key.jump").ticks(1).release("key.jump").ticks(1).hold("key.jump").ticks(1).release("key.jump");
+        else script.hold(V).ticks(2).release(V);
+        script.until("hovers", 60, () -> form().flight() == FlightMode.HOVER).ticks(10).shot("suit_server_hover");
         say("execute in minecraft:the_nether run tp @s 0 100 0");
         script.until("in the Nether", 200, () -> Minecraft.getInstance().level.dimension() == Level.NETHER).ticks(20).check("still out", () -> form().wears(suit)).check("armour still away", DedicatedSuit::bare);
         say("execute in minecraft:overworld run tp @s 0.5 -60 0.5 180 0");

@@ -19,7 +19,9 @@ import dev.scultech.gantry.Gantry;
 import dev.scultech.registry.ModAttachments;
 import dev.scultech.registry.ModComponents;
 import dev.scultech.silt.Silt;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
@@ -33,7 +35,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 /** The SculTech suit: exactly one of it, whatever happens to its wearer, never beside another suit or a symbiote, and what it does for them. */
 final class ScultechTests {
@@ -46,6 +52,7 @@ final class ScultechTests {
         tests.test("scultech_needs_energy", 5, ScultechTests::price);
         tests.test("scultech_stopped_halfway", 5, ScultechTests::halfway);
         tests.test("scultech_death", 5, ScultechTests::death);
+        tests.test("scultech_gravestone", 5, ScultechTests::gravestone);
         tests.test("scultech_flies", 5, ScultechTests::flies);
         tests.test("scultech_protects_and_heals", 5, ScultechTests::protects);
     }
@@ -255,6 +262,43 @@ final class ScultechTests {
             }
         } finally {
             rules.set(GameRules.KEEP_INVENTORY, before, helper.getLevel().getServer());
+        }
+        helper.succeed();
+    }
+
+    /** As gravestone mods do it: one empties the inventory before all others hear of the death, one collects what drops. Neither gets hold of the suit, and the armour is there once. */
+    private static void gravestone(GameTestHelper helper) {
+        for (boolean early : new boolean[] {true, false}) for (int at : new int[] {-1, 30, OUT}) {
+            Ward w = ward(helper);
+            List<ItemStack> grave = new ArrayList<>();
+            Consumer<LivingDeathEvent> empties = event -> {
+                if (event.getEntity() != w.player) return;
+                for (int slot = 0; slot < w.player.getInventory().getContainerSize(); slot++) grave.add(w.player.getInventory().removeItemNoUpdate(slot));
+            };
+            Consumer<LivingDropsEvent> collects = event -> {
+                if (event.getEntity() != w.player) return;
+                event.getDrops().forEach(drop -> grave.add(drop.getItem()));
+                event.setCanceled(true);
+            };
+            if (early) NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, LivingDeathEvent.class, empties);
+            else NeoForge.EVENT_BUS.addListener(LivingDropsEvent.class, collects);
+            try {
+                if (at >= 0) Forms.toggle(w.player);
+                w.pass(Math.max(at, 0));
+                String when = (early ? "emptied" : "collected") + ", died at " + at;
+                w.player.hurtServer(helper.getLevel(), w.player.damageSources().genericKill(), Float.MAX_VALUE);
+                w.pass(2);
+                SiltTests.respawn(w);
+                w.pass(1);
+                one(w, when);
+                w.check(grave.stream().noneMatch(stack -> stack.is(Silt.SCULTECH.get())), when + ": a suit in the grave");
+                long buried = grave.stream().filter(stack -> stack.is(Items.DIAMOND_CHESTPLATE)).count();
+                w.equal(w.count(Items.DIAMOND_CHESTPLATE) + (int) buried, 1, when + ", chestplates");
+                if (!early) w.equal((int) buried, 1, when + ", chestplates in the grave");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(early ? empties : collects);
+            }
+            end(w);
         }
         helper.succeed();
     }
