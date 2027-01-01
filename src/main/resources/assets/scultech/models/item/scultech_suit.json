@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "scultech:item/scultech_suit_flesh",
+    "layer1": "scultech:item/scultech_suit_paint",
+    "layer2": "scultech:item/scultech_suit_trim",
+    "layer3": "scultech:item/scultech_suit_lamp"
+  }
+}

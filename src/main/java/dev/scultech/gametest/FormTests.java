@@ -59,8 +59,8 @@ final class FormTests {
     private static final BlockPos PAD = new BlockPos(4, 0, 4), CRADLE = new BlockPos(4, 0, 6);
     private static final int FULL = FormType.RIVET.capacity;
     /** All that need no nanobot fabricator. Those have SiltTests. */
-    /** Without those of the SILT, which need an implant: see SiltTests and SiltSuitTests. */
-    private static final List<SceneType> SCENES = java.util.Arrays.stream(SceneType.values()).filter(type -> !type.surgical() && type.suit() != FormType.SILT).toList();
+    /** Without those of the suits that live in their wearer: see SiltTests, SiltSuitTests and ScultechTests. */
+    private static final List<SceneType> SCENES = java.util.Arrays.stream(SceneType.values()).filter(type -> !type.surgical() && (type.suit() == null || !type.suit().implanted())).toList();
 
     /** A pad with a slot for one suit and four for armour. */
     private static final class Dock extends BlockEntity implements SuitDock {
@@ -306,7 +306,7 @@ final class FormTests {
             case BROOD -> new double[] {2, 4, 0.1, 0.42F, 0.6, 1, 1, 0.1, 11};
             case GRAPPLER -> new double[] {2, 4, 0.095, 0.42F, 1, 1.25, 1, 0.4, 13};
             case STARLING -> new double[] {7, 4, 0.11, 0.42F, 1, 1.5, 1, 0.4, 3};
-            case SILT -> throw new IllegalArgumentException("not worn yet");
+            case SILT, SCULTECH -> throw new IllegalArgumentException("not worn yet");
         };
     }
 

@@ -91,7 +91,7 @@ final class GantryScreen extends SuitScreen<GantryMenu> {
         boolean stranger = strange(suit);
         suitUp.active = ready && !host && !worn && !form.stowed() && !stranger;
         suitUp.setTooltip(Tooltip.create(worn ? text("suit_up.worn", Component.keybind("key.scultech.form"))
-                : stranger && !form.stowed() && !host ? Component.translatable("message.scultech.not_yours") : text(form.stowed() ? "suit_up.stowed" : host ? form.host() == Host.NANITES ? "suit_up.silt" : "suit_up.host" : ready ? "suit_up.hint" : "suit_up.not_ready")));
+                : stranger && !form.stowed() && !host ? Component.translatable("message.scultech.not_yours") : text(form.stowed() ? "suit_up.stowed" : host ? form.host() == Host.NANITES ? "suit_up.silt" : form.host() == Host.FUSED ? "suit_up.scultech" : "suit_up.host" : ready ? "suit_up.hint" : "suit_up.not_ready")));
 
         boolean linked = linked(), linkable = suit != null && suit.kind() == FormType.STARLING && suit.finished();
         link.setVisible(linkable);

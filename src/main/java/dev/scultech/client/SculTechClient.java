@@ -89,6 +89,7 @@ public final class SculTechClient {
         FormRenderers.RIVET.bake(event.getEntityModels());
         FormRenderers.STARLING.bake(event.getEntityModels());
         FormRenderers.SILT.bake(event.getEntityModels());
+        FormRenderers.SCULTECH.bake(event.getEntityModels());
         FormRenderers.SYMBIOTE.bake(event.getEntityModels());
         for (PlayerModelType type : event.getSkins()) {
             AvatarRenderer<?> renderer = event.getPlayerRenderer(type);
@@ -110,7 +111,7 @@ public final class SculTechClient {
         for (Player player : minecraft.level.players()) {
             SceneBeats.tick(minecraft.level, player);
             FormState form = ModAttachments.form(player);
-            if (form.worn().isPresent() && form.worn().get().path == FormType.Path.SYMBIOTE) ThreatSense.tick(player);
+            if (form.worn().isPresent() && (form.worn().get().path == FormType.Path.SYMBIOTE || form.wears(FormType.SCULTECH))) ThreatSense.tick(player);
         }
         Flying.tick(minecraft.level);
         dev.scultech.client.render.silt.SiltMotion.tick(minecraft.level);

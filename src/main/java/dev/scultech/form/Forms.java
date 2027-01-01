@@ -70,7 +70,7 @@ public final class Forms {
         SuitDock dock = pad == null ? null : dockAt(player, pad);
         if (form.worn().isPresent()) {
             if (!form.worn().get().isTech()) start(player, form, SceneType.SYMBIOTE_RETRACT, null);
-            else if (form.wears(FormType.SILT)) Deploying.retract(player);
+            else if (form.deployed()) Deploying.retract(player);
             else if (form.wears(FormType.STARLING)) leave(player, form, pad, dock);
             else if (dock != null && dock.canTakeBack(player)) startAt(player, form, SceneType.RIVET_UNDRESS, pad, dock);
             else start(player, form, SceneType.RIVET_EJECT, null);
@@ -79,12 +79,12 @@ public final class Forms {
         if (form.stowed()) {
             if (dock != null && dock.canTakeBack(player)) hangUp(player, pad, dock);
             else if (player.isShiftKeyDown()) setDown(player);
-            else if (form.host() == Host.NANITES) say(player, "silt_first");
+            else if (form.host().implanted()) say(player, first(form));
             else if (form.carries(FormType.STARLING)) Calling.unfold(player);
             else unfold(player, form);
             return;
         }
-        if (form.host() == Host.NANITES) { // the key means the SILT now, on a pad too
+        if (form.host().implanted()) { // the key means what lives in them now, on a pad too
             Deploying.deploy(player);
             return;
         }
@@ -114,7 +114,7 @@ public final class Forms {
         }
         SuitDock.Answer answer = dock.canDress(player);
         if (answer != SuitDock.Answer.READY) say(player, answer.message);
-        else if (form.host() != Host.EMPTY) say(player, form.host() == Host.SYMBIOTE ? "let_go_first" : "silt_first");
+        else if (form.host() != Host.EMPTY) say(player, form.host() == Host.SYMBIOTE ? "let_go_first" : first(form));
         else dress(player, form, pad, dock);
     }
 
@@ -289,7 +289,7 @@ public final class Forms {
         if (form.scene().isPresent() || !player.isAlive() || player.isSpectator()) return false;
         if (form.host() != Host.EMPTY || form.worn().isPresent() || form.stowed()) {
             start(player, form, SceneType.REFUSE_SYMBIOTE, cradle);
-            say(player, form.host() == Host.SYMBIOTE ? "one_is_enough" : form.host() == Host.NANITES ? "silt_first" : "symbiote_refused");
+            say(player, form.host() == Host.SYMBIOTE ? "one_is_enough" : form.host().implanted() ? first(form) : "symbiote_refused");
             award(player, "it_will_not_share");
             return false;
         }
@@ -349,7 +349,7 @@ public final class Forms {
 
     /** A suit that comes to its wearer is twice as fast with a Reflex Beacon. */
     private static float speed(FormState form, SceneType type) {
-        boolean comes = type == SceneType.STARLING_CALL || type == SceneType.SILT_DEPLOY;
+        boolean comes = type == SceneType.STARLING_CALL || type.comesOut();
         return speed() * (comes && form.modules().contains(SuitModule.REFLEX_BEACON) ? 2F : 1F);
     }
 
@@ -414,7 +414,7 @@ public final class Forms {
 
     /** Takes off whatever is worn, at once. The suit goes to the dock if there is one, else it is folded up on the player's back. */
     private static void bare(ServerPlayer player, @Nullable SuitDock dock) {
-        if (ModAttachments.form(player).wears(FormType.SILT)) {
+        if (ModAttachments.form(player).deployed()) {
             Deploying.in(player);
             return;
         }
@@ -628,15 +628,15 @@ public final class Forms {
     // ---- Life and death ----
 
     /** Before the drops. A suit, worn or folded up, is treated like armour: dropped with everything else, or kept on with keepInventory. The Starling flies home or stays with its owner.
-     * A SILT goes back inside, before the armour it kept is dropped, and stays there, unless nobody will ever come back for it. */
+     * What lives in them goes back inside, before the armour it kept is dropped, and stays there, unless nobody will ever come back for it. */
     static void died(ServerPlayer player) {
         interrupt(player);
         FormState form = ModAttachments.form(player).withFlight(FlightMode.NONE).withCutting(false).withShield(false);
         ModAttachments.setForm(player, form);
         boolean suited = form.worn().map(FormType::isTech).orElse(false), keep = player.level().getGameRules().get(GameRules.KEEP_INVENTORY);
-        if (form.worn().isPresent() && (!(suited && keep) || form.wears(FormType.SILT))) bare(player, null);
+        if (form.worn().isPresent() && (!(suited && keep) || form.deployed())) bare(player, null);
         if (!keep && !stays(player)) handOut(player);
-        if (Implanting.hosts(player) && player.level().getServer().isHardcore()) ArmourSwap.give(player, Implanting.take(player));
+        if (form.host().implanted() && player.level().getServer().isHardcore()) ArmourSwap.give(player, Implanting.take(player));
         form = ModAttachments.form(player);
         Vitals vitals = ModAttachments.vitals(player);
         int ichor = 0;
@@ -676,7 +676,7 @@ public final class Forms {
             Deploying.out(player, Gantry.data(ModAttachments.implant(player).item()).energy());
             return true;
         }
-        if (type.isTech() ? form.host() != Host.EMPTY : form.host() == Host.NANITES || suited(form)) return false;
+        if (type.isTech() ? form.host() != Host.EMPTY : form.host().implanted() || suited(form)) return false;
         if (!type.isTech() && !host(player, type, form.genome().map(Genome::colour).orElse(Genome.DEFAULT_COLOUR))) return false;
         if (ArmourSwap.cursed(player)) return false;
         if (form.worn().isPresent()) bare(player, null);
@@ -702,28 +702,33 @@ public final class Forms {
         return ItemStack.EMPTY;
     }
 
+    /** What to get rid of first. */
+    private static String first(FormState form) {
+        return form.host() == Host.FUSED ? "scultech_first" : "silt_first";
+    }
+
     /** Worn or carried: either way no symbiote comes near. */
     private static boolean suited(FormState form) {
         return form.stowed() || form.worn().map(FormType::isTech).orElse(false);
     }
 
-    /** Puts a well-fed symbiote into the player, or changes the one that is there, or puts in a charged SILT. Null: whatever it is moves out, and a SILT is given to them. False if they wear a suit. */
+    /** Puts a well-fed symbiote into the player, or changes the one that is there, or puts in a charged SILT or SculTech suit. Null: whatever it is moves out, and such a suit is given to them. False if another one is in the way. */
     public static boolean host(ServerPlayer player, @Nullable FormType symbiote, int colour) {
         interrupt(player);
         FormState form = ModAttachments.form(player);
         boolean suited = suited(form);
         if (symbiote != null && symbiote.implanted()) {
-            if (form.host() == Host.NANITES) return true;
-            if (suited || form.host() == Host.SYMBIOTE) return false;
+            if (form.host() == symbiote.host()) return true;
+            if (suited || form.host() != Host.EMPTY) return false;
             Implanting.put(player, Gantry.charged(symbiote));
             return true;
         }
-        if (symbiote != null && (suited || symbiote.isTech() || form.host() == Host.NANITES)) return false;
+        if (symbiote != null && (suited || symbiote.isTech() || form.host().implanted())) return false;
         if (form.worn().isPresent() && !suited) bare(player, null);
         form = ModAttachments.form(player);
         if (symbiote == null) {
             if (form.host() == Host.SYMBIOTE) moveOut(player);
-            if (form.host() == Host.NANITES) ArmourSwap.give(player, Implanting.take(player));
+            if (form.host().implanted()) ArmourSwap.give(player, Implanting.take(player));
             return true;
         }
         Strain strain = Strain.of(symbiote);
@@ -748,8 +753,8 @@ public final class Forms {
             interrupt(player);
             return Implanting.rehearse(player, type) && rehearse(player, frame, rate);
         }
-        if (type.suit() == FormType.SILT) {
-            if (!wear(player, FormType.SILT)) return false;
+        if (type.suit() != null && type.suit().implanted()) {
+            if (!wear(player, type.suit())) return false;
             start(player, ModAttachments.form(player), type, null);
             return rehearse(player, frame, rate);
         }
@@ -757,7 +762,7 @@ public final class Forms {
         boolean suited = suited(form);
         boolean tech = type.suit() != null;
         if (tech ? form.host() != Host.EMPTY : suited && type != SceneType.REFUSE_SYMBIOTE) return false;
-        if (!tech && type != SceneType.REFUSE_SYMBIOTE && form.host() == Host.NANITES) return false;
+        if (!tech && type != SceneType.REFUSE_SYMBIOTE && form.host().implanted()) return false;
         if (!tech && type != SceneType.REFUSE_SYMBIOTE && form.host() == Host.EMPTY) {
             host(player, FormType.REAVER, Genome.DEFAULT_COLOUR);
         }

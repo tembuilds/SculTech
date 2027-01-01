@@ -51,7 +51,7 @@ public final class Silt {
         return s;
     }
 
-    private static java.util.function.Consumer<Dummy> turned(float angle) {
+    static java.util.function.Consumer<Dummy> turned(float angle) {
         return dummy -> {
             dummy.setYBodyRot(180F + angle);
             dummy.yBodyRotO = 180F + angle;

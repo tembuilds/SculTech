@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A SILT comes out of its wearer and goes in again. The implant never leaves them, only its energy moves: into the {@link Vitals} while it is out, and back.
+ * A SILT or a SculTech suit comes out of its wearer and goes in again. The implant never leaves them, only its energy moves: into the {@link Vitals} while it is out, and back.
  * Armour stays theirs as well: the swarm takes the pieces out of their slots into the {@link Implant} and puts them back, so it needs no room and no curse is in the way.
  */
 final class Deploying {
@@ -22,12 +22,13 @@ final class Deploying {
     /** The form key, while it is inside. */
     static void deploy(ServerPlayer player) {
         int energy = Gantry.data(ModAttachments.implant(player).item()).energy(), price = price(player);
+        FormType kind = ModAttachments.form(player).suit();
         if (energy < price || energy == 0 && !player.hasInfiniteMaterials()) {
-            player.sendOverlayMessage(Component.translatable("message.scultech.silt_low", FormStat.plain(price), FormStat.plain(energy)));
+            player.sendOverlayMessage(Component.translatable("message.scultech." + kind.getSerializedName() + "_low", FormStat.plain(price), FormStat.plain(energy)));
             return;
         }
         out(player, energy - price);
-        Forms.start(player, ModAttachments.form(player), SceneType.SILT_DEPLOY, null, player.position(), player.getYRot());
+        Forms.start(player, ModAttachments.form(player), kind == FormType.SCULTECH ? SceneType.SCULTECH_DEPLOY : SceneType.SILT_DEPLOY, null, player.position(), player.getYRot());
     }
 
     /** They are badly hurt. With a Reflex Beacon it comes out by itself, in the next tick: not in the middle of a hit. */
@@ -46,7 +47,8 @@ final class Deploying {
     }
 
     private static int price(ServerPlayer player) {
-        return player.hasInfiniteMaterials() ? 0 : (int) Math.round(ModConfig.SYNCED.siltDeploy.get() * Forms.costFactor(FormType.SILT));
+        FormType kind = ModAttachments.form(player).suit();
+        return player.hasInfiniteMaterials() ? 0 : (int) Math.round((kind == FormType.SCULTECH ? ModConfig.SYNCED.scultechDeploy : ModConfig.SYNCED.siltDeploy).get() * Forms.costFactor(kind));
     }
 
     /** The form key, while it is out. */
@@ -56,7 +58,7 @@ final class Deploying {
             return;
         }
         Calling.rest(Body.of(player));
-        Forms.start(player, ModAttachments.form(player), SceneType.SILT_RETRACT, null, player.position(), player.getYRot());
+        Forms.start(player, ModAttachments.form(player), ModAttachments.form(player).wears(FormType.SCULTECH) ? SceneType.SCULTECH_RETRACT : SceneType.SILT_RETRACT, null, player.position(), player.getYRot());
     }
 
     /** Worn from now on. That it still spreads is only a scene. */
@@ -66,7 +68,7 @@ final class Deploying {
         item.set(ModComponents.SUIT, Gantry.data(item).withEnergy(0));
         ModAttachments.setImplant(player, implant.withItem(item));
         ModAttachments.setVitals(player, ModAttachments.vitals(player).withEnergy(energy).withHeat(0F));
-        ModAttachments.setForm(player, ModAttachments.form(player).withWorn(Optional.of(FormType.SILT)).withSuit(item, false));
+        ModAttachments.setForm(player, ModAttachments.form(player).withWorn(Optional.of(Gantry.data(item).kind())).withSuit(item, false));
         store(player);
     }
 

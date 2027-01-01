@@ -45,12 +45,18 @@ public final class Tendrils {
             new Kind(1, 2.6F, 8.4F, 3.6F, 18, 32F, 1.5F, 0.1F, -1.3F, 0.85F, 0.8F),
             new Kind(-1, -2.6F, 8.4F, 3.6F, 18, 33F, 1.5F, 0.2F, -1.5F, 0.8F, 0.75F)};
 
+    /** Of the SculTech suit: both on the half that is sculk, folded along the back. */
+    private static final Kind[] SCULTECH = {
+            new Kind(1, 2F, 1.2F, 2.8F, 11, 19F, 0.85F, 0.75F, -2.9F, 0.35F, 0.9F),
+            new Kind(1, 3F, 3.6F, 2.8F, 9, 14F, 0.7F, 0.2F, -1.9F, 0.7F, 0.6F)};
+
     static Kind[] kinds(FormType worn) {
         return switch (worn) {
             case GRAPPLER -> GRAPPLER;
             case STALKER -> STALKER;
             case HOWLER -> HOWLER;
             case BROOD -> BROOD;
+            case SCULTECH -> SCULTECH;
             default -> REAVER;
         };
     }
@@ -82,7 +88,7 @@ public final class Tendrils {
         Limbs.clear();
     }
 
-    /** Client tick, every visible player who wears a symbiote. */
+    /** Client tick, every visible player who wears a symbiote or the SculTech suit. */
     public static void tick(Player player, FormType worn) {
         Back back = BACKS.computeIfAbsent(player.getUUID(), id -> new Back());
         Kind[] kinds = kinds(worn);
@@ -96,7 +102,7 @@ public final class Tendrils {
         back.position = position;
         float yaw = player.yBodyRot * Mth.DEG_TO_RAD, threat = ThreatSense.toLeft(player);
         double floor = player.onGround() ? position.y + 0.06 : -1.0E9;
-        for (int i = 0; i < kinds.length; i++) step(back.chains[i], kinds[i], position, yaw, player.tickCount, threat, floor, fresh);
+        for (int i = 0; i < kinds.length; i++) step(back.chains[i], kinds[i], position, yaw, player.tickCount, threat, floor, fresh, worn == FormType.SCULTECH ? 0.5 : 0.74);
         if (worn == FormType.GRAPPLER) Limbs.tick(player);
     }
 
@@ -109,7 +115,8 @@ public final class Tendrils {
         return tips;
     }
 
-    private static void step(Chain chain, Kind kind, Vec3 position, float yaw, int age, float threat, double floor, boolean fresh) {
+    /** @param keeps of its speed each tick. With the grip at the root more than 1 in all, it would run ahead of whoever flies. */
+    private static void step(Chain chain, Kind kind, Vec3 position, float yaw, int age, float threat, double floor, boolean fresh, double keeps) {
         Vector3f[] pose = pose(kind, age, threat);
         double segment = kind.length / kind.segments * PIXEL;
         for (int i = 0; i < pose.length; i++) {
@@ -120,7 +127,7 @@ public final class Tendrils {
             } else {
                 // The root obeys, the tip mostly has a will of its own.
                 double grip = Mth.lerp((double) i / kind.segments, 0.42, 0.13);
-                Vec3 speed = chain.now[i].subtract(chain.before[i]).scale(0.74);
+                Vec3 speed = chain.now[i].subtract(chain.before[i]).scale(keeps);
                 chain.before[i] = chain.now[i];
                 Vec3 next = chain.now[i].add(speed).add(wanted.subtract(chain.now[i]).scale(grip));
                 Vec3 way = next.subtract(chain.now[i - 1]);

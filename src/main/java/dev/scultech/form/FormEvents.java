@@ -34,10 +34,10 @@ public final class FormEvents {
     /** Ichor from one kill, at most. */
     private static final int KILL_CAP = 2_000;
 
-    /** Does a symbiote live in this one, worn or hidden? Or in whoever threw, shot or dropped it? Then sculk sensors and wardens take it for their own. */
+    /** Does a symbiote or a SculTech suit live in this one, worn or hidden? Or in whoever threw, shot or dropped it? Then sculk sensors and wardens take it for their own. */
     public static boolean kin(@Nullable Entity entity) {
         if (entity instanceof TraceableEntity thing && thing.getOwner() != entity) entity = thing.getOwner();
-        return entity instanceof Player player && ModAttachments.form(player).host() == Host.SYMBIOTE;
+        return entity instanceof Player player && (ModAttachments.form(player).host() == Host.SYMBIOTE || ModAttachments.form(player).host() == Host.FUSED);
     }
 
     /** Before equipment is compared with last tick, so what slipped past the lock never gives its bonus. */
@@ -46,7 +46,7 @@ public final class FormEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         Flight.observe(player);
         if (!player.isAlive() || ModAttachments.form(player).worn().isEmpty()) return;
-        if (ModAttachments.form(player).wears(FormType.SILT)) Deploying.store(player);
+        if (ModAttachments.form(player).deployed()) Deploying.store(player);
         else ArmourSwap.takeOff(player, null);
     }
 

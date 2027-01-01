@@ -15,7 +15,7 @@ final class Upkeep {
     private static final float COOLING = 0.5F;
     private static final int HEAL_PRICE = 40;
     private static final int HEAL_EVERY = 20;
-    private static final int HEAL_AFTER = 60;
+    private static final int HEAL_AFTER = 60; // the SculTech suit too, but it takes no ichor for it
     private static final int BITE_EVERY = 40;
     /** A starving symbiote stops biting at this health and hides. */
     static final float LETS_GO_AT = 4F;
@@ -35,6 +35,7 @@ final class Upkeep {
                 vitals = worn.isTech() ? tech(player, form, vitals, body) : symbiote(player, form, worn, vitals, body);
             }
             ModAttachments.setVitals(player, vitals);
+            if (worn == FormType.SCULTECH) mend(player, form, body);
             if (!worn.isTech() && vitals.ichor() == 0 && form.scene().isEmpty() && body.clock % BITE_EVERY == 0 && !player.hasInfiniteMaterials()) starve(player);
         }
         form = ModAttachments.form(player); // starving may have changed it
@@ -57,8 +58,20 @@ final class Upkeep {
         return energy == vitals.energy() ? vitals : vitals.withEnergy(energy);
     }
 
+    /** The sculk half closes wounds, with or without FE. */
+    private static void mend(ServerPlayer player, FormState form, Body body) {
+        if (form.scene().isEmpty() && body.clock % HEAL_EVERY == 0 && body.clock - body.lastHurt >= HEAL_AFTER && player.isAlive() && player.getHealth() < player.getMaxHealth()) {
+            player.heal(ModConfig.SYNCED.scultechHeal.get().floatValue());
+        }
+    }
+
     private static int solar(FormType suit) {
-        return (suit == FormType.SILT ? ModConfig.SYNCED.siltSolar : suit == FormType.STARLING ? ModConfig.SYNCED.starlingSolar : ModConfig.SYNCED.solarSkin).get();
+        return (switch (suit) {
+            case SILT -> ModConfig.SYNCED.siltSolar;
+            case STARLING -> ModConfig.SYNCED.starlingSolar;
+            case SCULTECH -> ModConfig.SYNCED.scultechSolar;
+            default -> ModConfig.SYNCED.solarSkin;
+        }).get();
     }
 
     /** FE per tick, before the config's factor. */

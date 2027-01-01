@@ -17,8 +17,13 @@ final class Strands {
      * @param points root to tip, in the pixels of the pose stack
      * @param root   half the thickness at the root, tip: at the tip
      * @param shine  0..1 brightness of its veins
+     * @param bone   it ends in a point of bone
      */
-    record Strand(Vector3f[] points, float root, float tip, float shine) {}
+    record Strand(Vector3f[] points, float root, float tip, float shine, boolean bone) {
+        Strand(Vector3f[] points, float root, float tip, float shine) {
+            this(points, root, tip, shine, true);
+        }
+    }
 
     static void submit(Canvas canvas, List<Strand> strands) {
         if (strands.isEmpty()) return;
@@ -82,7 +87,7 @@ final class Strands {
             Vector3f v = new Vector3f(dir).cross(u);
             float along = (float) i / n, r = strand.root + (strand.tip - strand.root) * along, taper = strand.root + (strand.tip - strand.root) * (i + 0.8F) / n;
             int row = n == 1 ? 3 : Math.min(7, i * 8 / n);
-            if (i == n - 1) row = 7;
+            if (i == n - 1 || row == 7) row = strand.bone ? 7 : 6;
             Vector3f a = c[i], b = new Vector3f(c[i + 1]).add(new Vector3f(dir).mul(i == n - 1 ? 0F : r * 0.5F)); // overlap hides gaps in the bends
             Vector3f[] low = ring(a, u, v, r), high = ring(b, u, v, taper);
             for (int k = 0; k < 4; k++) {

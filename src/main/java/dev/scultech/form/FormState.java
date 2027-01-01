@@ -148,9 +148,14 @@ public record FormState(Host host, Optional<Genome> genome, Optional<FormType> w
         return worn.isPresent() && worn.get().flies();
     }
 
-    /** A SILT is in them, and not out. */
+    /** A suit lives in them, and is not out. */
     public boolean asleep() {
-        return host == Host.NANITES && worn.isEmpty();
+        return host.implanted() && worn.isEmpty();
+    }
+
+    /** The one that lives in them is out. */
+    public boolean deployed() {
+        return worn.isPresent() && worn.get().implanted();
     }
 
     /** With the player, but not worn. */

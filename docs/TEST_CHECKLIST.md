@@ -573,3 +573,29 @@ Tested = by the automatic tests, by scripts that play the real game, or both.
 - [ ] Pad: with power the lamps pulse slowly. While it welds they pulse fast, the ring runs and the monitor moves.
 - [ ] The moving arm has the same metal as its column.
 - [ ] Fabricator: lamps pulse, the lime lights run while it works. You lie on it as before.
+
+# Update 10, phase 3: look of the SculTech suit
+
+Creative only so far, it has no recipe yet. Take the SculTech Suit from the SculTech tab and right-click with it: it moves into you.
+
+Painted, until its chamber exists: `/give @s scultech:scultech_suit[dyed_color=11546912,scultech:suit={kind:"scultech",energy:8000000}]`
+
+## Deploying
+- [ ] Hold G: sculk grows over your left side while plates lock onto the right. They meet in the middle and fuse with a flash and one sound.
+- [ ] Hold G again: the same backwards.
+- [ ] With armour on: it is gone while the suit is out and back on afterwards.
+- [ ] Die, relog and go through a portal, with the suit out and while it forms: there is still exactly one suit in you, and your armour.
+- [ ] A symbiote, RIVET, STARLING or SILT cannot be put on as well.
+
+## Look
+- [ ] F5: tech on your right, sculk on your left, as in the logo. Veins beat outwards from the heart, tendrils move on the back.
+- [ ] Sneak, swim, sleep, ride, draw a bow, with a wide and a slim skin: no skin shows, nothing flickers along the seam.
+- [ ] First person: a tech arm on the right, a sculk arm on the left. Hold a map to see both.
+- [ ] Painted (command above): only the tech half and its lights change, on the item too.
+
+## Flying
+- [ ] Press jump twice: it hovers. Sprint and forward: it flies. Hold V: boost (moves to Sprint in phase 4).
+- [ ] Flames come only from the tech side, the tendrils stream behind you.
+- [ ] Hold R: an amber beam from the tech arm.
+- [ ] Empty the energy in the air: it sinks gently instead of falling.
+- [ ] A second player sees all of this.

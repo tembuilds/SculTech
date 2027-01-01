@@ -30,7 +30,7 @@ public record FlightPose(float air, float flat, float tuck, float sink, float le
     public static final ContextKey<FlightPose> KEY = new ContextKey<>(SculTech.id("flight_pose"));
 
     /** The turn of the body in the space of the model. The same in the world is {@link Flying#before}. */
-    private Quaternionf body() {
+    public Quaternionf body() {
         return new Quaternionf().rotateX(lean).rotateY(-bank);
     }
 

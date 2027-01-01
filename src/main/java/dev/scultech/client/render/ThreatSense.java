@@ -28,7 +28,7 @@ public final class ThreatSense {
         Tendrils.clear();
     }
 
-    /** Client tick, players who wear a symbiote. Also moves the tendrils that point there. */
+    /** Client tick, players who wear a symbiote or the SculTech suit. Also moves the tendrils that point there. */
     public static void tick(Player player) {
         float[] side = SIDES.computeIfAbsent(player.getUUID(), id -> new float[2]);
         if (player.tickCount % 5 == 0) {

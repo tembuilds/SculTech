@@ -14,18 +14,25 @@ import net.minecraft.world.level.Level;
 public final class DedicatedSuit {
     private static final String G = "key.scultech.form", V = "key.scultech.move";
     private static Script script;
+    private static FormType suit;
 
     public static Script create() {
+        return play(FormType.SILT, 4_000_000, 30_000);
+    }
+
+    /** @param energy of a full one, @param price of coming out */
+    static Script play(FormType type, int energy, int price) {
+        suit = type;
         script = new Script().hud(true).run("no pause", mc -> mc.options.pauseOnLostFocus = false).check("not singleplayer", () -> Minecraft.getInstance().getSingleplayerServer() == null);
         say("gamemode survival");
         say("tp @s 0.5 -60 0.5 180 0");
-        say("scultech host silt");
+        say("scultech host " + type.getSerializedName());
         for (String piece : new String[] {"head with diamond_helmet", "chest with diamond_chestplate[enchantments={\"minecraft:binding_curse\":1}]", "legs with diamond_leggings", "feet with diamond_boots"}) say("item replace entity @s armor." + piece);
-        script.ticks(10).check("armour on", DedicatedSuit::armoured).check("knows its charge", () -> ModAttachments.charge(Minecraft.getInstance().player) > 3_000_000).shot("suit_server_before");
+        script.ticks(10).check("armour on", DedicatedSuit::armoured).check("knows its charge", () -> ModAttachments.charge(Minecraft.getInstance().player) > energy * 3 / 4).shot("suit_server_before");
         key();
         script.ticks(30).shot("suit_server_out");
         out();
-        script.check("armour away", DedicatedSuit::bare).check("paid for it", () -> ModAttachments.vitals(Minecraft.getInstance().player).energy() < 3_970_001);
+        script.check("armour away", DedicatedSuit::bare).check("paid for it", () -> ModAttachments.vitals(Minecraft.getInstance().player).energy() <= energy - price);
         key();
         in();
         script.check("armour back", DedicatedSuit::armoured);
@@ -33,7 +40,7 @@ public final class DedicatedSuit {
         out();
         script.hold(V).ticks(2).release(V).until("hovers", 60, () -> form().flight() == FlightMode.HOVER).ticks(10).shot("suit_server_hover");
         say("execute in minecraft:the_nether run tp @s 0 100 0");
-        script.until("in the Nether", 200, () -> Minecraft.getInstance().level.dimension() == Level.NETHER).ticks(20).check("still out", () -> form().wears(FormType.SILT)).check("armour still away", DedicatedSuit::bare);
+        script.until("in the Nether", 200, () -> Minecraft.getInstance().level.dimension() == Level.NETHER).ticks(20).check("still out", () -> form().wears(suit)).check("armour still away", DedicatedSuit::bare);
         say("execute in minecraft:overworld run tp @s 0.5 -60 0.5 180 0");
         script.until("back", 200, () -> Minecraft.getInstance().level.dimension() == Level.OVERWORLD).ticks(20);
         say("gamerule keep_inventory true");
@@ -50,7 +57,7 @@ public final class DedicatedSuit {
     }
 
     private static void out() {
-        script.until("out", 80, () -> form().ready() && form().wears(FormType.SILT)).ticks(5);
+        script.until("out", 80, () -> form().ready() && form().wears(suit)).ticks(5);
     }
 
     private static void in() {

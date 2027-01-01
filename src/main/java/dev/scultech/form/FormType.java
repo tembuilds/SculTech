@@ -18,7 +18,9 @@ public enum FormType implements StringRepresentable {
     STARLING(Path.TECH, 1_600_000),
     /** Nanobots that live in their wearer, see {@link Implanting}. The capacity is the default of the config too. */
     SILT(Path.TECH, 4_000_000),
-    GRAPPLER(Path.SYMBIOTE, 2_000);
+    GRAPPLER(Path.SYMBIOTE, 2_000),
+    /** Half suit, half symbiote, and lives in its wearer like the SILT. For energy and modules it is tech. The capacity is the default of the config too. */
+    SCULTECH(Path.TECH, 8_000_000);
 
     public enum Path { TECH, SYMBIOTE }
 
@@ -40,14 +42,19 @@ public enum FormType implements StringRepresentable {
         return path == Path.TECH;
     }
 
-    /** Lives in its wearer as {@link Host#NANITES}, comes out by itself and has no pad: other machines than a gantry build, paint and charge it. */
+    /** Lives in its wearer as {@link #host}, comes out by itself and has no pad: other machines than a gantry build, paint and charge it. */
     public boolean implanted() {
-        return this == SILT;
+        return this == SILT || this == SCULTECH;
+    }
+
+    /** What its wearer hosts. Only for those that are {@link #implanted}. */
+    Host host() {
+        return this == SCULTECH ? Host.FUSED : Host.NANITES;
     }
 
     /** Carries its wearer through the air, and has the laser that goes with it. */
     public boolean flies() {
-        return this == STARLING || this == SILT;
+        return this == STARLING || implanted();
     }
 
     @Override

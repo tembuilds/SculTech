@@ -89,11 +89,15 @@ public final class ModConfig {
                 ModConfigSpec.DoubleValue hoverSpeed, ModConfigSpec.DoubleValue flySpeed, ModConfigSpec.DoubleValue boostSpeed,
                 ModConfigSpec.IntValue cutterCost, ModConfigSpec.DoubleValue cutterDamage, ModConfigSpec.DoubleValue cutterMost, ModConfigSpec.DoubleValue cutterRange, ModConfigSpec.DoubleValue cutterHeat) {}
 
-        private Flyer starlingFlyer, siltFlyer;
+        // The SculTech suit.
+        public ModConfigSpec.IntValue scultechEnergy, scultechReserve, scultechDeploy, scultechHit, scultechSolar;
+        public ModConfigSpec.DoubleValue scultechHeal;
+
+        private Flyer starlingFlyer, siltFlyer, scultechFlyer;
 
         /** For all others the numbers of the Starling. */
         public Flyer flyer(FormType suit) {
-            return suit == FormType.SILT ? siltFlyer : starlingFlyer;
+            return suit == FormType.SILT ? siltFlyer : suit == FormType.SCULTECH ? scultechFlyer : starlingFlyer;
         }
 
         /** Read them with {@link FormStat#of}. */
@@ -165,6 +169,7 @@ public final class ModConfig {
                 stats.put(form, values);
                 if (form == FormType.STARLING) starling(b);
                 if (form == FormType.SILT) silt(b);
+                if (form == FormType.SCULTECH) scultech(b);
                 b.pop();
             }
 
@@ -374,6 +379,28 @@ public final class ModConfig {
             gripCost = whole(b, "gripCost", "Climbing: mB of ichor per half second. Multiplied by wornIchorCost.", 2, 0, 2_000);
             blockReach = number(b, "blockReach", "Blocks: how far away you can break and place them, in blocks.", 10.0, 4.5, 60.0);
             b.pop();
+        }
+
+        private void scultech(ModConfigSpec.Builder b) {
+            scultechEnergy = whole(b, "scultechEnergy", "FE the suit holds.", 8_000_000, 1_000, 1_000_000_000);
+            scultechReserve = whole(b, "scultechReserve", "Reserve Cell: extra FE this suit holds.", 4_000_000, 0, 1_000_000_000);
+            scultechDeploy = whole(b, "scultechDeploy", "FE from the suit for putting it on.", 40_000, 0, 1_000_000);
+            scultechHit = whole(b, "scultechHit", "FE for every point of damage that hits the suit.", 300, 0, 100_000);
+            scultechHeal = number(b, "scultechHeal", "Health the sculk half heals per second, from 3 seconds after a hit.", 1.0, 0.0, 100.0);
+            scultechSolar = whole(b, "scultechSolar", "Solar Skin in a SculTech suit: FE per tick in daylight. Wearing that suit uses 60.", 120, 0, 10_000);
+            scultechFlyer = new Flyer(whole(b, "scultechWorn", "FE per tick for wearing it.", 60, 0, 100_000),
+                    whole(b, "scultechLaunchCost", "FE for a jump start.", 10_000, 0, 1_000_000),
+                    whole(b, "scultechHoverCost", "FE per tick while hovering.", 160, 0, 100_000),
+                    whole(b, "scultechFlyCost", "FE per tick while flying.", 320, 0, 100_000),
+                    whole(b, "scultechBoostCost", "FE per tick while boosting.", 1_000, 0, 100_000),
+                    number(b, "scultechHoverSpeed", "Blocks per second while hovering.", 9.0, 1.0, 40.0),
+                    number(b, "scultechFlySpeed", "Blocks per second while flying.", 30.0, 1.0, 80.0),
+                    number(b, "scultechBoostSpeed", "Blocks per second while boosting.", 54.0, 1.0, 120.0),
+                    whole(b, "scultechBeamCost", "Beam: FE per tick.", 600, 0, 100_000),
+                    number(b, "scultechBeamDamage", "Beam: damage every half second.", 12.0, 0.0, 1_000.0),
+                    number(b, "scultechBeamMost", "Beam: damage after staying on the same target.", 20.0, 0.0, 1_000.0),
+                    number(b, "scultechBeamRange", "Beam: how far it reaches, in blocks.", 64.0, 4.0, 128.0),
+                    number(b, "scultechBeamHeat", "Beam: heat per tick. The suit cools by 0.5 per tick, and it overheats at 100.", 1.2, 0.0, 100.0));
         }
 
         private void silt(ModConfigSpec.Builder b) {

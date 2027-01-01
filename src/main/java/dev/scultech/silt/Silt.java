@@ -43,6 +43,10 @@ public final class Silt {
     public static final DeferredItem<ImplantItem> IMPLANT = ITEMS.registerItem("silt_implant", ImplantItem::new,
             () -> new Item.Properties().stacksTo(1).fireResistant().component(ModComponents.SUIT, SuitData.core(FormType.SILT)));
 
+    /** Half suit, half symbiote, while it lives in nobody. */
+    public static final DeferredItem<SculTechItem> SCULTECH = ITEMS.registerItem("scultech_suit", SculTechItem::new,
+            () -> new Item.Properties().stacksTo(1).fireResistant().component(ModComponents.SUIT, SuitData.core(FormType.SCULTECH)));
+
     /** FE that a fabricator taken up as an item still holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED = ModComponents.TYPES.registerComponentType("stored_energy",
             b -> b.persistent(Codec.intRange(0, FabricatorBlockEntity.CAPACITY)).networkSynchronized(ByteBufCodecs.VAR_INT));

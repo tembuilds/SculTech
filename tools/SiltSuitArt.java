@@ -24,27 +24,7 @@ final class SiltSuitArt {
 
     static void make() throws Exception {
         for (int i = 0; i < stir.length; i++) stir[i] = image();
-        for (Box b : SiltShape.PAINTED) {
-            int w = b.w() * S, h = b.h() * S, d = b.d() * S, u = b.u() * S, v = b.v() * S;
-            // As ModelPart unfolds a box: the side at -x, the front (-z), the side at +x, the back; above them the top (-y) and the underside.
-            for (int j = 0; j < h; j++) {
-                double y = b.y() + (j + 0.5) / S;
-                for (int i = 0; i < d; i++) {
-                    pixel(b, u + i, v + d + j, b.x(), y, b.z() + b.d() - (i + 0.5) / S, -1, 0, 0, i == 0 || i == d - 1 || j == 0 || j == h - 1);
-                    pixel(b, u + d + w + i, v + d + j, b.x() + b.w(), y, b.z() + (i + 0.5) / S, 1, 0, 0, i == 0 || i == d - 1 || j == 0 || j == h - 1);
-                }
-                for (int i = 0; i < w; i++) {
-                    pixel(b, u + d + i, v + d + j, b.x() + (i + 0.5) / S, y, b.z(), 0, 0, -1, i == 0 || i == w - 1 || j == 0 || j == h - 1);
-                    pixel(b, u + 2 * d + w + i, v + d + j, b.x() + b.w() - (i + 0.5) / S, y, b.z() + b.d(), 0, 0, 1, i == 0 || i == w - 1 || j == 0 || j == h - 1);
-                }
-            }
-            for (int j = 0; j < d; j++) for (int i = 0; i < w; i++) {
-                double x = b.x() + (i + 0.5) / S, z = b.z() + b.d() - (j + 0.5) / S;
-                boolean edge = i == 0 || i == w - 1 || j == 0 || j == d - 1;
-                pixel(b, u + d + i, v + j, x, b.y(), z, 0, -1, 0, edge);
-                pixel(b, u + d + w + i, v + j, x, b.y() + b.h(), z, 0, 1, 0, edge);
-            }
-        }
+        for (Box b : SiltShape.PAINTED) faces(b, (px, py, x, y, z, nx, ny, nz, edge) -> pixel(b, px, py, x, y, z, nx, ny, nz, edge));
         String[] names = {"", "_glow", "_seam", "_paint", "_trim", "_lamp", "_wire", "_flash", "_spread", "_thin"};
         BufferedImage[] all = {base, glow, seam, paint, trim, lamp, wire, flash, spread, thin};
         for (int i = 0; i < all.length; i++) ArtMaker.save(all[i], "entity/silt/suit" + names[i]);
@@ -53,6 +33,33 @@ final class SiltSuitArt {
         BufferedImage skin = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) skin.setRGB(x, y, ArtMaker.pick(BAND, 0.2 + 0.4 * ArtMaker.hash(x, y, 430)));
         ArtMaker.save(skin, "entity/silt/skin");
+    }
+
+    /** A pixel of the texture, and where that is on the limb. edge: at the rim of its face. */
+    interface Texel {
+        void at(int px, int py, double x, double y, double z, int nx, int ny, int nz, boolean edge);
+    }
+
+    static void faces(dev.scultech.client.render.suit.SuitBox b, Texel out) {
+        int w = b.w() * S, h = b.h() * S, d = b.d() * S, u = b.u() * S, v = b.v() * S;
+        // As ModelPart unfolds a box: the side at -x, the front (-z), the side at +x, the back; above them the top (-y) and the underside.
+        for (int j = 0; j < h; j++) {
+            double y = b.y() + (j + 0.5) / S;
+            for (int i = 0; i < d; i++) {
+                out.at(u + i, v + d + j, b.x(), y, b.z() + b.d() - (i + 0.5) / S, -1, 0, 0, i == 0 || i == d - 1 || j == 0 || j == h - 1);
+                out.at(u + d + w + i, v + d + j, b.x() + b.w(), y, b.z() + (i + 0.5) / S, 1, 0, 0, i == 0 || i == d - 1 || j == 0 || j == h - 1);
+            }
+            for (int i = 0; i < w; i++) {
+                out.at(u + d + i, v + d + j, b.x() + (i + 0.5) / S, y, b.z(), 0, 0, -1, i == 0 || i == w - 1 || j == 0 || j == h - 1);
+                out.at(u + 2 * d + w + i, v + d + j, b.x() + b.w() - (i + 0.5) / S, y, b.z() + b.d(), 0, 0, 1, i == 0 || i == w - 1 || j == 0 || j == h - 1);
+            }
+        }
+        for (int j = 0; j < d; j++) for (int i = 0; i < w; i++) {
+            double x = b.x() + (i + 0.5) / S, z = b.z() + b.d() - (j + 0.5) / S;
+            boolean edge = i == 0 || i == w - 1 || j == 0 || j == d - 1;
+            out.at(u + d + i, v + j, x, b.y(), z, 0, -1, 0, edge);
+            out.at(u + d + w + i, v + j, x, b.y() + b.h(), z, 0, 1, 0, edge);
+        }
     }
 
     /** How far from a line, in model pixels, below which the second colour or the light shows. */

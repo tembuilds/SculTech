@@ -15,12 +15,12 @@ import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /** Thrust as solid pixel boxes in the colour of the suit's lights. Gathered as plain numbers and drawn as one piece, so a flying player costs one draw. Blocks. */
-final class Flames {
+public final class Flames {
     private static final RenderType TYPE = RenderTypes.entityCutoutCull(SculTech.id("textures/entity/starling/flame.png"));
     /** Tiles of the texture, 16 pixels each, grey. TORN has holes. */
     static final int CORE = 0, BRIGHT = 1, TORN = 2, DIM = 3;
     private static final int PLAIN = 0xA47CFF, FIELDS = 9;
-    static final float PIXEL = 1 / 16F;
+    public static final float PIXEL = 1 / 16F;
 
     private float[] boxes = new float[FIELDS * 48];
     private int used;
@@ -52,7 +52,7 @@ final class Flames {
      *
      * @param way where it blows, length 1; @param length and radius in pixels of size {@code unit}; @param age ticks
      */
-    void jet(Vector3f at, Vector3f way, float length, float radius, float unit, int seed, float age) {
+    public void jet(Vector3f at, Vector3f way, float length, float radius, float unit, int seed, float age) {
         if (length < 0.6F) return;
         boolean calm = ModConfig.CLIENT.lessFlashing.get();
         int beat = (int) (age * (calm ? 0.25F : 1F));
@@ -94,14 +94,14 @@ final class Flames {
     }
 
     /** 0..1 */
-    static float hash(int seed, int i) {
+    public static float hash(int seed, int i) {
         int h = seed * 374761393 + i * 668265263;
         h = (h ^ h >>> 13) * 1274126177;
         return ((h ^ h >>> 16) & 0xFFFF) / 65536F;
     }
 
     /** Once, and nothing may be added afterwards: it is drawn later. @param tint the painted lights of the suit, 0 = as built */
-    void submit(PoseStack pose, SubmitNodeCollector collector, int tint) {
+    public void submit(PoseStack pose, SubmitNodeCollector collector, int tint) {
         if (used == 0) return;
         int base = tint == 0 ? PLAIN : tint & 0xFFFFFF;
         int core = mix(base, 0xFFFFFF, 0.88F), bright = mix(base, 0xFFFFFF, 0.42F), dim = mix(base, 0, 0.22F);

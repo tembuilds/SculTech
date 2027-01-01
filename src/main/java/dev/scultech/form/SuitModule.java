@@ -45,7 +45,7 @@ public enum SuitModule implements StringRepresentable {
     public static int slots(FormType suit) {
         return switch (suit) {
             case STARLING -> 5;
-            case SILT -> MOST;
+            case SILT, SCULTECH -> MOST;
             default -> 3;
         };
     }

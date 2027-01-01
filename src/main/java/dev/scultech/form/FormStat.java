@@ -11,21 +11,21 @@ import net.minecraft.network.chat.Component;
 
 /** What a form does to its wearer's body, with the default for each form. The config has the last word, see {@link #of}. */
 public enum FormStat {
-    ARMOUR("armour", Unit.POINTS, false, 0, 30, 20, 18, 15, 16, 14, 20, 20, 16),
-    TOUGHNESS("toughness", Unit.POINTS, false, 0, 20, 8, 6, 4, 4, 4, 12, 16, 5),
+    ARMOUR("armour", Unit.POINTS, false, 0, 30, 20, 18, 15, 16, 14, 20, 20, 16, 24),
+    TOUGHNESS("toughness", Unit.POINTS, false, 0, 20, 8, 6, 4, 4, 4, 12, 16, 5, 20),
     /** Taken off after armour. */
-    REDUCTION("reduction", Unit.PERCENT, false, 0, 100, 30, 25, 20, 20, 15, 50, 50, 20),
-    KNOCKBACK("knockback", Unit.PERCENT, false, 0, 100, 50, 20, 0, 30, 10, 40, 50, 40),
+    REDUCTION("reduction", Unit.PERCENT, false, 0, 100, 30, 25, 20, 20, 15, 50, 50, 20, 70),
+    KNOCKBACK("knockback", Unit.PERCENT, false, 0, 100, 50, 20, 0, 30, 10, 40, 50, 40, 60),
     /** Extra blocks one may fall without damage. The Starling needs none: with power it never falls hard, see FormDamage. */
-    SAFE_FALL("safeFall", Unit.BLOCKS, false, 0, 1_000, 12, 8, 12, 8, 8, 0, 0, 10),
-    DAMAGE("damage", Unit.POINTS, true, 0, 100, 4, 2, 0, 0, 1, 6, 8, 1),
-    ATTACK_SPEED("attackSpeed", Unit.PERCENT, true, -90, 500, -10, 20, 0, 0, 0, 0, 0, 0),
-    SPEED("speed", Unit.PERCENT, true, -90, 500, -10, 10, 25, 5, 0, 10, 20, -5),
-    JUMP("jump", Unit.BLOCKS, true, 0, 10, 0, 0, 1, 0, 0, 0, 0, 0),
+    SAFE_FALL("safeFall", Unit.BLOCKS, false, 0, 1_000, 12, 8, 12, 8, 8, 0, 0, 10, 0),
+    DAMAGE("damage", Unit.POINTS, true, 0, 100, 4, 2, 0, 0, 1, 6, 8, 1, 10),
+    ATTACK_SPEED("attackSpeed", Unit.PERCENT, true, -90, 500, -10, 20, 0, 0, 0, 0, 0, 0, 0),
+    SPEED("speed", Unit.PERCENT, true, -90, 500, -10, 10, 25, 5, 0, 10, 20, -5, 25),
+    JUMP("jump", Unit.BLOCKS, true, 0, 10, 0, 0, 1, 0, 0, 0, 0, 0, 0),
     /** On top of the 0.6 blocks everybody can walk up. */
-    STEP("step", Unit.STEP, true, 0, 5, 0, 0, 0.4, 0, 0, 0.4, 0.4, 0.4),
-    MINING("mining", Unit.PERCENT, true, -90, 500, 25, 0, 0, 0, 0, 50, 75, 25),
-    SWIMMING("swimming", Unit.PERCENT, true, -90, 500, -20, 0, 20, 10, 0, 0, 0, 0);
+    STEP("step", Unit.STEP, true, 0, 5, 0, 0, 0.4, 0, 0, 0.4, 0.4, 0.4, 0.4),
+    MINING("mining", Unit.PERCENT, true, -90, 500, 25, 0, 0, 0, 0, 50, 75, 25, 100),
+    SWIMMING("swimming", Unit.PERCENT, true, -90, 500, -20, 0, 20, 10, 0, 0, 0, 0, 0);
 
     private enum Unit { POINTS, PERCENT, BLOCKS, STEP }
 
@@ -37,9 +37,9 @@ public enum FormStat {
     final boolean boost;
     public final double min, max;
     private final Unit unit;
-    private final double rivet, reaver, stalker, howler, brood, starling, silt, grappler;
+    private final double rivet, reaver, stalker, howler, brood, starling, silt, grappler, scultech;
 
-    FormStat(String key, Unit unit, boolean boost, double min, double max, double rivet, double reaver, double stalker, double howler, double brood, double starling, double silt, double grappler) {
+    FormStat(String key, Unit unit, boolean boost, double min, double max, double rivet, double reaver, double stalker, double howler, double brood, double starling, double silt, double grappler, double scultech) {
         this.key = key;
         this.unit = unit;
         this.boost = boost;
@@ -53,6 +53,7 @@ public enum FormStat {
         this.starling = starling;
         this.silt = silt;
         this.grappler = grappler;
+        this.scultech = scultech;
     }
 
     public double standard(FormType form) {
@@ -65,6 +66,7 @@ public enum FormStat {
             case STARLING -> starling;
             case SILT -> silt;
             case GRAPPLER -> grappler;
+            case SCULTECH -> scultech;
         };
     }
 

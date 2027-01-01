@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "scultech:item/scultech_suit",
+    "tints": [
+      { "type": "minecraft:constant", "value": -1 },
+      { "type": "scultech:paint", "channel": "primary", "built": "#8995A0" },
+      { "type": "scultech:paint", "channel": "secondary", "built": "#CF7D4E" },
+      { "type": "scultech:paint", "channel": "glow", "built": "#FFB23E" }
+    ]
+  }
+}

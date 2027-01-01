@@ -84,7 +84,7 @@ final class Slots {
         Slot card = ability == null ? LOCKED : CARDS.get(ability);
         return switch (form) {
             case RIVET -> new Slot[] {LANCE, LEAP, card};
-            case STARLING -> new Slot[] {CUTTER, BOOST, card};
+            case STARLING, SCULTECH -> new Slot[] {CUTTER, BOOST, card};
             case SILT -> new Slot[] {DUST, BOOST, card};
             case REAVER -> new Slot[] {LASH, TENDRIL, ECHO};
             case STALKER -> new Slot[] {POUNCE, TENDRIL, ECHO};

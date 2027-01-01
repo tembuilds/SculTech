@@ -1,7 +1,7 @@
 # Update 10: the SculTech suit
 
-Status: **waiting for approval.** Nothing of it is built.
-All numbers go into the config unless section 7 says otherwise. Section 6 lists what to decide.
+Status: **approved on 2027-01-01** as written: the recipe uses up the SILT and three grown symbiotes.
+All numbers go into the config unless section 7 says otherwise. Section 6 lists what was decided. Phase 3 is built, see notes/scultech.md.
 
 ## 1. Look
 ![Concept beside the logo](images/scultech_concept.png)
@@ -159,10 +159,10 @@ With both valves low nothing is lost, but it is slow. At 0% stability the fusion
 | Hardcore | The suit drops as an item |
 | Relog, other dimension, crash while it forms | It counts as off. Nothing is lost |
 
-## 6. Please decide
-1. **Is the SILT used up?** I recommend yes: it makes the suit the end of the tech path, and its modules come back to you. Otherwise the chamber takes a SILT Core and 4 Nanobot Canisters instead, for 4,000,000 FE less, and you keep your SILT.
-2. **Three symbiotes, used up?** I recommend yes, one for each sculk ability. The cheaper version takes only one fully grown symbiote of any strand.
-3. **Boost on Sprint.** V boosts on the other suits, but here V is the sculk arm. I recommend pressing Sprint a second time and holding it. Not Jump: that already means up, and twice means stop.
+## 6. Decided on 2027-01-01
+1. **The SILT is used up.** Its modules come back to you.
+2. **Three grown symbiotes are used up**, one for each sculk ability.
+3. **Boost is on Sprint**: press it a second time and hold it. V is the sculk arm here. Not Jump: that already means up, and twice means stop.
 
 ## 7. Upgrades, for phase 6
 **Modules that fit:** Focus Lens, Shock Plating, Cooling Vents, Servo Boosters, Reserve Cell, Solar Skin, Boring Gauntlet, Sealed Helmet, Ore Scanner (Sneak + R), Overdrive Thrusters, Quarry Lens, Reflex Beacon, Long Arm, Gyro Frame, Magnet Coil, Deflector, Adaptive Plating. Not the nanobot modules, they need a SILT, and not Strike Fins and Leap Jets.

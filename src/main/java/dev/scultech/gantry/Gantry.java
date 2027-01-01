@@ -111,6 +111,7 @@ public final class Gantry {
         return switch (kind) {
             case STARLING -> STARLING_SUIT.get();
             case SILT -> Silt.IMPLANT.get();
+            case SCULTECH -> Silt.SCULTECH.get();
             default -> RIVET_SUIT.get();
         };
     }
@@ -152,7 +153,7 @@ public final class Gantry {
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, PAD_ENTITY.get(), (pad, side) -> pad.energy);
         event.registerBlockEntity(Capabilities.Item.BLOCK, PAD_ENTITY.get(), (pad, side) -> pad.supply);
-        event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new SuitEnergy(access), RIVET_SUIT, STARLING_SUIT, Silt.IMPLANT);
+        event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new SuitEnergy(access), RIVET_SUIT, STARLING_SUIT, Silt.IMPLANT, Silt.SCULTECH);
     }
 
     public static void register(IEventBus modBus) {

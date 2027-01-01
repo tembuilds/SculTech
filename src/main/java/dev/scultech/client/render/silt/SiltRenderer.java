@@ -48,6 +48,11 @@ public final class SiltRenderer implements FormRenderer {
 
     private @Nullable SiltBody body;
 
+    /** For whoever is covered from head to foot. */
+    public static PlayerSkin dark(PlayerModelType model) {
+        return SKINS.get(model);
+    }
+
     @Override
     public void bake(EntityModelSet models) {
         if (body == null) body = new SiltBody();
@@ -206,7 +211,7 @@ public final class SiltRenderer implements FormRenderer {
         if (all || upTo > 23F) state.showLeftPants = state.showRightPants = false;
         state.showExtraEars = false;
         state.arrowCount = state.stingerCount = 0; // swallowed
-        if (all) state.skin = SKINS.get(state.skin.model());
+        if (all) state.skin = dark(state.skin.model());
     }
 
     /** Coming out it lifts their chin and opens their hands a little. They may walk and fight meanwhile, so nothing else is held. */

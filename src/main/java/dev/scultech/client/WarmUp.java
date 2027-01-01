@@ -4,6 +4,7 @@ import dev.scultech.SculTech;
 import dev.scultech.client.hud.HudClient;
 import dev.scultech.client.render.FormRenderers;
 import dev.scultech.client.render.ThreatSense;
+import dev.scultech.client.render.scultech.ScultechBody;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -20,6 +21,7 @@ public final class WarmUp {
         if (done) return;
         done = true;
         FormRenderers.SYMBIOTE.preload(event.getPlayer());
+        ScultechBody.preload();
         HudClient.preload();
         ThreatSense.tick(event.getPlayer());
     }

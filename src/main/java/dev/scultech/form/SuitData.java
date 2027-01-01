@@ -120,6 +120,7 @@ public record SuitData(Optional<UUID> id, int sections, int energy, List<SuitMod
         return switch (kind) {
             case STARLING -> config.starlingEnergy.get() + (cell ? config.starlingReserve.get() : 0);
             case SILT -> config.siltEnergy.get() + (cell ? config.siltReserve.get() : 0);
+            case SCULTECH -> config.scultechEnergy.get() + (cell ? config.scultechReserve.get() : 0);
             default -> kind.capacity + (cell ? config.reserveCell.get() : 0);
         };
     }

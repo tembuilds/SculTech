@@ -76,6 +76,7 @@ public final class ModTab {
         output.accept(Silt.CORE);
         output.accept(Silt.FABRICATOR_ITEM);
         output.accept(Gantry.sample(FormType.SILT));
+        output.accept(Gantry.sample(FormType.SCULTECH));
         output.accept(Components.BLANK_MODULE);
         Gantry.MODULES.values().forEach(output::accept);
         output.accept(CreativeSources.ENERGY);

@@ -15,6 +15,7 @@ import dev.scultech.form.Scene;
 import dev.scultech.form.SceneType;
 import dev.scultech.form.Vitals;
 import dev.scultech.registry.ModAttachments;
+import dev.scultech.silt.SculTechItem;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -98,7 +99,7 @@ final class FormHud {
         // What the gauge is about: the thing worn, or else the thing that hides in the player.
         StrandHud.tick(player, form.worn().orElse(null));
         FlightHud.tick(player);
-        FormType gauge = form.worn().or(() -> form.genome().map(genome -> genome.strain().form())).orElse(form.asleep() ? FormType.SILT : null);
+        FormType gauge = form.worn().or(() -> form.genome().map(genome -> genome.strain().form())).orElse(form.asleep() ? form.suit() : null);
         boolean fresh = gauge != last;
         last = gauge;
         if (gauge == null) return;
@@ -130,7 +131,7 @@ final class FormHud {
     private static float boot(@Nullable Scene scene, float frame) {
         if (scene == null || scene.type().kind == SceneType.Kind.NEUTRAL) return Math.min(BOOTED, BOOT.now + 1F);
         if (scene.type() == SceneType.RIVET_UNFOLD) return Math.clamp(frame - 12F, 0F, BOOTED);
-        if (scene.type() == SceneType.STARLING_CALL || scene.type() == SceneType.STARLING_DRESS || scene.type() == SceneType.SILT_DEPLOY) return Math.clamp(frame - scene.type().lock(BodyPart.HEAD), 0F, BOOTED);
+        if (scene.type() == SceneType.STARLING_CALL || scene.type() == SceneType.STARLING_DRESS || scene.type().comesOut()) return Math.clamp(frame - scene.type().lock(BodyPart.HEAD), 0F, BOOTED);
         return scene.type() == SceneType.RIVET_DRESS ? Math.clamp(frame - 112F, 0F, BOOTED) : Math.max(0F, 8F - frame * 1.6F);
     }
 
@@ -190,8 +191,12 @@ final class FormHud {
         } else if (form.asleep()) {
             // Under the skin: only what it is made of, and its charge below.
             int middle = x + place.knot(), light = theme(form);
-            float share = AMOUNT.at(partial) / form.capacity(FormType.SILT);
-            TechPanel.swarm(graphics, middle, y + KNOT_Y, SWARM.at(partial), time, ARGB.scaleRGB(light, calm() ? 0.75F : 0.72F + 0.1F * Mth.sin(time * 0.07F)));
+            float share = AMOUNT.at(partial) / form.capacity(form.suit());
+            if (form.suit() == FormType.SCULTECH) { // both halves of its heart
+                graphics.fill(middle - 4, y + KNOT_Y - 4, middle, y + KNOT_Y + 4, 0xFF000000 | SculTechItem.CYAN);
+                graphics.fill(middle, y + KNOT_Y - 4, middle + 4, y + KNOT_Y + 4, light);
+                graphics.fill(middle - 1, y + KNOT_Y - 1, middle + 1, y + KNOT_Y + 1, 0xFFFFFFFF);
+            } else TechPanel.swarm(graphics, middle, y + KNOT_Y, SWARM.at(partial), time, ARGB.scaleRGB(light, calm() ? 0.75F : 0.72F + 0.1F * Mth.sin(time * 0.07F)));
             ring(graphics, middle, y + KNOT_Y, hold, glow, TechPanel.pale(light));
             String percent = Math.round(share * 100F) + "%";
             int half = Tiny.width(percent) / 2;
@@ -208,13 +213,13 @@ final class FormHud {
     private static String keyDoes(FormState form, LocalPlayer player) {
         if (form.stowed()) return form.carries(FormType.STARLING) ? "starling_call" : "unfold";
         if (form.asleep()) return "silt_out";
-        if (form.flies()) return FlightControl.mode(player) != FlightMode.NONE ? "starling_land" : form.wears(FormType.SILT) ? "silt_in" : "starling_off";
+        if (form.flies()) return FlightControl.mode(player) != FlightMode.NONE ? "starling_land" : form.deployed() ? "silt_in" : "starling_off";
         return form.worn().isEmpty() ? "call" : form.worn().get().isTech() ? "take_off" : "retract";
     }
 
     /** The colour of the symbiote, or of the suit's lights: as painted, else as built. Light enough to be read on the dark plate behind the hint. */
     static int theme(FormState form) {
-        boolean silt = form.asleep() || form.wears(FormType.SILT), suit = silt || form.stowed() || form.worn().filter(FormType::isTech).isPresent();
+        boolean silt = form.suit() == FormType.SILT && (form.asleep() || form.deployed()), suit = form.asleep() || form.stowed() || form.worn().filter(FormType::isTech).isPresent();
         int colour = !suit && form.genome().isPresent() ? form.genome().get().colour() : form.colours().glow() != 0 ? form.colours().glow() : silt ? TechPanel.LIME : form.suit() == FormType.STARLING ? TechPanel.VIOLET : TechPanel.AMBER;
         return readable(0xFF000000 | colour);
     }

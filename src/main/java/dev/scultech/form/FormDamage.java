@@ -25,10 +25,12 @@ import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 /** What a form does to a hit, on top of the armour attributes. */
 @EventBusSubscriber(modid = SculTech.MODID)
 final class FormDamage {
-    private static final int ENERGY_PER_POINT = 200; // the SILT has its own
+    private static final int ENERGY_PER_POINT = 200; // what lives in its wearer has its own
     private static final float LIGHTNING_LOSS = 0.25F;
     private static final int POWER_CUT = 40;
     private static final float WEAKNESS = 0.5F;
+    /** The sculk half of a SculTech suit still protects when its FE are gone. */
+    private static final float SCULK_HALF = 0.5F;
     private static final String SECOND_HEART = "second_heart";
 
     private FormDamage() {}
@@ -58,7 +60,7 @@ final class FormDamage {
         if (!(event.getEntity() instanceof ServerPlayer player) || !ModAttachments.form(player).flies() || !FormAttributes.powered(player, ModAttachments.form(player).worn().orElseThrow())) return;
         Scene scene = ModAttachments.form(player).scene().orElse(null);
         float frame = scene == null ? 0F : scene.frame(player.level().getGameTime(), 0F);
-        if (scene == null || scene.type() == SceneType.SILT_DEPLOY && scene.rate() > 0F || ModAttachments.form(player).guarded() || scene.type().protects(BodyPart.LEFT_LEG, frame) && scene.type().protects(BodyPart.RIGHT_LEG, frame)) event.setCanceled(true);
+        if (scene == null || scene.type().comesOut() && scene.rate() > 0F || ModAttachments.form(player).guarded() || scene.type().protects(BodyPart.LEFT_LEG, frame) && scene.type().protects(BodyPart.RIGHT_LEG, frame)) event.setCanceled(true);
     }
 
     /** After armour, enchantments and effects. */
@@ -73,15 +75,16 @@ final class FormDamage {
         if (worn.isTech() && source.is(DamageTypes.SONIC_BOOM)) Forms.lock(player, POWER_CUT);
         if (worn == FormType.SILT && source.is(DamageTypes.SONIC_BOOM)) Nanobots.scatter(player, ModConfig.SYNCED.nanobotsScattered.get());
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || source.is(DamageTypes.STARVE) || source.is(DamageTypes.SONIC_BOOM)) return;
-        if (!FormAttributes.powered(player, worn)) return;
+        boolean powered = FormAttributes.powered(player, worn);
+        if (!powered && worn != FormType.SCULTECH) return;
         DamageContainer hit = event.getContainer();
         float raw = hit.getNewDamage() + hit.getReduction(Reduction.ARMOR) + hit.getReduction(Reduction.ENCHANTMENTS) + hit.getReduction(Reduction.MOB_EFFECTS);
         double reduction = Math.min(1, FormStat.REDUCTION.amount(worn) + FormAttributes.extra(player, FormStat.REDUCTION));
-        event.setNewDamage(event.getNewDamage() * (1F - (float) reduction * share));
+        event.setNewDamage(event.getNewDamage() * (1F - (float) reduction * share * (powered ? 1F : SCULK_HALF)));
         if (worn == FormType.SILT && event.getNewDamage() > 0F) event.setNewDamage(Nanobots.absorb(player, event.getNewDamage() * Adaptive.meet(player, source), share));
         if (worn.isTech() && !player.hasInfiniteMaterials()) {
             Vitals vitals = ModAttachments.vitals(player);
-            double loss = Math.min(raw, 100_000F) * share * (worn == FormType.SILT ? ModConfig.SYNCED.siltHit.get() : ENERGY_PER_POINT) * Forms.costFactor(worn);
+            double loss = Math.min(raw, 100_000F) * share * (worn == FormType.SILT ? ModConfig.SYNCED.siltHit.get() : worn == FormType.SCULTECH ? ModConfig.SYNCED.scultechHit.get() : ENERGY_PER_POINT) * Forms.costFactor(worn);
             if (source.is(DamageTypeTags.IS_LIGHTNING)) loss += vitals.energy() * LIGHTNING_LOSS;
             ModAttachments.setVitals(player, vitals.withEnergy(vitals.energy() - (int) Math.round(loss)));
         }

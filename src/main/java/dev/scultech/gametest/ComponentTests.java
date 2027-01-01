@@ -27,7 +27,8 @@ import org.jspecify.annotations.Nullable;
 final class ComponentTests {
     /** Found, grown or researched, never crafted. Creative blocks are recognised by their name. */
     private static final Set<String> NOT_CRAFTED = Set.of("nanoforge", "lifted_spawner", "symbiote_spore", "symbiote", "ichor_bucket", "dna_sample",
-            "silt_implant"); // the nanobot fabricator makes it inside the player
+            "silt_implant", // the nanobot fabricator makes it inside the player
+            "scultech_suit");
 
 
     /** needs: any one item of each set. machine: null for a crafting table or a furnace. */

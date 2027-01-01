@@ -70,9 +70,9 @@ public final class Nanobots {
     /** Every tick, for everybody. */
     static void tick(ServerPlayer player, Body body) {
         FormState form = ModAttachments.form(player);
-        if (form.host() != Host.NANITES) return;
-        if (body.clock % 10 == 0) build(player, form, body);
+        if (form.host() == Host.NANITES && body.clock % 10 == 0) build(player, form, body);
         if (form.asleep()) ModAttachments.setCharge(player, Gantry.data(ModAttachments.implant(player).item()).energy());
+        if (form.host() != Host.NANITES) return;
         int left = ModAttachments.vitals(player).nanobots();
         ModAttachments.setForm(player, ModAttachments.form(player).withSwarm(Math.clamp((int) Math.ceil((double) FormState.WHOLE * left / most(player)), 0, FormState.WHOLE)));
     }

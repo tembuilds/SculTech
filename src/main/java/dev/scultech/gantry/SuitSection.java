@@ -53,7 +53,7 @@ public enum SuitSection {
         public static List<Supply> of(FormType suit) {
             return switch (suit) {
                 case STARLING -> FOR_STARLING;
-                case SILT -> List.of();
+                case SILT, SCULTECH -> List.of();
                 default -> FOR_RIVET;
             };
         }
@@ -106,7 +106,7 @@ public enum SuitSection {
     public static List<SuitSection> of(FormType suit) {
         return switch (suit) {
             case STARLING -> STARLING;
-            case SILT -> List.of(); // made in one go: it is always finished
+            case SILT, SCULTECH -> List.of(); // made in one go: it is always finished
             default -> RIVET;
         };
     }

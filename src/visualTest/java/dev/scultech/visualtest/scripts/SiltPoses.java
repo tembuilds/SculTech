@@ -42,6 +42,19 @@ public final class SiltPoses {
         return new FormState(form.host(), form.genome(), form.worn(), form.scene(), 4, paint, false, List.of(), FormType.SILT, mode, false, swarm, false, false);
     }
 
+    /** The same for the SculTech suit. Then bash tools/skin_check.sh build/photos/scultechPoses */
+    public static Script scultech() {
+        Script s = new Script().hud(false).command("gamemode spectator").command("tp @s 100.5 -59.2 94.6").ticks(60);
+        poses(s, "bare", FormState.NONE, PlayerModelType.WIDE, false);
+        for (PlayerModelType model : PlayerModelType.values()) poses(s, model.getSerializedName(), fused(SuitPaint.NONE, FlightMode.NONE), model, true);
+        for (FlightMode mode : new FlightMode[] {FlightMode.HOVER, FlightMode.BOOST}) poses(s, "air_" + mode.name().toLowerCase(java.util.Locale.ROOT), fused(SuitPaint.NONE, mode), PlayerModelType.SLIM, false);
+        return s;
+    }
+
+    static FormState fused(SuitPaint paint, FlightMode mode) {
+        return new FormState(Host.FUSED, Optional.empty(), Optional.of(FormType.SCULTECH), Optional.empty(), 4, paint, false, List.of(), FormType.SCULTECH, mode, false, 0, false, false);
+    }
+
     private static void poses(Script s, String name, FormState form, PlayerModelType model, boolean everywhere) {
         s.run("models", mc -> {
             Dummy.clear(mc);

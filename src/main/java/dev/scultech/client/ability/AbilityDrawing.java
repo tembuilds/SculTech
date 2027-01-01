@@ -150,7 +150,7 @@ final class AbilityDrawing {
                 SuitPaint paint = ModAttachments.form(player).colours();
                 if (Cutter.dust(player)) drawn.streams.add(new DustStream.Stream(id, own, hand, end.at(), end.solid(), end.face(), paint.primary(), paint.glow(), (float) Cutter.range(player) * 16F,
                         CutterBeam.warm(acting, now), now - acting.cut, light(level, hand)));
-                else drawn.lasers.add(new CutterDrawing.Laser(id, own, hand, end.at(), end.solid(), end.face(), paint.glow(), CutterBeam.warm(acting, now), now - acting.cut));
+                else drawn.lasers.add(new CutterDrawing.Laser(id, own, hand, end.at(), end.solid(), end.face(), paint.glow() == 0 && ModAttachments.form(player).wears(dev.scultech.form.FormType.SCULTECH) ? dev.scultech.silt.SculTechItem.AMBER : paint.glow(), CutterBeam.warm(acting, now), now - acting.cut));
             }
             if (Acting.progress(acting.lashed, now, WHIP_LIFE) >= 0) {
                 drawn.whips.add(new Whip(id, hand, now - acting.lashed, acting.lashYaw, acting.lashPitch, (float) lashRange(player), colour, light(level, player.getEyePosition())));

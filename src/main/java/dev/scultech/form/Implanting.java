@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 public final class Implanting {
     /** Whether someone can lie down now, and if not, why. In the order in which it is checked. */
     public enum Answer {
-        READY, BUSY, HOSTING, DEPLOYED, SUITED, FULL, MISSING, NO_POWER, NO_ROOM;
+        READY, BUSY, HOSTING, DEPLOYED, SUITED, FULL, MISSING, NO_POWER, NO_ROOM, FUSED;
 
         /** Under "message.scultech." and "gui.scultech.fabricator.status.". */
         public String key() {
@@ -35,7 +35,7 @@ public final class Implanting {
 
     private Implanting() {}
 
-    /** Both sides: a SILT lives in them. */
+    /** Both sides: a SILT lives in them. The nanobot fabricator cannot do anything with a SculTech suit. */
     public static boolean hosts(Player player) {
         return ModAttachments.form(player).host() == Host.NANITES;
     }
@@ -49,6 +49,7 @@ public final class Implanting {
         FormState form = ModAttachments.form(player);
         if (form.scene().isPresent() || table.taken(player)) return Answer.BUSY;
         if (form.host() == Host.SYMBIOTE) return Answer.HOSTING;
+        if (form.host() == Host.FUSED) return Answer.FUSED;
         if (form.wears(FormType.SILT)) return Answer.DEPLOYED;
         if (form.worn().isPresent() || form.stowed()) return Answer.SUITED;
         if (hosts(player)) return table.holdsImplant() ? Answer.FULL : room(player, table);
@@ -153,19 +154,27 @@ public final class Implanting {
 
     // ---- what lives in them
 
+    /** Right-clicked in creative: at once, out of this stack. False if something else lives in them, or a suit is in the way. */
+    public static boolean settle(ServerPlayer player, ItemStack implant) {
+        FormState form = ModAttachments.form(player);
+        if (form.host() != Host.EMPTY || form.worn().isPresent() || form.stowed() || form.scene().isPresent()) return false;
+        put(player, implant.split(1));
+        return true;
+    }
+
     /** Moves in. Only where nothing lives yet. */
     static void put(ServerPlayer player, ItemStack implant) {
         SuitData data = Gantry.data(implant);
         if (data.id().isEmpty()) implant.set(ModComponents.SUIT, data.withSections(0)); // gets its id
-        ModAttachments.setVitals(player, ModAttachments.vitals(player).withNanobots(Nanobots.in(implant)));
+        if (data.kind() == FormType.SILT) ModAttachments.setVitals(player, ModAttachments.vitals(player).withNanobots(Nanobots.in(implant)));
         implant.remove(ModComponents.NANOBOTS);
         ModAttachments.setImplant(player, new Implant(implant, Map.of()));
-        ModAttachments.setForm(player, ModAttachments.form(player).withHost(Host.NANITES, Optional.empty()).withSuit(implant, false));
+        ModAttachments.setForm(player, ModAttachments.form(player).withHost(data.kind().host(), Optional.empty()).withSuit(implant, false));
     }
 
     /** Moves out: forgotten here first, then handed over. Empty if there is none. Whoever wears it is bare again, with their armour on. */
     static ItemStack take(ServerPlayer player) {
-        if (ModAttachments.form(player).wears(FormType.SILT)) Deploying.in(player);
+        if (ModAttachments.form(player).deployed()) Deploying.in(player);
         ItemStack implant = packed(player);
         ModAttachments.setForm(player, ModAttachments.form(player).withHost(Host.EMPTY, Optional.empty()).withSuit(ItemStack.EMPTY, false).withSwarm(FormState.WHOLE));
         ModAttachments.setImplant(player, Implant.EMPTY);
@@ -176,21 +185,21 @@ public final class Implanting {
     /** As the item it would be outside of them. */
     private static ItemStack packed(ServerPlayer player) {
         ItemStack implant = current(player);
-        if (!implant.isEmpty()) Nanobots.pack(implant, ModAttachments.vitals(player).nanobots());
+        if (Gantry.data(implant).kind() == FormType.SILT) Nanobots.pack(implant, ModAttachments.vitals(player).nanobots());
         return implant;
     }
 
     /** What lives in them, with the energy it has now, deployed or not. A copy. */
     public static ItemStack current(ServerPlayer player) {
         ItemStack implant = ModAttachments.implant(player).item().copy();
-        if (ModAttachments.form(player).wears(FormType.SILT)) implant.set(ModComponents.SUIT, Gantry.data(implant).withEnergy(ModAttachments.vitals(player).energy()));
+        if (ModAttachments.form(player).deployed()) implant.set(ModComponents.SUIT, Gantry.data(implant).withEnergy(ModAttachments.vitals(player).energy()));
         return implant;
     }
 
     /** The same one with other modules, colours or energy: {@link #current}, changed. */
     public static void change(ServerPlayer player, ItemStack implant) {
-        if (!hosts(player) || implant.isEmpty()) return;
-        if (ModAttachments.form(player).wears(FormType.SILT)) {
+        if (!ModAttachments.form(player).host().implanted() || implant.isEmpty()) return;
+        if (ModAttachments.form(player).deployed()) {
             implant = implant.copy();
             SuitData data = Gantry.data(implant);
             ModAttachments.setVitals(player, ModAttachments.vitals(player).withEnergy(data.energy()));
@@ -223,7 +232,7 @@ public final class Implanting {
     static boolean rehearse(ServerPlayer player, SceneType type) {
         FormState form = ModAttachments.form(player);
         if (form.wears(FormType.SILT)) Deploying.in(player);
-        else if (form.host() == Host.SYMBIOTE || form.worn().isPresent() || form.stowed()) return false;
+        else if (form.host() == Host.SYMBIOTE || form.host() == Host.FUSED || form.worn().isPresent() || form.stowed()) return false;
         BlockPos feet = player.blockPosition();
         for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-4, -2, -4), feet.offset(4, 2, 4))) {
             if (!(player.level().getBlockEntity(pos) instanceof ImplantTable table)) continue;

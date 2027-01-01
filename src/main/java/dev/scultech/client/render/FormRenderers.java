@@ -1,6 +1,7 @@
 package dev.scultech.client.render;
 
 import dev.scultech.client.render.rivet.RivetRenderer;
+import dev.scultech.client.render.scultech.ScultechRenderer;
 import dev.scultech.client.render.silt.SiltRenderer;
 import dev.scultech.client.render.starling.StarlingRenderer;
 import dev.scultech.client.render.symbiote.SymbioteRenderer;
@@ -12,6 +13,7 @@ public final class FormRenderers {
     public static final RivetRenderer RIVET = new RivetRenderer();
     public static final StarlingRenderer STARLING = new StarlingRenderer();
     public static final SiltRenderer SILT = new SiltRenderer();
+    public static final ScultechRenderer SCULTECH = new ScultechRenderer();
     public static final SymbioteRenderer SYMBIOTE = new SymbioteRenderer();
 
     /** A refused suit is a matter of the symbiote: its tendrils do the slapping. The flying boot is drawn by the gantry. */
@@ -26,6 +28,7 @@ public final class FormRenderers {
         return switch (worn) {
             case STARLING -> STARLING;
             case SILT -> SILT;
+            case SCULTECH -> SCULTECH;
             default -> worn.isTech() ? RIVET : SYMBIOTE;
         };
     }

@@ -5,6 +5,7 @@ import dev.scultech.client.render.silt.SiltMotion;
 import dev.scultech.client.render.silt.SiltPulse;
 import dev.scultech.client.render.starling.Flying;
 import dev.scultech.client.render.starling.Shrikes;
+import dev.scultech.client.render.symbiote.SculkHalf;
 import dev.scultech.form.FormState;
 import dev.scultech.form.FormType;
 import dev.scultech.form.Scene;
@@ -53,6 +54,10 @@ public final class FormStateModifier extends AvatarRenderStateModifier {
         if (renderer == FormRenderers.SILT) {
             Flying.extract(player, state);
             SiltMotion.extract(player, state);
+        }
+        if (renderer == FormRenderers.SCULTECH) {
+            Flying.extract(player, state);
+            SculkHalf.extract(player, state);
         }
         if (renderer == FormRenderers.SYMBIOTE) FormRenderers.SYMBIOTE.remember(player, state, visual);
         renderer.extract(state, visual);

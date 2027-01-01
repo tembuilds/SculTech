@@ -18,6 +18,7 @@ public final class FlatCheck {
             if (level > 0) worn.addAll(SiltShape.worn(slim, false, level / 10F));
             suits.put("SILT " + (slim ? "slim " : "wide ") + level, worn);
         }
+        for (boolean slim : new boolean[] {false, true}) suits.put("SCULTECH " + (slim ? "slim" : "wide"), dev.scultech.client.render.scultech.ScultechShape.worn(slim));
         suits.forEach((name, boxes) -> {
             List<Cube> cubes = new ArrayList<>();
             for (SuitBox box : boxes) {

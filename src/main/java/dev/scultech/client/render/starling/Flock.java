@@ -55,7 +55,7 @@ public final class Flock {
     private record Coming(int player, Scene scene, float frame, Matrix4f body, @Nullable Matrix4f hand, Limb handLimb, @Nullable Matrix4f home, Vector3f far, SuitPaint paint, int light, float age, boolean own) {}
 
     /** x y z of each point from the camera, newest first; a NaN ends a piece. */
-    private record Trail(int player, float[] points, Vector3f side, int tint, float age, boolean silt, int light) {}
+    private record Trail(int player, float[] points, Vector3f side, int tint, float age, boolean silt, int light, boolean rightOnly) {}
 
     private record Drawn(List<Coming> coming, List<Trail> trails) {}
 
@@ -72,7 +72,7 @@ public final class Flock {
         LIMBS.put(player, limbs);
     }
 
-    static void footAt(int player, boolean right, Vector3f at) {
+    public static void footAt(int player, boolean right, Vector3f at) {
         FEET.computeIfAbsent(player, id -> new Vector3f[2])[right ? 1 : 0] = at;
     }
 
@@ -210,8 +210,8 @@ public final class Flock {
         }
         Vector3f side = flying.way().toVector3f().cross(0F, 1F, 0F);
         if (side.lengthSquared() < 0.001F) side.set(1F, 0F, 0F);
-        drawn.trails.add(new Trail(player.getId(), points, side.normalize(0.13F), form.colours().glow(), player.tickCount + partial, form.wears(FormType.SILT),
-                LightCoordsUtil.getLightCoords(player.level(), BlockPos.containing(player.getEyePosition(partial)))));
+        drawn.trails.add(new Trail(player.getId(), points, side.normalize(0.13F), form.wears(FormType.SCULTECH) && form.colours().glow() == 0 ? dev.scultech.silt.SculTechItem.AMBER : form.colours().glow(), player.tickCount + partial, form.wears(FormType.SILT),
+                LightCoordsUtil.getLightCoords(player.level(), BlockPos.containing(player.getEyePosition(partial))), form.wears(FormType.SCULTECH)));
     }
 
     private static void submit(PoseStack pose, SubmitNodeCollector collector, Trail trail) {
@@ -221,7 +221,7 @@ public final class Flock {
         }
         Flames flames = new Flames();
         Vector3f[] feet = FEET.get(trail.player);
-        for (int s = -1; s <= 1; s += 2) {
+        for (int s = trail.rightOnly ? 1 : -1; s <= 1; s += 2) { // the other foot of a SculTech suit is sculk
             List<Vector3f> way = new ArrayList<>();
             Vector3f foot = feet == null ? null : feet[s < 0 ? 0 : 1];
             for (int i = 0; i < TRAIL; i++) {

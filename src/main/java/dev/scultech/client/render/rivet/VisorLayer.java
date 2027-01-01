@@ -1,6 +1,7 @@
 package dev.scultech.client.render.rivet;
 
 import dev.scultech.ModConfig;
+import dev.scultech.client.render.scultech.ScultechVisor;
 import dev.scultech.client.render.silt.SiltVisor;
 import dev.scultech.client.render.starling.StarlingVisor;
 import dev.scultech.form.FormType;
@@ -28,6 +29,7 @@ public final class VisorLayer {
             case RIVET -> rivet(graphics, scene.type(), frame);
             case STARLING -> StarlingVisor.draw(graphics, scene.type(), frame, ModAttachments.form(player).colours().glow());
             case SILT -> SiltVisor.draw(graphics, scene.type(), frame, ModAttachments.form(player).colours().glow());
+            case SCULTECH -> ScultechVisor.draw(graphics, scene.type(), frame, ModAttachments.form(player).colours().glow());
             default -> {}
         }
     }
