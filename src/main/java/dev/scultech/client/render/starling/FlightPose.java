@@ -1,6 +1,8 @@
 package dev.scultech.client.render.starling;
 
 import dev.scultech.SculTech;
+import dev.scultech.client.render.FormVisual;
+import dev.scultech.form.FormType;
 import dev.scultech.client.render.FormPoses;
 import dev.scultech.client.render.rivet.Ease;
 import net.minecraft.client.model.HumanoidModel;
@@ -39,6 +41,12 @@ public record FlightPose(float air, float flat, float tuck, float sink, float le
         // Everything but the arms once, whichever of the two comes.
         if (side == HumanoidArm.LEFT || state.leftArmPose != FormPoses.SCENE.getValue()) body(model, state);
         arm(side == HumanoidArm.RIGHT ? model.rightArm : model.leftArm, state, side);
+    }
+
+    /** The arm that the laser comes out of. Of a SculTech suit it is the one of metal, whichever hand is the main one. */
+    public static HumanoidArm beam(AvatarRenderState state) {
+        FormVisual visual = state.getRenderData(FormVisual.KEY);
+        return visual != null && visual.worn() == FormType.SCULTECH ? HumanoidArm.RIGHT : state.mainArm;
     }
 
     private void body(HumanoidModel<?> model, AvatarRenderState state) {
@@ -84,7 +92,7 @@ public record FlightPose(float air, float flat, float tuck, float sink, float le
             x = Mth.lerp(land, x, fist ? -0.12F : 1.25F);
             z = Mth.lerp(land, z, right * (fist ? 0.12F : 0.75F));
         }
-        if (aim > 0F && side == state.mainArm) {
+        if (aim > 0F && side == beam(state)) {
             Vector3f angles = look(state, -Mth.HALF_PI);
             x = Mth.rotLerpRad(aim, x, angles.x);
             y = Mth.rotLerpRad(aim, y, angles.y);

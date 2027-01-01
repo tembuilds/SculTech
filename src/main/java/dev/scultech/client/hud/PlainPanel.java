@@ -1,5 +1,7 @@
 package dev.scultech.client.hud;
 
+import dev.scultech.registry.ModAttachments;
+import net.minecraft.util.Mth;
 import dev.scultech.ModConfig;
 import dev.scultech.SculTech;
 import dev.scultech.client.hud.FormHud.Reading;
@@ -47,6 +49,10 @@ final class PlainPanel {
                         if (narrow) bar(graphics, x, y - 5, width, reading.heat() / 100F, hot, "");
                         else bar(graphics, from, y + 25, x + width - from, reading.heat() / 100F, hot, Math.round(reading.heat()) + "%");
                     }
+                } else if (reading.form() == FormType.SCULTECH && locked <= 0F) {
+                    String charge = Integer.toString(Mth.floor(ModAttachments.vitals(reading.player()).charge()));
+                    bar(graphics, x, y + BAR + 1, width, TechPanel.charge(reading.player()), 0xFF1E8E98, narrow ? charge : I18n.get("hud.scultech.charge") + " " + charge);
+                    if (reading.heat() > 0F) bar(graphics, x, y - 5, width, reading.heat() / 100F, hot, "");
                 } else bar(graphics, x, y + BAR + 1, width, reading.heat() / 100F, hot, heat);
             }
             if (reading.form().flies()) FlightHud.beside(graphics, reading.player(), x + 1, y, true);

@@ -15,8 +15,8 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 @EventBusSubscriber(modid = SculTech.MODID)
 public final class AbilityPayloads {
-    /** What the player wants. CHARGE_: a key went down. LANCE, LEAP: it came up, number = ticks held. TENDRIL: number = id of the creature they saw it hit, or -1. CLING: number = 0 off, 1 climbing, 2 holding. GRIP: the same for the tentacles. GRAB: number = id of the creature they saw. WIND_UP: 1 a throw is drawn back, 0 not. THROW: number = ticks held. SPECIAL: sneak and strike. BLAST: fully charged. CUT, BOOST: number = 1 key down, 0 up. LAUNCH: off the ground, or out of a fall. SHIELD: number = 1 up, 0 down. CARD: what the ability card unlocks, or the early end of a Dust Form. */
-    public enum Wish { CHARGE_LANCE, CHARGE_LEAP, CANCEL, LANCE, LEAP, STRIKE, TENDRIL, RELEASE, ECHO, CLING, SPECIAL, CHARGE_BLAST, BLAST, CUT, LAUNCH, BOOST, SHIELD, CARD, GRAB, WIND_UP, THROW, GRIP;
+    /** What the player wants. CHARGE_: a key went down. LANCE, LEAP: it came up, number = ticks held. TENDRIL: number = id of the creature they saw it hit, or -1. CLING: number = 0 off, 1 climbing, 2 holding. GRIP: the same for the tentacles. GRAB: number = id of the creature they saw. WIND_UP: 1 a throw is drawn back, 0 not. THROW: number = ticks held. SPECIAL: sneak and strike. BLAST: fully charged. CUT, BOOST: number = 1 key down, 0 up. LAUNCH: off the ground, or out of a fall. SHIELD: number = 1 up, 0 down. CARD: what the ability card unlocks, or the early end of a Dust Form. CHARGE_FUSION: both keys are down. CROSSFIRE, CONFLUENCE: they were tapped, or held long enough. */
+    public enum Wish { CHARGE_LANCE, CHARGE_LEAP, CANCEL, LANCE, LEAP, STRIKE, TENDRIL, RELEASE, ECHO, CLING, SPECIAL, CHARGE_BLAST, BLAST, CUT, LAUNCH, BOOST, SHIELD, CARD, GRAB, WIND_UP, THROW, GRIP, CHARGE_FUSION, CROSSFIRE, CONFLUENCE;
         private static final Wish[] ALL = values();
         static final StreamCodec<ByteBuf, Wish> CODEC = ByteBufCodecs.idMapper(i -> ALL[Math.floorMod(i, ALL.length)], Wish::ordinal);
     }
@@ -39,9 +39,10 @@ public final class AbilityPayloads {
      * SLAM where / its range, and {@link Show#HARD} out of the air. SONIC direction / ticks. BULWARK, DUST ticks, 0 = over. STASIS middle / ticks, 0 = over. MIRROR where / id of the copy, 0 = it bursts.
      * JAB end point / creature or -1. POUND where / 0 a ground slam begins, 1 something that was slammed or thrown lands, 2 a ground slam lands. HOLD x = ticks left, y = of how many, z = 0 left or 1 right / creature. LET_GO, THROW where / creature.
      * SMASH where it goes / how many creatures. GRIP number as in {@link Wish}.
+     * CROSSFIRE where / id of the creature, once for each. CONFLUENCE where / ticks until the burst, 0 = now, -1 = it ended without one. RISE where / 1 for what rises by a Confluence.
      */
     public enum Kind { CHARGE_LANCE, CHARGE_LEAP, CHARGE_END, LANCE, LEAP, LASH, POUNCE, HIT, TENDRIL, TENDRIL_END, ECHO, CLING, FEAST, OVERHEAT, SHADE, CHARGE_BLAST, BLAST, RESONATE, HUSH, CALL, BLOOM, BURST, SHRIKE, SWARM, SHIELD, REBUILT, SLAM, BULWARK, SONIC, STASIS, DUST, MIRROR,
-        JAB, POUND, HOLD, LET_GO, THROW, SMASH, GRIP;
+        JAB, POUND, HOLD, LET_GO, THROW, SMASH, GRIP, CHARGE_FUSION, CROSSFIRE, CONFLUENCE, RISE;
         private static final Kind[] ALL = values();
         static final StreamCodec<ByteBuf, Kind> CODEC = ByteBufCodecs.idMapper(i -> ALL[Math.floorMod(i, ALL.length)], Kind::ordinal);
     }

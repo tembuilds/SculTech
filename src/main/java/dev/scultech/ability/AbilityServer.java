@@ -107,7 +107,7 @@ public final class AbilityServer {
                 }
             }
             case CHARGE_BLAST -> {
-                if (motion.blastDue >= 0 || !usable(player, BLAST, blastCost())) return;
+                if (motion.blastDue >= 0 || !usable(player, BLAST, blastCost(player))) return;
                 motion.blastSince = now;
                 show(player, Kind.CHARGE_BLAST, Vec3.ZERO, blastCharge(player), false);
             }
@@ -127,6 +127,9 @@ public final class AbilityServer {
             case BOOST -> Flight.boost(player, use.number() > 0);
             case SHIELD -> NanoCombat.shield(player, use.number() > 0);
             case CARD -> SuitAbility.use(player, yaw, pitch);
+            case CHARGE_FUSION -> Fusion.charge(player, motion);
+            case CROSSFIRE -> Fusion.crossfire(player, motion);
+            case CONFLUENCE -> Fusion.confluence(player, motion);
             case ECHO -> echo(player);
             case CLING -> cling(player, motion, Math.clamp(use.number(), 0, 2));
             case GRAB -> Grapple.grab(player, yaw, pitch, use.number());
@@ -150,7 +153,7 @@ public final class AbilityServer {
 
     /** Takes the price, warms up, starts the cooldown. False, and nothing happened, if it may not be done. */
     static boolean pay(ServerPlayer player, String id, int cost, float heat) {
-        if (!usable(player, id, cost) || !Forms.spend(player, cost)) return false;
+        if (!usable(player, id, cost) || !(Sculk.side(player, id) ? Sculk.spend(player, cost) : Forms.spend(player, cost))) return false;
         ModAttachments.setVitals(player, ModAttachments.vitals(player).withCooldown(id, player.level().getGameTime(), cooldown(player, id)));
         if (heat > 0F && !player.hasInfiniteMaterials()) {
             Forms.heat(player, heat);
@@ -357,13 +360,15 @@ public final class AbilityServer {
 
     public static boolean tendril(ServerPlayer player, float yaw, float pitch, int seen) {
         Motion motion = motion(player);
-        Motion.Tether tether = player.isPassenger() || !usable(player, TENDRIL, TENDRIL_COST) ? null : grip(player, yaw, pitch, seen);
-        if (tether == null || !pay(player, TENDRIL, TENDRIL_COST, 0F)) {
+        Motion.Tether tether = player.isPassenger() || !usable(player, TENDRIL, tendrilCost(player)) ? null : grip(player, yaw, pitch, seen);
+        if (tether == null || !pay(player, TENDRIL, tendrilCost(player), 0F)) {
             tell(player, new Show(player.getId(), Kind.TENDRIL_END, Vec3.ZERO, 0));
             return false;
         }
         motion.dash = null;
         motion.tether = tether;
+        motion.holdUntil = 0;
+        if (tether.target() != null) Sculk.touch(player, tether.target(), false);
         player.level().gameEvent(player, GameEvent.ENTITY_ACTION, player.position());
         show(player, Kind.TENDRIL, tether.grip(), tether.target() == null ? -1 : tether.target().getId(), false);
         return true;
@@ -386,6 +391,10 @@ public final class AbilityServer {
         Motion.Tether tether = motion.tether;
         if (tether == null) return;
         long now = player.level().getGameTime();
+        if (motion.holdUntil > 0) { // it is here, and held
+            if (now >= motion.holdUntil || !available(player, TENDRIL) || !tether.target().isAlive()) endTether(player, motion, true);
+            return;
+        }
         LivingEntity target = tether.target();
         if (!available(player, TENDRIL) || player.isPassenger()
                 || target != null && (!target.isAlive() || target.level() != player.level())
@@ -411,13 +420,19 @@ public final class AbilityServer {
                 other.connection.send(new ClientboundSetEntityMotionPacket(other));
                 other.applyPostImpulseGraceTime(SLACK);
             }
-            if (arrived || now > tether.pullAt() + YANK_LIMIT) endTether(player, motion, true);
+            if (arrived || now > tether.pullAt() + YANK_LIMIT) {
+                int hold = arrived && Sculk.worn(player) ? ticks(ModConfig.SYNCED.scultechTendrilHold.get()) : 0;
+                if (hold > 0 && Sculk.pin(player, target, hold)) motion.holdUntil = now + hold;
+                else endTether(player, motion, true);
+            }
         }
     }
 
     /** @param tell the player's own game does not know yet */
     private static void endTether(ServerPlayer player, Motion motion, boolean tell) {
         if (motion.tether == null) return;
+        if (motion.holdUntil > 0) Sculk.free(motion.tether.target());
+        motion.holdUntil = 0;
         motion.tether = null;
         show(player, Kind.TENDRIL_END, Vec3.ZERO, 0, tell);
     }
@@ -480,9 +495,14 @@ public final class AbilityServer {
         Swarm.tick(player, motion);
         NanoCombat.tick(player);
         FarHands.tick(player, motion);
+        Sculk.tick(player, motion);
         if (!Forms.ready(player)) {
-            stop(player, motion);
-            return;
+            if (!Sculk.ready(player)) {
+                stop(player, motion);
+                return;
+            }
+            Cutter.hold(player, motion, false); // the sculk half goes on
+            Fusion.stop(player, motion);
         }
         Cutter.tick(player, motion);
         Shrike.tick(player, motion);
@@ -493,6 +513,7 @@ public final class AbilityServer {
         climb(player, motion);
         Grapple.tick(player, motion);
         SuitAbility.tick(player, motion);
+        Fusion.tick(player, motion);
         if (now <= motion.carriedUntil) {
             player.resetFallDistance();
             player.connection.resetFlyingTicks();
@@ -518,15 +539,16 @@ public final class AbilityServer {
         Grapple.stop(player, motion);
         Cutter.hold(player, motion, false);
         SuitAbility.stop(player, motion);
+        Fusion.stop(player, motion);
         motion.sweep = null;
         motion.dash = null;
         if (motion.hushUntil > player.level().getGameTime()) show(player, Kind.HUSH, Vec3.ZERO, 0, true);
         motion.hushUntil = 0;
     }
 
-    private static void endCharge(ServerPlayer player, Motion motion) {
-        if (motion.lanceSince < 0 && motion.leapSince < 0 && motion.blastSince < 0) return;
-        motion.lanceSince = motion.leapSince = motion.blastSince = motion.blastDue = -1;
+    static void endCharge(ServerPlayer player, Motion motion) {
+        if (motion.lanceSince < 0 && motion.leapSince < 0 && motion.blastSince < 0 && motion.fuseSince < 0) return;
+        motion.lanceSince = motion.leapSince = motion.blastSince = motion.blastDue = motion.fuseSince = -1;
         show(player, Kind.CHARGE_END, Vec3.ZERO, 0, false);
     }
 

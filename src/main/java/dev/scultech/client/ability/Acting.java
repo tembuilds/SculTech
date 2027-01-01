@@ -39,6 +39,9 @@ final class Acting {
     @Nullable LivingEntity cutTarget;
     @Nullable SoundInstance hum;
     @Nullable Rope rope;
+    /** A SculTech suit: start of holding both keys, -1 = no. Whom a Crossfire holds, from when until when, and the same for the pull of a Confluence. */
+    int fuse = -1, crossed = LONG_AGO, crossEnds = LONG_AGO, confluence = LONG_AGO, confluenceEnds = LONG_AGO;
+    final java.util.List<Integer> crossing = new java.util.ArrayList<>();
 
     static final class Rope {
         /** The end point as it was thrown; with a target it follows that. */

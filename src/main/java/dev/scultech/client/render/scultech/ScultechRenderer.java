@@ -2,6 +2,7 @@ package dev.scultech.client.render.scultech;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.scultech.ModConfig;
+import dev.scultech.SculTech;
 import dev.scultech.client.render.FirstPersonForms;
 import dev.scultech.client.render.FormRenderer;
 import dev.scultech.client.render.FormVisual;
@@ -27,6 +28,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -35,6 +37,8 @@ import org.jspecify.annotations.Nullable;
 
 /** The SculTech suit on a player: sculk on the left, tech on the right, whichever hand is the main one. Like the SILT it covers all of them. */
 public final class ScultechRenderer implements FormRenderer {
+    /** 0..1: both halves work together, and the line between them stands open. */
+    public static final ContextKey<Float> OPEN = new ContextKey<>(SculTech.id("scultech_open"));
     /** Everything is there from this tick on. */
     private static final float WHOLE = SceneType.FUSED + 1F;
 
@@ -71,6 +75,8 @@ public final class ScultechRenderer implements FormRenderer {
         float upTo = upTo(visual);
         ScultechBody.Look look = look(visual, upTo);
         for (Piece piece : Piece.ALL) body.submit(pose, collector, piece, slim, RivetRenderer.matrix(RivetPose.part(model, piece.limb)), look, light, overlay, state.outlineColor);
+        // shortcut: tools come out of the main hand, because the game swings that one. Left-handed people hold them in the sculk; give the swing its own arm if that matters.
+        SiltRenderer.forged(pose, collector, light, RivetRenderer.matrix(state.mainArm == HumanoidArm.RIGHT ? model.rightArm : model.leftArm), state, visual, model, slim);
         FlightPose flight = state.getRenderData(FlightPose.KEY);
         Matrix4f back = RivetRenderer.matrix(model.body), head = RivetRenderer.matrix(model.head);
         SculkHalf.submit(pose, collector, light, overlay, state.outlineColor, state, back, head, flight == null ? new Quaternionf() : flight.body(), flight == null ? 0F : flight.flat(),
@@ -84,7 +90,7 @@ public final class ScultechRenderer implements FormRenderer {
     private static void flames(PoseStack pose, SubmitNodeCollector collector, AvatarRenderState state, FormVisual visual, FlightPose flight, PlayerModel model) {
         Flames flames = new Flames();
         int seed = state.id * 31;
-        float hand = 0.6F * flight.jet() * (state.mainArm == HumanoidArm.RIGHT ? 1F - flight.aim() : 1F);
+        float hand = 0.6F * flight.jet() * (1F - flight.aim());
         jet(flames, model, Limb.RIGHT_ARM, new Vector3f(-1F, 10.4F, 0F), DOWN, hand, 1F, seed + 1, flight);
         jet(flames, model, Limb.BODY, new Vector3f(-2.9F, 5.5F, 3.9F), BACK, flight.jet(), 1.1F, seed + 2, flight);
         // Of a boost the long trail comes out of the boot, see Flock.
@@ -107,6 +113,7 @@ public final class ScultechRenderer implements FormRenderer {
         ModelPart arm = new ModelPart(List.of(), Map.of()); // only carries the pose
         FirstPersonForms.poseArm(arm, side);
         body.submit(pose, collector, side == HumanoidArm.RIGHT ? Piece.RIGHT_ARM : Piece.LEFT_ARM, slim, RivetRenderer.matrix(arm), look(visual, upTo(visual)), light, OverlayTexture.NO_OVERLAY, 0);
+        SiltRenderer.forgedOwn(pose, collector, light, RivetRenderer.matrix(arm), state, visual, side, slim);
     }
 
     /** Only while it still grows over it. */
@@ -136,6 +143,13 @@ public final class ScultechRenderer implements FormRenderer {
         if (visual.scene() == null) {
             FlightPose flight = state.getRenderData(FlightPose.KEY);
             if (flight != null) flight.apply(model, state, side);
+            float seam = state.getRenderDataOrDefault(OPEN, 0F);
+            if (seam > 0F) {
+                ModelPart part = side == HumanoidArm.RIGHT ? model.rightArm : model.leftArm;
+                part.xRot = Mth.lerp(seam, part.xRot, 0.35F);
+                part.zRot = Mth.lerp(seam, part.zRot, side == HumanoidArm.RIGHT ? 1.15F : -1.15F);
+                if (side == HumanoidArm.LEFT) model.head.xRot -= 0.3F * seam;
+            }
             return;
         }
         float weight = RivetPose.weight(visual.frame(), visual.scene().type().length), open = 0.38F * weight;

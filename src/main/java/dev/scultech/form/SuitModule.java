@@ -115,9 +115,14 @@ public enum SuitModule implements StringRepresentable {
         return form.worn().filter(FormType::isTech).isPresent() && form.modules().contains(this);
     }
 
+    /** A SculTech suit has the nanoforge in its arm and no place for these two. */
+    private boolean builtIn(Player player) {
+        return (this == NANO_MULTITOOL || this == NANO_COMBAT) && ModAttachments.form(player).wears(FormType.SCULTECH);
+    }
+
     /** In the suit, and the suit has power and is not busy. On a client only true for its own player. */
     public boolean works(Player player) {
-        return in(player) && Forms.ready(player);
+        return (in(player) || builtIn(player)) && Forms.ready(player);
     }
 
     /** What it does, with the numbers of the config. */

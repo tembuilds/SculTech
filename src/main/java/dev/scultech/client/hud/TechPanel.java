@@ -1,5 +1,9 @@
 package dev.scultech.client.hud;
 
+import dev.scultech.ability.Fusion;
+import dev.scultech.ability.Sculk;
+import dev.scultech.ability.Abilities;
+import dev.scultech.silt.SculTechItem;
 import dev.scultech.SculTech;
 import dev.scultech.client.hud.FormHud.Reading;
 import dev.scultech.form.FormType;
@@ -33,13 +37,16 @@ final class TechPanel {
             STARLING = new Look(VIOLET, 0xFFE6D8FF, "_starling", new Slots.Style(SculTech.id("hud/slot_starling"), VIOLET, 0xFFFFFFFF, 0xFFB9AFD0, 0), 0),
             SILT = new Look(LIME, 0xFFE4FFB0, "_silt", new Slots.Style(SculTech.id("hud/slot_silt"), LIME, 0xFFFFFFFF, 0xFFA9B8C2, 0), 0);
 
+    private static final Look SCULTECH = new Look(AMBER, PALE, "_scultech", new Slots.Style(SculTech.id("hud/slot_starling"), AMBER, 0xFFFFF3CF, 0xFFB9AFD0, 0), 0);
+    private static final int CYAN = 0xFF000000 | SculTechItem.CYAN, HALF = 10;
+
     private TechPanel() {}
 
     /** As built, or in the colour the lights of the suit were painted in, like the hint beside it. Warnings keep their own. */
     private static Look look(FormType form, LocalPlayer player) {
-        Look built = form == FormType.STARLING ? STARLING : form == FormType.SILT ? SILT : RIVET;
+        Look built = form == FormType.STARLING ? STARLING : form == FormType.SILT ? SILT : form == FormType.SCULTECH ? SCULTECH : RIVET;
         int light = light(player, 0);
-        return light == 0 ? built : new Look(light, pale(light), built.end, new Slots.Style(built.style.frame(), light, ARGB.srgbLerp(0.8F, light, 0xFFFFFFFF), built.style.letter(), light), light);
+        return light == 0 ? built : form == FormType.SCULTECH ? new Look(light, pale(light), built.end, new Slots.Style(built.style.frame(), light, ARGB.srgbLerp(0.8F, light, 0xFFFFFFFF), built.style.letter(), light), 0) : new Look(light, pale(light), built.end, new Slots.Style(built.style.frame(), light, ARGB.srgbLerp(0.8F, light, 0xFFFFFFFF), built.style.letter(), light), light);
     }
 
     /** The painted lights of the suit, light enough to be read. built: if they are not painted. */
@@ -74,7 +81,7 @@ final class TechPanel {
     }
 
     static void draw(GuiGraphicsExtractor graphics, int x, int y, boolean narrow, Reading reading, float boot) {
-        boolean flies = reading.form().flies(), silt = reading.form() == FormType.SILT;
+        boolean flies = reading.form().flies(), silt = reading.form() == FormType.SILT, twin = reading.form() == FormType.SCULTECH;
         Look look = look(reading.form(), reading.player());
         if (boot <= 0F) {
             FormHud.ring(graphics, x + (narrow ? FormHud.NARROW : FormHud.WIDTH) - 19, y + FormHud.KNOT_Y, reading.hold(), reading.glow(), look.pale);
@@ -103,12 +110,13 @@ final class TechPanel {
 
         float run = Math.clamp((boot - 1F) / 5F, 0F, 1F);
         int energy = empty || low ? alarm : look.light;
-        if (run > 0F) scale(graphics, "dial_energy", ENERGY, share * Mth.sin(run * Mth.HALF_PI), dialX, y, energy, light * (low && !blink ? 0.45F : 1F));
+        if (run > 0F) scale(graphics, twin ? "dial_half" : "dial_energy", twin ? HALF : ENERGY, share * Mth.sin(run * Mth.HALF_PI), dialX, y, energy, light * (low && !blink ? 0.45F : 1F));
+        if (run > 0F && twin) scale(graphics, "dial_charge", HALF, charge(reading.player()) * Mth.sin(run * Mth.HALF_PI), dialX, y, CYAN, 1F);
         // The heat needle goes to the end and back once, like any instrument that is switched on.
         float test = Math.clamp((boot - 4F) / 7F, 0F, 1F), heat = Math.max(reading.heat() / 100F, test < 1F ? Mth.sin(test * Mth.PI) : 0F);
         if (boot > 4F) {
             int colour = vents ? (blink ? 0xFFFFF0D0 : RED) : heat > 0.5F ? ARGB.srgbLerp((heat - 0.5F) * 2F, 0xFFE8742A, 0xFFFF3A22) : ARGB.srgbLerp(heat * 2F, 0xFF9A5A3A, 0xFFE8742A);
-            scale(graphics, "dial_heat", HEAT, heat, dialX, y, colour, light);
+            scale(graphics, "dial_heat", HEAT, twin ? heat / 2F : heat, dialX, y, colour, light); // half a dial has half the steps
         }
 
         // The lamp in the middle: steady when all is well.
@@ -117,6 +125,7 @@ final class TechPanel {
                 : ARGB.scaleRGB(look.light, breath);
         float swarm = FormHud.swarm(reading.partial());
         if (boot >= 1F && silt) swarm(graphics, dialX + 18, y + 18, swarm * Math.clamp((boot - 1F) / 6F, 0F, 1F), time, ARGB.multiplyAlpha(core, light));
+        else if (boot >= 1F && twin) seam(graphics, dialX, y, reading.player(), ARGB.multiplyAlpha(core, light), graphics.partialTicks());
         else if (boot >= 1F) FormHud.sprite(graphics, "core", dialX + 12, y + 12, 13, 13, ARGB.multiplyAlpha(core, light));
         FormHud.ring(graphics, dialX + 19, y + FormHud.KNOT_Y, reading.hold(), reading.glow(), look.pale);
 
@@ -148,6 +157,11 @@ final class TechPanel {
                 Tiny.draw(graphics, what, plate + 25 - Tiny.width(what) / 2, y + 12, ARGB.color(light, blink ? 0xFFB23E : 0x8A4A20));
                 int width = Math.round(44F * Math.min(1F, locked / VENTS));
                 graphics.fill(plate + 3, y + 18, plate + 3 + width, y + 19, ARGB.color(light, 0xE8742A));
+            } else if (twin) {
+                float charge = ModAttachments.vitals(reading.player()).charge();
+                Tiny.draw(graphics, I18n.get("hud.scultech.charge"), plate + 4, y + 13, ARGB.color(light, OFF));
+                line(graphics, Integer.toString(Mth.floor(charge)), "", plate, y + 11, charge < Abilities.tendrilCost(reading.player()) ? RED : CYAN, y + 13);
+                if (test >= 1F && heat > 0F) graphics.fill(plate + 3, y + 18, plate + 3 + Math.max(1, Math.round(44F * heat)), y + 19, ARGB.color(light, heat >= 0.8F ? RED : 0xE8742A));
             } else if (silt) { // its heat is on the dial, and a line below the number while there is any
                 int shown = Mth.ceil(swarm * 100F);
                 Tiny.draw(graphics, I18n.get("hud.scultech.nanobots"), plate + 4, y + 13, ARGB.color(light, OFF));
@@ -159,6 +173,25 @@ final class TechPanel {
                 Tiny.draw(graphics, I18n.get("hud.scultech.heat"), plate + 4, y + 13, ARGB.color(light, OFF));
                 line(graphics, Integer.toString(shown), "%", plate, y + 11, ARGB.color(light, colour), y + 13);
             }
+        }
+    }
+
+    /** 0..1: what the sculk side has. */
+    static float charge(LocalPlayer player) {
+        return ModAttachments.vitals(player).charge() / Sculk.most(player);
+    }
+
+    /** The middle of a SculTech dial: two halves of a core, and between them how far both fusion abilities are again, Crossfire above, Confluence below. */
+    private static void seam(GuiGraphicsExtractor graphics, int x, int y, LocalPlayer player, int core, float partial) {
+        int middle = x + 18, top = y + 12;
+        FormHud.sprite(graphics, "core_left", x + 12, top, 13, 13, core);
+        FormHud.sprite(graphics, "core_right", x + 12, top, 13, 13, ARGB.multiplyAlpha(CYAN, Sculk.ready(player) ? 1F : 0.35F));
+        for (int i = 0; i < 2; i++) {
+            String id = i == 0 ? Abilities.CROSSFIRE : Abilities.CONFLUENCE;
+            float left = Math.clamp((Abilities.remaining(player, id) - partial) / Math.max(1, Abilities.cooldown(player, id)), 0F, 1F);
+            int from = top + 7 * i, lit = Math.round(6 * (1F - left));
+            graphics.fill(middle - 1, from, middle + 2, from + 6, 0xFF0B0D10);
+            graphics.fill(middle, from + 6 - lit, middle + 1, from + 6, left > 0F ? 0xFF8A8474 : Fusion.usable(player, id) ? 0xFFFFFFFF : 0xFF5C6671);
         }
     }
 

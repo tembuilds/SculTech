@@ -1,6 +1,7 @@
 package dev.scultech.form;
 
 import dev.scultech.ModConfig;
+import dev.scultech.ability.Sculk;
 import dev.scultech.gantry.Gantry;
 import dev.scultech.registry.ModAttachments;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ final class Upkeep {
     private Upkeep() {}
 
     static void tick(ServerPlayer player, Body body) {
+        if (body.clock % 10 == 0) Sculk.refill(player);
         FormState form = ModAttachments.form(player);
         FormType worn = form.worn().orElse(null);
         if (form.genome().isPresent() && Forms.costFactor(FormType.REAVER) == 0) { // costs nothing: always well fed

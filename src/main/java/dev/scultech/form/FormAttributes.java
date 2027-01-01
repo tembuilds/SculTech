@@ -49,7 +49,7 @@ final class FormAttributes {
             }
         }
         boolean arm = SuitModule.LONG_ARM.works(player), blade = NanoCombat.ready(player);
-        set(player, Attributes.ATTACK_DAMAGE, BLADE, blade ? ModConfig.SYNCED.nanoforgeDamage.get() - HAND_DAMAGE : 0, Operation.ADD_VALUE);
+        set(player, Attributes.ATTACK_DAMAGE, BLADE, blade ? (worn == FormType.SCULTECH ? ModConfig.SYNCED.scultechBlade : ModConfig.SYNCED.nanoforgeDamage).get() - HAND_DAMAGE : 0, Operation.ADD_VALUE);
         set(player, Attributes.ATTACK_SPEED, BLADE, blade ? ModConfig.SYNCED.nanoforgeSpeed.get() - HAND_SPEED : 0, Operation.ADD_VALUE);
         double reach = Tentacles.reach(player);
         set(player, Attributes.BLOCK_INTERACTION_RANGE, FORM, arm ? ModConfig.SYNCED.longArm.get() : reach > 0 ? Math.max(0, reach - player.getAttributeBaseValue(Attributes.BLOCK_INTERACTION_RANGE)) : 0, Operation.ADD_VALUE);

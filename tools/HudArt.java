@@ -22,15 +22,20 @@ public final class HudArt {
         dial("dial", IRON, COPPER);
         dial("dial_starling", GRAPHITE, VIOLET);
         dial("dial_silt", SLATE, LIME);
+        twinDial();
+        half("dial_half", false);
+        half("dial_charge", true);
         swarm();
         scale("dial_energy", ENERGY, 13.7, 17.3);
         scale("dial_heat", HEAT, 9.6, 12.3);
         ring("hold_ring", DIAL, 6.3, 8.5, 0);
         ring("hold_vein", 34, 13.2, 15.4, 0.7);
         core();
+        halves("core_left", "core_right", "core", "core");
         readout("readout", IRON);
         readout("readout_starling", GRAPHITE);
         readout("readout_silt", SLATE);
+        readout("readout_scultech", GRAPHITE);
         slot("slot_silt", SLATE, LIME);
         slot("slot_iron", IRON, COPPER);
         slot("slot_starling", GRAPHITE, VIOLET);
@@ -38,6 +43,7 @@ public final class HudArt {
         dialTrim("dial_trim_silt", true);
         slotTrim();
         fleshSlot();
+        join("slot_scultech", "slot_starling", "slot_flesh", 16);
         heart();
         eye();
         seed();
@@ -65,6 +71,56 @@ public final class HudArt {
             }
         }
         if (frame == IRON) for (int[] at : new int[][] {{12, 31}, {24, 31}}) rivet(image, at[0], at[1]);
+        save(image, HUD, name);
+    }
+
+    /** The SculTech suit: the dial of a Starling with copper on the left, flesh with its own grooves on the right, and the seam between them. */
+    static void twinDial() throws IOException {
+        dial("dial_scultech", GRAPHITE, COPPER);
+        BufferedImage image = ImageIO.read(new File(HUD, "dial_scultech.png"));
+        for (int y = 0; y < DIAL; y++) for (int x = 18; x < DIAL; x++) {
+            double dx = x - 18.5, dy = y - 18.5, a = Math.atan2(dy, dx), r = Math.hypot(dx, dy) + 0.35 * Math.sin(a * 9) + 0.25 * Math.sin(a * 13 + 1);
+            if (image.getRGB(x, y) >>> 24 == 0) continue;
+            double light = -(dx + dy) / Math.max(1, Math.hypot(dx, dy)) / 1.42;
+            int segment = segment(-dx, dy, ENERGY), colour;
+            if (r > 17.5) colour = FLESH[light > 0 ? 5 : light > -0.6 ? 4 : 3];
+            else if (r > 13.5) colour = segment == -1 ? FLESH[3] : segment == -2 ? FLESH[0] : 0x0E2A2E;
+            else if (r > 8.4) colour = FLESH[hash(x, y) > 0.86 ? 5 : r > 12.4 ? 4 : hash(x * 3, y * 7) > 0.5 ? 2 : 3];
+            else colour = 0x080D10;
+            image.setRGB(x, y, 0xFF000000 | colour);
+        }
+        for (int y = 1; y < DIAL - 1; y++) if (Math.abs(y - 18.5) > 8) image.setRGB(18, y, 0xFF000000 | (y % 3 == 0 ? 0xD8CFB8 : 0x6E6A5E));
+        save(image, HUD, "dial_scultech");
+    }
+
+    /** Half of the energy scale, filled from below to the top. Also in TechPanel: 10 segments. */
+    static void half(String name, boolean right) throws IOException {
+        int segments = ENERGY / 2;
+        BufferedImage image = image(DIAL * (segments + 1), DIAL);
+        for (int frame = 1; frame <= segments; frame++) for (int y = 0; y < DIAL; y++) for (int x = 0; x < DIAL; x++) {
+            double dx = x - 18.5, dy = y - 18.5, r = Math.hypot(dx, dy);
+            if (r <= 13.5 || r > 17.5 || (right ? x < 20 : x > 16)) continue;
+            int segment = segment(right ? -dx : dx, dy, ENERGY);
+            if (segment < 0 || segment >= frame) continue;
+            image.setRGB(frame * DIAL + x, y, grey(r > 16.3 ? 1 : r > 14.5 ? 0.86 : 0.62));
+        }
+        save(image, HUD, name);
+    }
+
+    /** Both halves of a picture apart. */
+    static void halves(String left, String right, String a, String b) throws IOException {
+        for (int side = 0; side < 2; side++) {
+            BufferedImage image = ImageIO.read(new File(HUD, (side == 0 ? a : b) + ".png"));
+            int middle = image.getWidth() / 2;
+            for (int y = 0; y < image.getHeight(); y++) for (int x = 0; x < image.getWidth(); x++) if (side == 0 ? x >= middle : x <= middle) image.setRGB(x, y, 0);
+            save(image, HUD, side == 0 ? left : right);
+        }
+    }
+
+    /** The left half of one picture and the right half of another. */
+    static void join(String name, String a, String b, int size) throws IOException {
+        BufferedImage left = ImageIO.read(new File(HUD, a + ".png")), right = ImageIO.read(new File(HUD, b + ".png")), image = image(size, size);
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) image.setRGB(x, y, (x < size / 2 ? left : right).getRGB(x, y));
         save(image, HUD, name);
     }
 
@@ -314,6 +370,32 @@ public final class HudArt {
     // ---- symbols, 12 x 12, white, tinted in the game
 
     static void symbols() throws IOException {
+        symbol("crossfire",
+                "#..........#",
+                ".#........#.",
+                "..##....##..",
+                "...#+..+#...",
+                "....+##+....",
+                ".....##.....",
+                ".....##.....",
+                "....+##+....",
+                "...#+..+#...",
+                "..##....##..",
+                ".#........#.",
+                "#..........#");
+        symbol("confluence",
+                ".....##.....",
+                ".....##.....",
+                "..+..##..+..",
+                "...+....+...",
+                "....####....",
+                "##..#++#..##",
+                "##..#++#..##",
+                "....####....",
+                "...+....+...",
+                "..+..##..+..",
+                ".....##.....",
+                ".....##.....");
         symbol("lance",
                 "..........#.",
                 ".........##.",

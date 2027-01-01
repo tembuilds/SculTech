@@ -6,7 +6,15 @@ Design: `docs/PHASE12_DESIGN.md`. Built so far: phase 3, the look. Abilities, cr
 - `FormType.SCULTECH`, `Host.FUSED`. Ask `FormType.implanted()`, `FormState.deployed()` and `asleep()`, not for SILT, wherever both suits are meant.
 - `Implanting.settle`: a right-click in creative, out of the hand. In survival nothing gives it yet.
 - `FormDamage.SCULK_HALF`: without FE half of the protection stays. `Upkeep.mend`: heals, without FE too. `FormEvents.kin`: wardens, sensors and shriekers know it even while it is inside.
-- Until phase 4 it uses the keys and the HUD of the STARLING: V boosts, R is the beam.
+- The tech half lives on FE, the sculk half on `Vitals.charge`. `Forms.ready` = has FE, `Sculk.ready` = settled, with or without. `Abilities.available|usable` and `AbilityServer.pay` ask the right one by `Sculk.side(player, id)`.
+- Keys: `client/ability/TwinArms` takes both keys as long as the suit is worn (only Sneak + R, the Ore Scanner, goes past it). R = beam at once, V = tendril when let go early, blast when held, both = `Fusion`: let go before `Fusion.TAP` = Crossfire, held to `Fusion.HOLD` = Confluence. After fusion both keys have to come up.
+- Boost: Sprint pressed again while it flies fast (`FlightControl.listen`), with "Sprint: Toggle" too. No launch, only twice jump.
+- `Sculk`: charge, `touch` (who dies within `scultechInfestTouch` rises), `pin` (held in place), `Risen` (fights for the player, drops nothing, `EntityMixin` keeps it out of saves). Mobs without target goals, like piglins, come back as a creature of the Brood.
+- Confluence roots the player with `SuitAbility.root`. `Fusion.stop` ends everything when the FE are gone.
+- The nanoforge is `SuitModule.NANO_MULTITOOL|NANO_COMBAT.works`, which are built in. It is drawn by `SiltRenderer.forged`, followed by `SiltMotion`.
+- Seen: `AbilityDrawing.arm|hand(player, sculk)`: metal is right, sculk is left, for left-handed players too. `AbilityPoses.otherArm` shows the second arm in first person while it does something.
+- HUD: `TechPanel` with `dial_scultech`, `dial_half`, `dial_charge`; the seam in the middle is both fusion cooldowns. The third slot is fusion, the second shows the blast while V is held.
+- Tests: `ScultechAbilityTests`; pictures: `scultechAbilities`, `scultechFlight`; two players: `lan.sh lanScultech lanScultechGuest`.
 
 ## Look
 - `ScultechShape`: the box table. Right (x < 0) is tech, left is sculk, for left-handed players too. UNDER is closed and keeps skin from showing. SCULK and TECH go round head, chest and pelvis as whole shells at two heights,

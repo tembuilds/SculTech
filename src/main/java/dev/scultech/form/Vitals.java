@@ -20,12 +20,17 @@ import net.minecraft.network.codec.StreamCodec;
 
  * @param nanobots    how many a SILT has left, deployed or not, see {@link Nanobots}
  * @param adapted     what its Adaptive Plating is set to, see {@link Adaptive}. Not saved
+ * @param charge      of the sculk half of a SculTech suit, in them or around them
  */
-public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<String, Long> cooldowns, int nanobots, int adapted) {
+public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<String, Long> cooldowns, int nanobots, int adapted, float charge) {
     public static final Vitals EMPTY = new Vitals(0, 0, 0F, 0L, Map.of(), 0);
 
     public Vitals(int energy, int ichor, float heat, long lockedUntil, Map<String, Long> cooldowns, int nanobots) {
-        this(energy, ichor, heat, lockedUntil, cooldowns, nanobots, 0);
+        this(energy, ichor, heat, lockedUntil, cooldowns, nanobots, 0F);
+    }
+
+    private Vitals(int energy, int ichor, float heat, long lockedUntil, Map<String, Long> cooldowns, int nanobots, float charge) {
+        this(energy, ichor, heat, lockedUntil, cooldowns, nanobots, 0, charge);
     }
 
     public static final MapCodec<Vitals> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -35,7 +40,8 @@ public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<St
             Codec.LONG.optionalFieldOf("locked_until", 0L).forGetter(Vitals::lockedUntil),
             Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("cooldowns", Map.of()).forGetter(Vitals::cooldowns),
 
-            Codec.INT.optionalFieldOf("nanobots", 0).forGetter(Vitals::nanobots)
+            Codec.INT.optionalFieldOf("nanobots", 0).forGetter(Vitals::nanobots),
+            Codec.FLOAT.optionalFieldOf("charge", 0F).forGetter(Vitals::charge)
     ).apply(i, Vitals::new));
 
     public static final StreamCodec<ByteBuf, Vitals> STREAM_CODEC = StreamCodec.composite(
@@ -47,6 +53,7 @@ public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<St
 
             ByteBufCodecs.VAR_INT, Vitals::nanobots,
             ByteBufCodecs.VAR_INT, Vitals::adapted,
+            ByteBufCodecs.FLOAT, Vitals::charge,
             Vitals::new);
 
     /** Energy or ichor, whichever this form lives on. */
@@ -59,27 +66,31 @@ public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<St
     }
 
     public Vitals withEnergy(int value) {
-        return new Vitals(Math.max(0, value), ichor, heat, lockedUntil, cooldowns, nanobots, adapted);
+        return new Vitals(Math.max(0, value), ichor, heat, lockedUntil, cooldowns, nanobots, adapted, charge);
     }
 
     public Vitals withIchor(int value) {
-        return new Vitals(energy, Math.max(0, value), heat, lockedUntil, cooldowns, nanobots, adapted);
+        return new Vitals(energy, Math.max(0, value), heat, lockedUntil, cooldowns, nanobots, adapted, charge);
     }
 
     public Vitals withHeat(float value) {
-        return new Vitals(energy, ichor, Math.clamp(value, 0F, 100F), lockedUntil, cooldowns, nanobots, adapted);
+        return new Vitals(energy, ichor, Math.clamp(value, 0F, 100F), lockedUntil, cooldowns, nanobots, adapted, charge);
     }
 
     public Vitals withLock(long until) {
-        return new Vitals(energy, ichor, heat, Math.max(until, lockedUntil), cooldowns, nanobots, adapted);
+        return new Vitals(energy, ichor, heat, Math.max(until, lockedUntil), cooldowns, nanobots, adapted, charge);
     }
 
     public Vitals withNanobots(int value) {
-        return new Vitals(energy, ichor, heat, lockedUntil, cooldowns, Math.max(0, value), adapted);
+        return new Vitals(energy, ichor, heat, lockedUntil, cooldowns, Math.max(0, value), adapted, charge);
+    }
+
+    public Vitals withCharge(float value) {
+        return new Vitals(energy, ichor, heat, lockedUntil, cooldowns, nanobots, adapted, Math.max(0F, value));
     }
 
     Vitals withAdapted(int value) {
-        return new Vitals(energy, ichor, heat, lockedUntil, cooldowns, nanobots, value);
+        return new Vitals(energy, ichor, heat, lockedUntil, cooldowns, nanobots, value, charge);
     }
 
     /** Also forgets cooldowns that have run out, so the map stays small. */
@@ -89,7 +100,7 @@ public record Vitals(int energy, int ichor, float heat, long lockedUntil, Map<St
             if (until > now) next.put(id, until);
         });
         next.put(ability, now + ticks);
-        return new Vitals(energy, ichor, heat, lockedUntil, Map.copyOf(next), nanobots, adapted);
+        return new Vitals(energy, ichor, heat, lockedUntil, Map.copyOf(next), nanobots, adapted, charge);
     }
 
     public boolean onCooldown(String ability, long now) {

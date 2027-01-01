@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -81,6 +82,15 @@ final class Motion {
     final Map<UUID, Long> foes = new HashMap<>();
     /** How many so far: every second one may be an archer. */
     int called;
+
+    /** What a tendril of a SculTech suit pulled in is held until then, 0 = nothing. When both keys went down, -1 = they are not. */
+    long holdUntil, fuseSince = -1;
+    /** Monsters that rise in a moment, and those that did. */
+    final List<Sculk.Rising> rising = new ArrayList<>();
+    final List<Mob> risen = new ArrayList<>();
+    Fusion.@Nullable Crossfire crossfire;
+    /** When the burst of a Confluence comes, 0 = none. */
+    long confluence;
 
     record Sweep(long start, float yaw, Set<Integer> hit) {
         Sweep(long start, float yaw) {

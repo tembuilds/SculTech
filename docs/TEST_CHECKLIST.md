@@ -594,8 +594,33 @@ Painted, until its chamber exists: `/give @s scultech:scultech_suit[dyed_color=1
 - [ ] Painted (command above): only the tech half and its lights change, on the item too.
 
 ## Flying
-- [ ] Press jump twice: it hovers. Sprint and forward: it flies. Hold V: boost (moves to Sprint in phase 4).
+- [ ] Press jump twice: it hovers. Sprint and forward: it flies. Press Sprint again and hold it: boost. With "Sprint: Toggle" one more press begins it and the next one ends it.
 - [ ] Flames come only from the tech side, the tendrils stream behind you.
 - [ ] Hold R: an amber beam from the tech arm.
 - [ ] Empty the energy in the air: it sinks gently instead of falling.
 - [ ] A second player sees all of this.
+
+# Update 10, phase 4: abilities of the SculTech suit
+
+In survival, with `/summon husk ~ ~ ~8` to try them on. R is the tech arm, V the sculk arm, both are fusion. Nothing needs Sneak.
+
+## Tech arm
+- [ ] Hold R: the beam starts at once and heats up.
+- [ ] Empty hand: a hit makes a blade, mining makes the right tool, holding Use makes a shield. Each costs FE.
+
+## Sculk arm
+- [ ] Tap V at a monster: a tendril brings it to you and holds it for a moment. At a wall or something very big it pulls you, in the air too, and lets go by itself.
+- [ ] Hold V until the slot is full and let go: a blast. It waits for you, and letting go early throws a tendril instead.
+- [ ] Kill something the sculk touched: it rises and fights for you, three at most, and crumbles after 30 seconds. It drops nothing.
+- [ ] Empty the FE: beam, tools and flying stop, tendril and blast go on.
+
+## Fusion
+- [ ] Tap R and V together near several monsters: tendrils hold up to five while the beam sweeps across them. With nobody near it says so and costs nothing.
+- [ ] Hold R and V for a second and a half: you stay on the spot, everything hostile is dragged in, then it bursts. Killed monsters rise.
+- [ ] Both while flying: you hover during the second one and fly on afterwards.
+
+## HUD and the rest
+- [ ] The dial is split like the chest: FE left, charge right, between them two lights that fill up again after Crossfire and Confluence. Also with "Plain bars", and in a small window.
+- [ ] The charge comes back slowly and with every kill. After death it is 0.
+- [ ] Night vision, and wardens, shriekers and sensors ignore you, also with the suit inside you.
+- [ ] A second player sees arms, tendrils, beam and both fusion abilities.

@@ -150,8 +150,8 @@ public final class Flying {
         state.walkAnimationSpeed *= 1F - Math.max(pose.air(), pose.land());
         if (pose.air() > 0.5F) state.isCrouching = false;
         boolean aims = pose.aim() > 0.05F;
-        if (aims && state.mainArm == HumanoidArm.RIGHT || free(state, state.rightArmPose, HumanoidArm.RIGHT)) state.rightArmPose = FormPoses.SCENE.getValue();
-        if (aims && state.mainArm == HumanoidArm.LEFT || free(state, state.leftArmPose, HumanoidArm.LEFT)) state.leftArmPose = FormPoses.SCENE.getValue();
+        if (aims && FlightPose.beam(state) == HumanoidArm.RIGHT || free(state, state.rightArmPose, HumanoidArm.RIGHT)) state.rightArmPose = FormPoses.SCENE.getValue();
+        if (aims && FlightPose.beam(state) == HumanoidArm.LEFT || free(state, state.leftArmPose, HumanoidArm.LEFT)) state.leftArmPose = FormPoses.SCENE.getValue();
     }
 
     private static boolean free(AvatarRenderState state, ArmPose pose, HumanoidArm side) {

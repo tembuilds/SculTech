@@ -20,7 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 
-/** The Nano Combat Kit makes weapons of the empty hand: a blade to hit, a shield while the use key is held. What the blade adds is in the attributes, see FormAttributes. */
+/** The Nano Combat Kit, also built into the SculTech suit, makes weapons of the empty hand: a blade to hit, a shield while the use key is held. What the blade adds is in the attributes, see FormAttributes. */
 @EventBusSubscriber(modid = SculTech.MODID)
 public final class NanoCombat {
     private static final double PUSH = 0.5; // like a shield
@@ -43,7 +43,7 @@ public final class NanoCombat {
 
     /** Both sides: it could be up now. */
     public static boolean mayShield(Player player) {
-        return ready(player) && !ModAttachments.form(player).cutting() && ModAttachments.vitals(player).nanobots() > 0 && !player.isUsingItem() && !player.isSleeping();
+        return ready(player) && !ModAttachments.form(player).cutting() && (Sculk.worn(player) || ModAttachments.vitals(player).nanobots() > 0) && !player.isUsingItem() && !player.isSleeping();
     }
 
     static void shield(ServerPlayer player, boolean up) {
@@ -65,7 +65,7 @@ public final class NanoCombat {
         Vec3 from = source.getSourcePosition();
         if (from == null || source.is(DamageTypeTags.BYPASSES_SHIELD) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || !front(player, from)) return;
         if (!mayShield(player) || !Forms.spend(player, ModConfig.SYNCED.nanoforgeCost.get())) return;
-        float left = Nanobots.shield(player, event.getAmount());
+        float left = Sculk.worn(player) ? Forms.spend(player, Math.round(Math.min(event.getAmount(), 100_000F) * ModConfig.SYNCED.scultechHit.get())) ? 0F : event.getAmount() : Nanobots.shield(player, event.getAmount());
         if (left > 0F) {
             event.setAmount(left);
             shield(player, false); // the key has to be pressed again

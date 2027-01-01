@@ -102,9 +102,18 @@ public final class Brood {
         float aside = player.level().getGameTime() / 20 % 2 == 0 ? 50F : -50F;
         if (!place(creature, player.blockPosition(), BlockPos.containing(player.position().add(Aim.look(yaw + aside, 0F).scale(creature.isBehemoth() ? 3.5 : 2.5))))) return refuse(player, "no_room");
         if (!AbilityServer.pay(player, id, callCost(), 0F)) return false;
-        creature.setYRot(yaw);
-        creature.setYHeadRot(yaw);
-        creature.setYBodyRot(yaw);
+        return add(player, creature, yaw, health, damage, seconds);
+    }
+
+    /** In place of a monster that the sculk half of a SculTech suit raises. */
+    static boolean rise(ServerPlayer player, Vec3 at, float yaw, int ticks) {
+        Broodling creature = WALKER.get().create(player.level(), EntitySpawnReason.MOB_SUMMONED);
+        if (creature == null) return false;
+        creature.snapTo(at);
+        return add(player, creature, yaw, ModConfig.SYNCED.callHealth.get(), ModConfig.SYNCED.callDamage.get(), ticks / 20);
+    }
+
+    private static boolean add(ServerPlayer player, Broodling creature, float yaw, double health, double damage, int seconds) {
         set(creature, Attributes.MAX_HEALTH, health);
         set(creature, Attributes.ATTACK_DAMAGE, damage * ModConfig.SYNCED.abilityDamage.getAsDouble());
         if (creature.isBehemoth()) {
@@ -114,8 +123,11 @@ public final class Brood {
         }
         if (creature.isArcher()) creature.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
         creature.setHealth(creature.getMaxHealth());
+        creature.setYRot(yaw);
+        creature.setYHeadRot(yaw);
+        creature.setYBodyRot(yaw);
         creature.belongTo(player, seconds * 20);
-        if (!level.addFreshEntity(creature)) return false;
+        if (!player.level().addFreshEntity(creature)) return false;
         AbilityServer.motion(player).brood.add(creature);
         AbilityServer.show(player, Kind.CALL, creature.position(), creature.isBehemoth() ? 1 : 0, true);
         return true;
@@ -173,7 +185,7 @@ public final class Brood {
     /** Out, or at most shaking its head. */
     static boolean keeps(ServerPlayer player) {
         FormState form = ModAttachments.form(player);
-        return player.isAlive() && !player.isSpectator() && form.worn().filter(worn -> worn == FormType.BROOD).isPresent()
+        return player.isAlive() && !player.isSpectator() && form.worn().filter(worn -> worn == FormType.BROOD || worn == FormType.SCULTECH).isPresent()
                 && form.scene().filter(scene -> scene.type().kind != SceneType.Kind.NEUTRAL).isEmpty();
     }
 

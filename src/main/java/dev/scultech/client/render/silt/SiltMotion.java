@@ -74,7 +74,7 @@ public final class SiltMotion {
     public static void tick(ClientLevel level) {
         for (Player player : level.players()) {
             FormState form = ModAttachments.form(player);
-            if (!form.wears(FormType.SILT)) continue;
+            if (!forges(form)) continue;
             SiltMotion motion = ALL.get(player.getId());
             if (motion == null) {
                 ALL.put(player.getId(), motion = new SiltMotion());
@@ -82,7 +82,12 @@ public final class SiltMotion {
             }
             motion.tick(player, form);
         }
-        ALL.keySet().removeIf(id -> !(level.getEntity(id) instanceof Player player) || !ModAttachments.form(player).wears(FormType.SILT));
+        ALL.keySet().removeIf(id -> !(level.getEntity(id) instanceof Player player) || !forges(ModAttachments.form(player)));
+    }
+
+    /** Both suits with a nanoforge. That of a SculTech suit is built in. */
+    private static boolean forges(FormState form) {
+        return form.wears(FormType.SILT) || form.wears(FormType.SCULTECH);
     }
 
     private static float share(FormState form) {
@@ -110,7 +115,7 @@ public final class SiltMotion {
         outBefore = out;
         shieldBefore = shield;
         if (struck < 100) struck++;
-        boolean works = form.modules().contains(SuitModule.NANO_MULTITOOL), fights = form.modules().contains(SuitModule.NANO_COMBAT);
+        boolean builtIn = form.wears(FormType.SCULTECH), works = builtIn || form.modules().contains(SuitModule.NANO_MULTITOOL), fights = builtIn || form.modules().contains(SuitModule.NANO_COMBAT);
         boolean can = (works || fights) && form.ready() && !form.dust() && form.vigor() > 0 && player.getMainHandItem().isEmpty() && !CutterBeam.on(player), up = can && fights && Shielding.on(player);
         shield += Math.clamp((up ? 1F : 0F) - shield, -0.2F, 0.3F);
         SiltTools.Tool wanted = can && !up ? strikes(player, works, fights) : null;

@@ -4,6 +4,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.entity.projectile.Projectile;
 import dev.scultech.form.FormType;
 import dev.scultech.form.FormState;
+import dev.scultech.ability.Sculk;
 import dev.scultech.ability.SuitAbility;
 import static dev.scultech.ability.Abilities.*;
 
@@ -181,7 +182,7 @@ public final class AbilityEffects {
                 acting.leap = time;
                 sound(middle, SoundEvents.PISTON_CONTRACT, 0.35F, 1.5F);
             }
-            case CHARGE_END -> acting.lance = acting.leap = acting.blast = -1;
+            case CHARGE_END -> acting.lance = acting.leap = acting.blast = acting.fuse = -1;
             case CHARGE_BLAST -> {
                 acting.blast = time;
                 acting.blastTicks = Math.max(1, show.number());
@@ -191,7 +192,7 @@ public final class AbilityEffects {
             case BLAST -> {
                 acting.blast = -1;
                 acting.blasted = time;
-                BOOMS.add(new Boom(show.player(), null, at, colour(player), 1F, (show.number() & Show.MET) != 0, time));
+                BOOMS.add(new Boom(show.player(), Sculk.worn(player) ? AbilityDrawing.hand(player, true) : null, at, colour(player), 1F, (show.number() & Show.MET) != 0, time));
                 sound(middle, SoundEvents.WARDEN_SONIC_BOOM, 1.4F, 1.3F);
                 sound(middle, SoundEvents.SCULK_SHRIEKER_SHRIEK, 0.35F, 1.7F);
                 Vec3 back = middle.subtract(at).normalize();
@@ -448,8 +449,56 @@ public final class AbilityEffects {
                 sound(at, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 0.8F, 0.9F);
                 sound(at, SoundEvents.AMETHYST_BLOCK_CHIME, 1F, 0.5F);
             }
+            case CHARGE_FUSION -> {
+                acting.fuse = time;
+                sound(middle, SoundEvents.BEACON_ACTIVATE, 0.5F, 1.6F);
+                sound(middle, SoundEvents.WARDEN_TENDRIL_CLICKS, 0.8F, 0.9F);
+            }
+            case CROSSFIRE -> {
+                int ticks = (int) Math.round(ModConfig.SYNCED.crossfireSeconds.get() * 20);
+                if (acting.crossed != time) acting.crossing.clear();
+                acting.crossing.add(show.number());
+                sound(at, SoundEvents.SLIME_SQUISH, 0.8F, 0.8F);
+                if (acting.crossed == time) return; // one sound for all of them
+                acting.crossed = time;
+                acting.crossEnds = time + ticks;
+                sound(middle, SoundEvents.FISHING_BOBBER_THROW, 1F, 0.5F);
+                sound(middle, SoundEvents.BEACON_POWER_SELECT, 0.6F, 1.7F);
+                sound(middle, SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 0.5F, 1.4F);
+                if (self) SceneCamera.kick(1F);
+            }
+            case CONFLUENCE -> {
+                if (show.number() != 0) {
+                    acting.confluence = time;
+                    acting.confluenceEnds = time + Math.max(0, show.number());
+                    if (show.number() < 0) {
+                        sound(middle, SoundEvents.BEACON_DEACTIVATE, 0.8F, 0.8F);
+                        return;
+                    }
+                    sound(middle, SoundEvents.WARDEN_SONIC_CHARGE, 1.4F, 0.7F);
+                    sound(middle, SoundEvents.BEACON_ACTIVATE, 1F, 0.5F);
+                    sound(middle, SoundEvents.CONDUIT_ACTIVATE, 1F, 0.6F);
+                    return;
+                }
+                acting.confluenceEnds = time;
+                float range = ModConfig.SYNCED.confluenceRange.get().floatValue();
+                for (int i = -1; i <= 1; i++) WAVES.add(new Wave(at.add(0, i * 1.2 - 0.6, 0), i == 0 ? glow(player) : colour(player), time, range, i == 0));
+                for (int i = -2; i <= 2; i++) Sparks.ring(level, at.add(0, i * 0.6, 0), new Vec3(0, 1, 0), 24, glow(player));
+                burst(level, at, new Vec3(0, 1, 0), ParticleTypes.SCULK_SOUL, 40, 0.35);
+                burst(level, at, new Vec3(0, 1, 0), ParticleTypes.ELECTRIC_SPARK, 60, 1.2);
+                burst(level, at, new Vec3(0, 1, 0), ParticleTypes.EXPLOSION, 3, 0.3);
+                sound(at, SoundEvents.WARDEN_SONIC_BOOM, 2F, 0.8F);
+                sound(at, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2F, 0.7F);
+                sound(at, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1F, 0.6F);
+                if (self) SceneCamera.kick(3.4F);
+            }
+            case RISE -> {
+                Vec3 arm = AbilityDrawing.hand(player, true);
+                for (int i = 0; i < 12; i++) level.addParticle(new TrailParticleOption(at.add(random.triangle(0, 0.4), 0.6, random.triangle(0, 0.4)), colour(player), 10 + random.nextInt(8)),
+                        arm.x + random.triangle(0, 0.2), arm.y + random.triangle(0, 0.2), arm.z + random.triangle(0, 0.2), 0, 0, 0);
+            }
             case OVERHEAT -> {
-                acting.lance = acting.leap = acting.blast = -1;
+                acting.lance = acting.leap = acting.blast = acting.fuse = -1;
                 Vec3 back = Aim.look(player.yBodyRot, 0F).scale(-1);
                 Vec3 right = Aim.look(player.yBodyRot + 90F, 0F);
                 for (int i = 0; i < 24; i++) {
@@ -559,17 +608,28 @@ public final class AbilityEffects {
                 sound(player.position(), SoundEvents.BEACON_POWER_SELECT, 0.4F, 2F);
             }
             if (age > 4 && random.nextInt(3) == 0) {
-                Vec3 at = AbilityDrawing.hand(player);
+                Vec3 at = AbilityDrawing.hand(player, false);
                 level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, random.triangle(0, 0.3), random.triangle(0, 0.3), random.triangle(0, 0.3));
             }
         }
         if (acting.blast >= 0) {
             // Breath drawn in from all around.
-            Vec3 chest = player.position().add(0, player.getBbHeight() * 0.68, 0).add(Aim.look(player.yBodyRot, 0F).scale(0.35));
+            Vec3 chest = Sculk.worn(player) ? AbilityDrawing.hand(player, true) : player.position().add(0, player.getBbHeight() * 0.68, 0).add(Aim.look(player.yBodyRot, 0F).scale(0.35));
             for (int i = 0; i < 2; i++) {
                 level.addParticle(new TrailParticleOption(chest, colour(player), 6), chest.x + random.triangle(0, 1.6), chest.y + random.triangle(0, 1.2), chest.z + random.triangle(0, 1.6), 0, 0, 0);
             }
         }
+        if (acting.fuse >= 0 || time < acting.confluenceEnds) { // both halves draw in what is around
+            boolean all = acting.fuse < 0;
+            Vec3 seam = player.position().add(0, player.getBbHeight() * 0.68, 0);
+            double far = all ? 5 : 1.4;
+            for (int i = all ? 8 : 3; i > 0; i--) {
+                level.addParticle(new TrailParticleOption(seam, i % 2 == 0 ? colour(player) : glow(player) & 0xFFFFFF, all ? 12 : 7), seam.x + random.triangle(0, far), seam.y + random.triangle(0, far * 0.7), seam.z + random.triangle(0, far), 0, 0, 0);
+            }
+            int age = time - (all ? acting.confluence : acting.fuse);
+            if (age % 8 == 0) sound(seam, SoundEvents.WARDEN_HEARTBEAT, all ? 1.4F : 0.7F, Math.min(2F, 0.8F + age * 0.02F));
+        }
+        if (time < acting.crossEnds && (time - acting.crossed) % 7 == 0) sound(player.position(), SoundEvents.REDSTONE_TORCH_BURNOUT, 0.25F, 1.7F);
         if (acting.inLeap) {
             int age = time - acting.leapt;
             if (age > 3 && player.onGround()) {

@@ -43,7 +43,7 @@ public final class Howl {
     }
 
     private static boolean pay(ServerPlayer player) {
-        return AbilityServer.pay(player, BLAST, blastCost(), 0F);
+        return AbilityServer.pay(player, BLAST, blastCost(player), 0F);
     }
 
     private static boolean strike(ServerPlayer player, LivingEntity target, Vec3 way, float damage) {
@@ -51,6 +51,7 @@ public final class Howl {
         ItemStack shield = target.getItemBlockingWith();
         BlocksAttacks blocks = shield == null ? null : shield.get(DataComponents.BLOCKS_ATTACKS);
         if (shock && blocks != null) blocks.disable(player.level(), target, ModConfig.SYNCED.shockwaveShield.get().floatValue(), shield);
+        Sculk.touch(player, target, false); // before it may die of it
         if (!AbilityServer.hurt(player, target, BLAST_DAMAGE, damage)) return false;
         target.knockback(shock ? ModConfig.SYNCED.shockwave.get() : 0.4, -way.x, -way.z, AbilityServer.source(player, BLAST_DAMAGE), 0F);
         if (target instanceof ServerPlayer other) other.syncVelocity = true;

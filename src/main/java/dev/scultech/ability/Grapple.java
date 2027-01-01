@@ -347,10 +347,15 @@ public final class Grapple {
         if (Aim.hurtable(player, target)) attack(player, target, true, damage);
     }
 
+    /** By a tentacle, or by the tendrils of a SculTech suit. */
+    private static boolean caught(Entity entity) {
+        return entity.hasData(HELD) || Sculk.pinned(entity);
+    }
+
     /** The landing of a throw has a price of its own. */
     @SubscribeEvent
     static void fall(LivingFallEvent event) {
-        if (event.getEntity().getExistingDataOrNull(HURLED) != null || event.getEntity().getExistingDataOrNull(HELD) != null) event.setCanceled(true);
+        if (event.getEntity().getExistingDataOrNull(HURLED) != null || caught(event.getEntity())) event.setCanceled(true);
     }
 
     /** What is held cannot bite. It still shoots, and a creeper still explodes. */
@@ -358,12 +363,12 @@ public final class Grapple {
     static void bite(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         Entity by = source.getDirectEntity();
-        if (by != null && by == source.getEntity() && !(by instanceof Player) && by != event.getEntity() && by.hasData(HELD) && !source.is(DamageTypeTags.IS_EXPLOSION)) event.setCanceled(true);
+        if (by != null && by == source.getEntity() && !(by instanceof Player) && by != event.getEntity() && caught(by) && !source.is(DamageTypeTags.IS_EXPLOSION)) event.setCanceled(true);
     }
 
     @SubscribeEvent
     static void stay(EntityTeleportEvent.EnderEntity event) {
-        if (event.getEntity().hasData(HELD)) event.setCanceled(true);
+        if (caught(event.getEntity())) event.setCanceled(true);
     }
 
     @SubscribeEvent

@@ -1,5 +1,7 @@
 package dev.scultech.client.render.silt;
 
+import dev.scultech.silt.SculTechItem;
+import dev.scultech.form.FormType;
 import net.minecraft.client.Minecraft;
 import org.joml.Quaternionf;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -93,16 +95,22 @@ public final class SiltRenderer implements FormRenderer {
             body.submit(poseStack, collector, piece, slim, at, look, light, overlay, state.outlineColor);
             grains(poseStack, collector, piece, slim, at, visual, motion, upTo, flight, state, light);
             if (piece != (state.mainArm == HumanoidArm.RIGHT ? Piece.RIGHT_ARM : Piece.LEFT_ARM)) continue;
-            tool(poseStack, collector, light, at, state.mainArm, slim, motion, state.ageInTicks, visual, TILT);
-            if (motion.shield() <= 0F) continue;
-            // Before the hand, upright, and towards what they look at.
-            Vector3f hand = at.transformPosition(palm(state.mainArm, slim));
-            poseStack.pushPose();
-            poseStack.translate(hand.x / 16F, hand.y / 16F, hand.z / 16F);
-            poseStack.mulPose(new Matrix4f().rotateY(model.head.yRot).rotateX(0.5F * model.head.xRot).translate(0F, -1.5F / 16F, -4.6F / 16F));
-            shield(poseStack, collector, light, motion, state.ageInTicks, visual);
-            poseStack.popPose();
+            forged(poseStack, collector, light, at, state, visual, model, slim);
         }
+    }
+
+    /** What the nanoforge has made in the main hand, at: that arm. */
+    public static void forged(PoseStack poseStack, SubmitNodeCollector collector, int light, Matrix4f at, AvatarRenderState state, FormVisual visual, PlayerModel model, boolean slim) {
+        SiltMotion.Pose motion = motion(state);
+        tool(poseStack, collector, light, at, state.mainArm, slim, motion, state.ageInTicks, visual, TILT);
+        if (motion.shield() <= 0F) return;
+        // Before the hand, upright, and towards what they look at.
+        Vector3f hand = at.transformPosition(palm(state.mainArm, slim));
+        poseStack.pushPose();
+        poseStack.translate(hand.x / 16F, hand.y / 16F, hand.z / 16F);
+        poseStack.mulPose(new Matrix4f().rotateY(model.head.yRot).rotateX(0.5F * model.head.xRot).translate(0F, -1.5F / 16F, -4.6F / 16F));
+        shield(poseStack, collector, light, motion, state.ageInTicks, visual);
+        poseStack.popPose();
     }
 
     /** How far a tool leans forwards out of the hand. */
@@ -112,8 +120,12 @@ public final class SiltRenderer implements FormRenderer {
         return new Vector3f((side == HumanoidArm.RIGHT ? -1F : 1F) * (slim ? 0.5F : 1F), 9F, 0F);
     }
 
+    private static int light(FormVisual visual) {
+        return visual.worn() == FormType.SCULTECH && visual.paint().glow() == 0 ? SculTechItem.AMBER : Grains.glow(visual.paint().glow());
+    }
+
     private static int base(FormVisual visual) {
-        return visual.paint().primary() == 0 ? Grains.SLATE : visual.paint().primary() & 0xFFFFFF;
+        return visual.paint().primary() == 0 ? visual.worn() == FormType.SCULTECH ? 0x3A3A46 : Grains.SLATE : visual.paint().primary() & 0xFFFFFF;
     }
 
     private static void tool(PoseStack poseStack, SubmitNodeCollector collector, int light, Matrix4f arm, HumanoidArm side, boolean slim, SiltMotion.Pose motion, float age, FormVisual visual, float tilt) {
@@ -124,12 +136,12 @@ public final class SiltRenderer implements FormRenderer {
         if (tilt == TILT_OWN) upright.identity().rotateZ(Mth.PI);
         poseStack.mulPose(new Matrix4f(arm).setTranslation(arm.m30() / 16F, arm.m31() / 16F, arm.m32() / 16F).translate(palm.x / 16F, palm.y / 16F, palm.z / 16F).rotateX(tilt));
         poseStack.last().normal().set(upright); // lit as if the arm hung down, or a swing would darken its lights
-        collector.submitCustomGeometry(poseStack, Grains.TYPE, (last, buffer) -> SiltTools.tool(new Grains.Pen(last, buffer, light, true), motion.tool(), motion.out(), age, base(visual), Grains.glow(visual.paint().glow())));
+        collector.submitCustomGeometry(poseStack, Grains.TYPE, (last, buffer) -> SiltTools.tool(new Grains.Pen(last, buffer, light, true), motion.tool(), motion.out(), age, base(visual), light(visual)));
         poseStack.popPose();
     }
 
     private static void shield(PoseStack poseStack, SubmitNodeCollector collector, int light, SiltMotion.Pose motion, float age, FormVisual visual) {
-        collector.submitCustomGeometry(poseStack, Grains.TYPE, (last, buffer) -> SiltTools.shield(new Grains.Pen(last, buffer, light, true), motion.shield(), motion.struck(), age, base(visual), Grains.glow(visual.paint().glow())));
+        collector.submitCustomGeometry(poseStack, Grains.TYPE, (last, buffer) -> SiltTools.shield(new Grains.Pen(last, buffer, light, true), motion.shield(), motion.struck(), age, base(visual), light(visual)));
     }
 
     private static void grains(PoseStack poseStack, SubmitNodeCollector collector, Piece piece, boolean slim, Matrix4f at, FormVisual visual, SiltMotion.Pose motion, float upTo,
@@ -177,7 +189,13 @@ public final class SiltRenderer implements FormRenderer {
         Matrix4f at = RivetRenderer.matrix(arm);
         body.submit(poseStack, collector, piece, slim, at, look, light, OverlayTexture.NO_OVERLAY, 0);
         grains(poseStack, collector, piece, slim, at, visual, motion, upTo, null, state, light);
+        forgedOwn(poseStack, collector, light, at, state, visual, side, slim);
+    }
+
+    /** The same in first person. */
+    public static void forgedOwn(PoseStack poseStack, SubmitNodeCollector collector, int light, Matrix4f at, AvatarRenderState state, FormVisual visual, HumanoidArm side, boolean slim) {
         if (side != state.mainArm) return;
+        SiltMotion.Pose motion = motion(state);
         tool(poseStack, collector, light, at, side, slim, motion, state.ageInTicks, visual, TILT_OWN);
         if (motion.shield() <= 0F) return;
         // Not with the arm but with the view, low on that side, so that it leaves enough of it free.

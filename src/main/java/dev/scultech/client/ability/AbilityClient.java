@@ -2,6 +2,7 @@ package dev.scultech.client.ability;
 
 import net.minecraft.network.chat.Component;
 import dev.scultech.form.SuitModule;
+import dev.scultech.ability.Sculk;
 import dev.scultech.ability.SuitAbility;
 import static dev.scultech.ability.Abilities.*;
 
@@ -44,7 +45,7 @@ import org.jspecify.annotations.Nullable;
  */
 @EventBusSubscriber(modid = SculTech.MODID, value = Dist.CLIENT)
 public final class AbilityClient {
-    public enum Key { STRIKE, MOVE }
+    public enum Key { STRIKE, MOVE, BOTH }
 
 
     /** Ticks held, -1 = not charging. */
@@ -54,6 +55,10 @@ public final class AbilityClient {
     /** The tendril is out and pulls the player. */
     private static boolean reeling;
     private static int reelTicks;
+    /** What the tendril made of the speed in the last tick. */
+    private static Vec3 pulled = Vec3.ZERO;
+    /** Ticks after which a SculTech suit gives up, held up by something on the way. */
+    private static final int LONGEST = 80;
     private static int cling;
     /** Ticks since the player last stood on something. */
     private static int airborne;
@@ -84,6 +89,11 @@ public final class AbilityClient {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) return;
+        boolean scans = key == Key.STRIKE && sneaking && sends(player) && FlightControl.mode(player) == FlightMode.NONE;
+        if (TwinArms.takes(player, key, down) && !(down && scans)) {
+            TwinArms.key(player, key, down);
+            return;
+        }
         boolean tech = ModAttachments.form(player).worn().filter(FormType::isTech).isPresent();
         if (!down) {
             boolean interrupted = minecraft.gui.screen() != null;
@@ -129,7 +139,7 @@ public final class AbilityClient {
                 pounce(player);
             } else if (blast >= 0) {
                 return; // it is on its way
-            } else if (usable(player, BLAST, blastCost())) {
+            } else if (usable(player, BLAST, blastCost(player))) {
                 blast = 0;
                 send(player, Wish.CHARGE_BLAST, 0);
                 show(player, Kind.CHARGE_BLAST, Vec3.ZERO, blastCharge(player));
@@ -162,6 +172,7 @@ public final class AbilityClient {
 
     /** 0..1 while a key is held to charge something (lance: R, leap: Z), else 0. For the HUD. */
     public static float charge(Key key) {
+        if (TwinArms.charge(key) > 0F) return TwinArms.charge(key);
         if (key == Key.STRIKE && GrappleControl.charge() > 0F) return GrappleControl.charge();
         if (key == Key.STRIKE && blast >= 0) return Math.min(1F, blast / (float) blastCharge(Minecraft.getInstance().player));
         int held = key == Key.STRIKE ? lance : leap;
@@ -229,10 +240,10 @@ public final class AbilityClient {
     }
 
     /** By itself, as soon as the breath is drawn. */
-    private static void howl(LocalPlayer player) {
+    static void howl(LocalPlayer player) {
         blast = -1;
         show(player, Kind.CHARGE_END, Vec3.ZERO, 0);
-        if (!usable(player, BLAST, blastCost())) {
+        if (!usable(player, BLAST, blastCost(player))) {
             send(player, Wish.CANCEL, 0);
             return;
         }
@@ -277,7 +288,7 @@ public final class AbilityClient {
         SceneCamera.kick(0.5F);
     }
 
-    private static void throwTendril(LocalPlayer player) {
+    static void throwTendril(LocalPlayer player) {
         Aim.Line line = Aim.line(player, player.getLookAngle(), tendrilRange(player), 0.3);
         LivingEntity target = line.met().isEmpty() ? null : line.met().getFirst();
         Direction face = target == null && line.side() != null ? line.side().getDirection() : null;
@@ -286,11 +297,12 @@ public final class AbilityClient {
         if (target == null && face == null) return; // costs nothing, the server need not know
         send(player, Wish.TENDRIL, target == null ? -1 : target.getId());
         reeling = target == null || target.getMaxHealth() > yankHealth(player);
+        pulled = player.getDeltaMovement();
         reelTicks = 0;
         dashLeft = 0;
     }
 
-    private static void release(LocalPlayer player) {
+    static void release(LocalPlayer player) {
         reeling = false;
         send(player, Wish.RELEASE, 0);
         show(player, Kind.TENDRIL_END, Vec3.ZERO, 0);
@@ -304,6 +316,15 @@ public final class AbilityClient {
     /** The server saw the dash hit something. */
     static void dashHit() {
         dashLeft = Math.min(dashLeft, 1);
+    }
+
+    /** The sculk arm has nothing to give. */
+    static void click(LocalPlayer player) {
+        AbilityEffects.sound(player.position(), SoundEvents.SCULK_CLICKING, 0.35F, 0.6F);
+    }
+
+    public static boolean reeling() {
+        return reeling;
     }
 
     static void refuse(LocalPlayer player) {
@@ -332,6 +353,7 @@ public final class AbilityClient {
                 show(player, Kind.CHARGE_END, Vec3.ZERO, 0);
             } else if (++blast >= blastCharge(player)) howl(player);
         }
+        TwinArms.tick(player);
         GrappleControl.tick(player);
         NightVision.tick(player);
     }
@@ -343,7 +365,7 @@ public final class AbilityClient {
         if (airborne == 0) jets = 0;
         GrappleControl.listen(player);
         if (Drive.tick(player)) return;
-        if (player.isPassenger() || player.getAbilities().flying || !player.isAlive()) {
+        if (player.isPassenger() || player.getAbilities().flying && !(reeling && Sculk.worn(player)) || !player.isAlive()) {
             dashLeft = 0;
             if (reeling) release(player);
             cling(player, 0);
@@ -398,7 +420,12 @@ public final class AbilityClient {
         if (++reelTicks <= Math.ceil(rope.length / TENDRIL_SPEED)) return; // still flying out
         Vec3 to = rope.lastGrip.subtract(player.getBoundingBox().getCenter());
         double distance = to.length();
-        Vec3 dir = to.scale(1 / Math.max(distance, 0.01)), speed = player.getDeltaMovement();
+        Vec3 dir = to.scale(1 / Math.max(distance, 0.01)), speed = player.getAbilities().flying && reelTicks > 1 ? pulled : player.getDeltaMovement(); // flying, the game brakes it
+        if (Sculk.worn(player) && (rope.target < 0 && distance < 1.5 || reelTicks > LONGEST)) { // there: no key is held, so it lets go by itself
+            player.setDeltaMovement(speed.scale(0.3));
+            release(player);
+            return;
+        }
         if (rope.target < 0 && distance < 1.5) { // there: hang on it
             player.setDeltaMovement(speed.scale(0.55).add(dir.scale((distance - 1.0) * 0.2)).add(0, 0.05, 0));
         } else {
@@ -408,6 +435,7 @@ public final class AbilityClient {
             along = Math.min(wanted, Math.max(along, 0.15) + 0.26);
             player.setDeltaMovement(dir.scale(along).add(sideways.scale(0.88)));
         }
+        pulled = player.getDeltaMovement();
         if (rope.target >= 0) {
             LivingEntity target = player.level().getEntity(rope.target) instanceof LivingEntity living ? living : null;
             if (target == null || target.getBoundingBox().inflate(0.9).intersects(player.getBoundingBox())) {
@@ -465,6 +493,7 @@ public final class AbilityClient {
         Drive.stop();
         reeling = false;
         NightVision.reset();
+        TwinArms.reset();
         GrappleControl.reset();
         AbilityEffects.clear();
     }

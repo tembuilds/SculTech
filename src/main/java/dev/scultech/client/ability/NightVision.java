@@ -1,5 +1,6 @@
 package dev.scultech.client.ability;
 
+import dev.scultech.ability.Sculk;
 import dev.scultech.form.FormType;
 import dev.scultech.form.Forms;
 import dev.scultech.registry.ModAttachments;
@@ -25,7 +26,7 @@ public final class NightVision {
 
     static void tick(LocalPlayer player) {
         int light = player.level().getMaxLocalRawBrightness(BlockPos.containing(player.getEyePosition()));
-        on = ModAttachments.form(player).worn().filter(FormType::isTech).isPresent() && Forms.ready(player) && light < (on ? BRIGHT : DARK + 1);
+        on = ModAttachments.form(player).worn().filter(FormType::isTech).isPresent() && (Forms.ready(player) || Sculk.ready(player)) && light < (on ? BRIGHT : DARK + 1);
         before = now;
         now = on ? Math.min(1F, now + IN) : Math.max(0F, now - OUT);
         if (now > 0F && !player.hasEffect(MobEffects.NIGHT_VISION)) {

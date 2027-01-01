@@ -32,8 +32,11 @@ public final class LanSuit {
         script.server("the guest in front", player -> player.level().getServer().getPlayerList().getPlayers().stream().filter(other -> other != player).findFirst().orElseThrow()
                 .teleportTo(player.level(), 3.4, -60, -2.6, java.util.Set.of(), 43F, 8F, true)).look(180, 0).firstPerson(180, 0).ticks(60);
         script.hold(G).ticks(14).release(G).until("out", 60, () -> me().ready() && me().wears(suit)).ticks(30).hold(R).ticks(50).release(R).ticks(10)
-                .server("a hit", player -> player.hurtServer(player.level(), player.damageSources().generic(), 60F)).ticks(40)
-                .hold(V).ticks(2).release(V).ticks(50).hold("key.sneak").until("down", 100, () -> FlightControl.mode(Minecraft.getInstance().player) == FlightMode.NONE).release("key.sneak").ticks(20)
+                .server("a hit", player -> player.hurtServer(player.level(), player.damageSources().generic(), 60F)).ticks(40);
+        if (suit == FormType.SCULTECH) { // both arms, and up by jumping twice
+            script.server("charge", player -> ModAttachments.setVitals(player, ModAttachments.vitals(player).withCharge(100F))).command("summon husk 0.5 -60 -6.5 {NoAI:1b}").ticks(5).hold(R).hold(V).ticks(4).release(R).release(V).ticks(60).hold("key.jump").ticks(1).release("key.jump").ticks(2).hold("key.jump").ticks(1).release("key.jump");
+        } else script.hold(V).ticks(2).release(V);
+        script.ticks(50).hold("key.sneak").until("down", 100, () -> FlightControl.mode(Minecraft.getInstance().player) == FlightMode.NONE).release("key.sneak").ticks(20)
                 .hold(G).ticks(14).release(G).until("in", 60, () -> me().asleep() && me().scene().isEmpty()).ticks(20);
         return script.until("the guest leaves", 1_200, () -> Minecraft.getInstance().getSingleplayerServer().getPlayerCount() == 1);
     }
@@ -46,6 +49,7 @@ public final class LanSuit {
                 .check("no armour over it", () -> host().getItemBySlot(EquipmentSlot.CHEST).isEmpty() && host().getItemBySlot(EquipmentSlot.HEAD).isEmpty()).shot("suit_worn")
                 .until("sees the laser", 100, () -> CutterBeam.on(host())).ticks(10).shot("suit_laser");
         if (suit == FormType.SILT) script.until("sees fewer of them", 200, () -> form().swarm() < FormState.WHOLE).ticks(2).shot("suit_hit").ticks(24).shot("suit_thin");
+        if (suit == FormType.SCULTECH) script.until("sees the Crossfire", 300, () -> Minecraft.getInstance().level.getEntities(host(), host().getBoundingBox().inflate(16)).stream().anyMatch(e -> e instanceof net.minecraft.world.entity.monster.zombie.Husk husk && husk.hurtTime > 0)).ticks(3).shot("suit_crossfire");
         return script.until("sees them fly", 200, () -> form().flight() == FlightMode.HOVER).ticks(20).look(43, -12).ticks(2).shot("suit_hover").look(43, 8)
                 .until("sees it go", 400, () -> in(in)).film("suit_in", 6, 4).until("sees it gone", 60, () -> form().asleep() && form().scene().isEmpty()).ticks(4)
                 .check("the armour is back", () -> host().getItemBySlot(EquipmentSlot.CHEST).is(Items.DIAMOND_CHESTPLATE) && host().getItemBySlot(EquipmentSlot.FEET).is(Items.DIAMOND_BOOTS)).shot("suit_after");

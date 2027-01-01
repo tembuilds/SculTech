@@ -7,6 +7,7 @@ import net.minecraft.world.entity.TraceableEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffects;
 import dev.scultech.ModConfig;
+import dev.scultech.ability.Sculk;
 import dev.scultech.SculTech;
 import dev.scultech.cradle.Cradle;
 import dev.scultech.cradle.CradleBlockEntity;
@@ -117,7 +118,15 @@ public final class FormEvents {
     static void died(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (dead instanceof ServerPlayer player) Forms.died(player);
-        else if (!(dead instanceof Player) && dead.level() instanceof ServerLevel level) shareExperience(level, dead, event);
+        else if (!(dead instanceof Player) && dead.level() instanceof ServerLevel level) {
+            Player killer = killer(dead, event);
+            if (killer != null) Sculk.killed(killer, dead);
+            shareExperience(level, dead, event);
+        }
+    }
+
+    private static @Nullable Player killer(LivingEntity dead, LivingDeathEvent event) {
+        return event.getSource().getEntity() instanceof Player direct ? direct : dead.getLastHurtByPlayerMemoryTime() > 0 ? dead.getLastHurtByPlayer() : null;
     }
 
     @SubscribeEvent
@@ -137,7 +146,7 @@ public final class FormEvents {
         boolean byPlayer = dead.getLastHurtByPlayerMemoryTime() > 0;
         int xp = dead.getExperienceReward(level, event.getSource().getEntity());
         int left = xp;
-        Player killer = event.getSource().getEntity() instanceof Player direct ? direct : byPlayer ? dead.getLastHurtByPlayer() : null;
+        Player killer = killer(dead, event);
         ServerPlayer wearer = killer instanceof ServerPlayer player && !player.isSpectator() && ModAttachments.form(player).worn().map(worn -> !worn.isTech()).orElse(false) ? player : null;
         List<CradleBlockEntity> cradles = xp > 0 && ModConfig.SYNCED.killIchor.get() > 0 ? Cradle.hungry(level, dead.position()) : List.of();
         if (!cradles.isEmpty()) {

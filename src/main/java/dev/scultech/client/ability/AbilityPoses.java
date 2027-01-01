@@ -1,6 +1,12 @@
 package dev.scultech.client.ability;
 
+import dev.scultech.ability.Sculk;
 import dev.scultech.ability.SuitAbility;
+import dev.scultech.client.render.FirstPersonForms;
+import dev.scultech.client.render.FormPoses;
+import dev.scultech.client.render.FormRenderers;
+import dev.scultech.client.render.FormVisual;
+import dev.scultech.client.render.scultech.ScultechRenderer;
 import static dev.scultech.ability.Abilities.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -75,7 +81,16 @@ final class AbilityPoses {
             aim(state);
             swing(state, CHOP, Math.min(0.99F, lashed * 1.15F));
         }
-        if (acting.rope != null) brace(state); // hauls it in with both hands
+        boolean twin = Sculk.worn(player), crosses = now < acting.crossEnds;
+        if (twin) {
+            if (acting.rope != null || crosses || acting.blast >= 0 || now - acting.blasted < 8F) state.leftArmPose = ArmPose.TOOT_HORN;
+            if (crosses) state.rightArmPose = ArmPose.TOOT_HORN;
+            float open = Math.max(Acting.charge(acting.fuse, now, 12F), now < acting.confluenceEnds ? 1F : 1F - Acting.charge(Math.max(0, acting.confluenceEnds), now, 8F));
+            if (open > 0F && (acting.fuse >= 0 || acting.confluenceEnds > 0)) {
+                state.setRenderData(ScultechRenderer.OPEN, open);
+                state.rightArmPose = state.leftArmPose = FormPoses.SCENE.getValue();
+            }
+        } else if (acting.rope != null) brace(state); // hauls it in with both hands
         float slammed = Acting.progress(acting.slammed, now, 10F);
         if (slammed >= 0) {
             state.isCrouching = true;
@@ -147,11 +162,16 @@ final class AbilityPoses {
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
             if (!AbilityEffects.ACTING.containsKey(state.id)) return;
-            boolean right = state.mainArm == HumanoidArm.RIGHT;
+            boolean twin = Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(state.id) instanceof Player player && Sculk.worn(player);
+            find(poseStack, state, twin || state.mainArm == HumanoidArm.RIGHT, false);
+            if (twin) find(poseStack, state, false, true);
+        }
+
+        private void find(PoseStack poseStack, AvatarRenderState state, boolean right, boolean sculk) {
             ModelPart arm = right ? getParentModel().rightArm : getParentModel().leftArm;
             Vector3f hand = new Matrix4f(poseStack.last().pose()).translate(arm.x / 16F, arm.y / 16F, arm.z / 16F).rotateZYX(arm.zRot, arm.yRot, arm.xRot)
                     .transformPosition(new Vector3f(right ? -1F / 16F : 1F / 16F, 11F / 16F, 0F));
-            AbilityDrawing.handAt(state.id, new Vec3(hand));
+            AbilityDrawing.handAt(AbilityDrawing.key(state.id, sculk), new Vec3(hand));
         }
     }
 
@@ -166,6 +186,7 @@ final class AbilityPoses {
         if (event.getHand() == InteractionHand.OFF_HAND) {
             if (untouched != null) pose.last().set(untouched);
             untouched = null;
+            otherArm(event);
             return;
         }
         untouched = null;
@@ -175,12 +196,44 @@ final class AbilityPoses {
         if (acting == null && shield <= 0F || event.isCanceled()) return;
         untouched = pose.last().copy();
         float side = minecraft.player.getMainArm() == HumanoidArm.RIGHT ? 1F : -1F;
-        if (acting != null) move(pose, acting, AbilityEffects.time + event.getPartialTick(), side);
+        boolean twin = Sculk.worn(minecraft.player);
+        if (acting != null) move(pose, acting, AbilityEffects.time + event.getPartialTick(), side, !twin || side > 0F, !twin || side < 0F);
         pose.translate(-side * 0.16F * shield, 0.1F * shield, -0.12F * shield); // behind the shield
     }
 
+    /** The game shows one bare arm. Of a SculTech suit the other one comes up too, for as long as it does something. */
+    private static void otherArm(RenderHandEvent event) {
+        Player self = Minecraft.getInstance().player;
+        Acting acting = self == null || !Sculk.worn(self) ? null : AbilityEffects.ACTING.get(self.getId());
+        AvatarRenderState state = event.getPlayerState().avatarRenderState;
+        FormVisual visual = state == null ? null : state.getRenderData(FormVisual.KEY);
+        if (acting == null || visual == null || visual.worn() == null || visual.scene() != null || event.isCanceled() || !event.getItemStack().isEmpty() || state.isInvisible || event.getPlayerState().firstPersonHandsAndItems.isScoping) return;
+        HumanoidArm side = self.getMainArm().getOpposite();
+        boolean sculk = side == HumanoidArm.LEFT;
+        float now = AbilityEffects.time + event.getPartialTick(), up = up(acting, now, sculk);
+        if (up <= 0F) return;
+        PoseStack pose = event.getPoseStack();
+        pose.pushPose();
+        move(pose, acting, now, sculk ? -1F : 1F, !sculk, sculk);
+        FirstPersonForms.placeEmptyHand(pose, side, 1F - up);
+        FormRenderers.of(visual).submitArm(pose, event.getSubmitNodeCollector(), event.getPackedLight(), state, visual, side, state.skin.model() == PlayerModelType.SLIM);
+        pose.popPose();
+    }
+
+    /** 0..1: how far it is in view. */
+    private static float up(Acting acting, float now, boolean sculk) {
+        float up = Math.max(Acting.charge(acting.fuse, now, 4F), Math.max(during(acting.crossed, acting.crossEnds, now), during(acting.confluence, acting.confluenceEnds, now)));
+        if (!sculk) return Math.max(up, Acting.charge(acting.cut, now, 4F));
+        if (acting.rope != null) up = Math.max(up, Math.min(Acting.charge(acting.rope.start, now, 2F), 1F - Acting.charge(acting.rope.end, now, Acting.Rope.BACK)));
+        return Math.max(Math.max(up, Acting.charge(acting.blast, now, 4F)), during(acting.blasted, acting.blasted + 8, now));
+    }
+
+    private static float during(int from, int until, float now) {
+        return from < 0 ? 0F : Math.min(Acting.charge(from, now, 3F), 1F - Acting.charge(until, now, 5F));
+    }
+
     /** Also asked where the hand is, so that beam, whip and cord stay in it. */
-    static void move(PoseStack pose, Acting acting, float now, float side) {
+    static void move(PoseStack pose, Acting acting, float now, float side, boolean tech, boolean sculk) {
         float charge = Acting.charge(acting.lance, now, CHARGE_TICKS);
         if (charge > 0F) {
             float shake = 0.006F * charge * charge;
@@ -193,9 +246,9 @@ final class AbilityPoses {
             pose.translate(0F, 0.05F * kick, 0.38F * kick);
             pose.rotateDegrees(Axis.XP, 16F * kick);
         }
-        if (acting.cut >= 0) {
+        if (tech && (acting.cut >= 0 || now < acting.crossEnds)) {
             // Held out while the laser is on, with the trembling of a machine under load.
-            float out = Acting.charge(acting.cut, now, 4F), shake = 0.003F + 0.004F * CutterBeam.warm(acting, now);
+            float out = Acting.charge(acting.cut >= 0 ? acting.cut : acting.crossed, now, 4F), shake = 0.003F + 0.004F * CutterBeam.warm(acting, now);
             pose.translate(-side * 0.08F * out + Mth.sin(now * 3.1F) * shake, 0.06F * out + Mth.cos(now * 4.3F) * shake, -0.1F * out);
         }
         float lashed = Acting.progress(acting.lashed, now, AbilityDrawing.WHIP_LIFE);
@@ -206,7 +259,7 @@ final class AbilityPoses {
             pose.translate(side * (0.12F * back - 0.55F * across), 0.1F * across, -0.1F * across);
             pose.rotateDegrees(Axis.ZP, side * 14F * across);
         }
-        if (acting.rope != null) {
+        if (sculk && acting.rope != null) {
             float pull = Math.min(1F, (now - acting.rope.start) / 3F) * (acting.rope.end >= 0 ? 1F - Acting.charge(acting.rope.end, now, Acting.Rope.BACK) : 1F);
             pose.translate(-side * 0.1F * pull, 0.08F * pull + Mth.sin(now * 1.3F) * 0.006F * pull, -0.12F * pull);
         }

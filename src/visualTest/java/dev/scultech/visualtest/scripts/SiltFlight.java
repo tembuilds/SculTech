@@ -22,11 +22,14 @@ public final class SiltFlight {
 
     /** @param hover the speeds it has to reach, blocks per second */
     static Script fly(FormType suit, int energy, double hover, double fly, double boost) {
+        boolean twin = suit == FormType.SCULTECH; // its V belongs to the sculk arm: twice jump to take off, sprint once more to boost
         Script s = new Script().hud(true).command("gamerule natural_health_regeneration false").command("tp @s 0.5 -60 -60.5 0 0").command("fill -8 -60 -45 9 -45 -45 minecraft:deepslate_bricks").look(0, 0);
         StarlingFlight.begin(s, suit);
         s.server("full", player -> ModAttachments.setVitals(player, ModAttachments.vitals(player).withEnergy(energy))).ticks(20).firstPerson(0, 0).ticks(3).hold(R).ticks(12).shot("laser_own").check("on", () -> CutterBeam.on(me()))
                 .orbit(40, 12, 4).ticks(12).shot("laser_outside").orbit(150, 5, 4).ticks(20).shot("laser_front").firstPerson(0, 0).until("too hot", 200, () -> !CutterBeam.on(me())).ticks(6).shot("laser_hot").release(R).ticks(60);
-        s.look(180, 0).hold(V).ticks(2).release(V).ticks(18).firstPerson(180, 0).ticks(2).shot("hover_own");
+        (twin ? s.look(180, 0).hold("key.jump").ticks(1).release("key.jump").ticks(2).hold("key.jump").ticks(1).release("key.jump") : s.look(180, 0).hold(V).ticks(2).release(V)).ticks(twin ? 3 : 18);
+        if (twin) s.hold("key.jump").ticks(15).release("key.jump").ticks(20); // up, as far as the other suits are thrown
+        s.firstPerson(180, 0).ticks(2).shot("hover_own");
         modes(FlightMode.HOVER);
         still("hangs still");
         for (int angle : new int[] {20, 160, 270}) s.orbit(angle, 5, 4).ticks(3).shot("hover_" + angle);
@@ -37,7 +40,7 @@ public final class SiltFlight {
         modes(FlightMode.FLY);
         for (int angle : new int[] {30, 90, 200}) s.orbit(angle, 10, 5).ticks(3).shot("fly_" + angle);
         for (int angle : new int[] {40, 330}) s.orbit(angle, 30, 2.2F).ticks(3).shot("fly_near_" + angle);
-        s.firstPerson(180, 0).hold(V);
+        (twin ? s.firstPerson(180, 0).release(SPRINT).ticks(3) : s.firstPerson(180, 0)).hold(twin ? SPRINT : V);
         measure("boost", 35, boost * 0.94, boost * 1.04);
         modes(FlightMode.BOOST);
         s.shot("boost_own");

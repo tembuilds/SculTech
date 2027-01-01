@@ -3,6 +3,8 @@ package dev.scultech.client.ability;
 import dev.scultech.form.SuitPaint;
 import dev.scultech.client.render.silt.DustStream;
 import dev.scultech.ability.Cutter;
+import dev.scultech.ability.Fusion;
+import dev.scultech.ability.Sculk;
 import static dev.scultech.ability.Abilities.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -28,6 +30,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -61,40 +64,54 @@ final class AbilityDrawing {
 
     static final float WHIP_LIFE = 9F;
     static final int BOOM_LIFE = 20;
+    /** Added to the id of a player: the light in their chest is in no hand. */
+    private static final int SEAM = 1 << 30;
 
     /** Hands of the players drawn in this frame, in the world. Written by the player layer, read right after. */
     private static final Map<Integer, Vec3> HANDS = new HashMap<>();
     static Vec3 camera = Vec3.ZERO;
-    private static @Nullable Vec3 firstPerson;
+    /** In your own eyes: the hand that is always seen, and the sculk hand of a SculTech suit. */
+    private static @Nullable Vec3 firstPerson, firstPersonSculk;
+
+    /** What HANDS calls a hand: that of a player, or the sculk hand of a SculTech suit. */
+    static int key(int player, boolean sculk) {
+        return sculk ? ~player : player;
+    }
+
+    /** A SculTech suit: metal on the right, sculk on the left, for left-handed people too. */
+    static HumanoidArm arm(Player player, boolean sculk) {
+        return Sculk.worn(player) ? sculk ? HumanoidArm.LEFT : HumanoidArm.RIGHT : player.getMainArm();
+    }
 
     static void handAt(int player, Vec3 fromCamera) {
         HANDS.put(player, camera.add(fromCamera));
     }
 
     /** Roughly where the main hand is, for particles and for players that were not drawn. */
-    static Vec3 hand(Player player) {
-        if (player == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && firstPerson != null) return firstPerson;
-        Vec3 seen = HANDS.get(player.getId());
-        return seen != null && seen.distanceToSqr(player.position()) < 16 ? seen : guess(player, 1F);
+    static Vec3 hand(Player player, boolean sculk) {
+        Vec3 own = sculk ? firstPersonSculk : firstPerson;
+        if (player == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson() && own != null) return own;
+        Vec3 seen = HANDS.get(key(player.getId(), sculk));
+        return seen != null && seen.distanceToSqr(player.position()) < 16 ? seen : guess(player, 1F, sculk);
     }
 
-    private static Vec3 guess(Player player, float partial) {
+    private static Vec3 guess(Player player, float partial, boolean sculk) {
         float yaw = Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot);
-        Vec3 right = Aim.look(yaw + (player.getMainArm() == HumanoidArm.RIGHT ? 90F : -90F), 0F);
+        Vec3 right = Aim.look(yaw + (arm(player, sculk) == HumanoidArm.RIGHT ? 90F : -90F), 0F);
         return player.getPosition(partial).add(0, player.getBbHeight() * 0.72, 0).add(right.scale(0.3)).add(player.getViewVector(partial).scale(0.55));
     }
 
     /** The fist of vanilla's first person arm, moved to where the world must have it to be seen in the same place: the hand is always drawn with a view of 70 degrees. */
-    private static Vec3 firstPersonHand(Player player, Camera camera, float now) {
-        HumanoidArm side = player.getMainArm();
+    private static Vec3 firstPersonHand(Player player, Camera camera, float now, boolean sculk) {
+        HumanoidArm side = arm(player, sculk);
         float invert = side == HumanoidArm.RIGHT ? 1F : -1F;
         PoseStack pose = new PoseStack();
         Acting acting = AbilityEffects.ACTING.get(player.getId());
-        if (acting != null) AbilityPoses.move(pose, acting, now, invert);
+        if (acting != null) AbilityPoses.move(pose, acting, now, invert, !Sculk.worn(player) || !sculk, !Sculk.worn(player) || sculk);
         FirstPersonForms.placeEmptyHand(pose, side, 0F);
         Matrix4f arm = new Matrix4f(pose.last().pose()).translate(invert * -5F / 16F, 2F / 16F, 0F).rotateZ(invert * 0.1F);
         // The lance starts just in front of the gauntlet, everything that grows starts inside the hand.
-        boolean lance = acting != null && (acting.lance >= 0 || acting.cut >= 0 || now - acting.fired < 12F);
+        boolean lance = !sculk && acting != null && (acting.lance >= 0 || acting.cut >= 0 || now - acting.fired < 12F);
         Vector3f fist = arm.transformPosition(new Vector3f(invert * -1F / 16F, (lance ? 13F : 8F) / 16F, 0F));
         double zoom = Math.tan(Math.toRadians(camera.getFov() / 2)) / Math.tan(Math.toRadians(35));
         return camera.position().add(new Vec3(camera.leftVector()).scale(-fist.x * zoom)).add(new Vec3(camera.upVector()).scale(fist.y * zoom))
@@ -107,15 +124,18 @@ final class AbilityDrawing {
         Camera view = event.getCamera();
         camera = view.position();
         HANDS.clear();
-        firstPerson = null;
+        firstPerson = firstPersonSculk = null;
         if (AbilityEffects.ACTING.isEmpty() && AbilityEffects.SHOTS.isEmpty() && AbilityEffects.WAVES.isEmpty() && AbilityEffects.BOOMS.isEmpty() && AbilityEffects.FIELDS.isEmpty()) return;
         float partial = event.getDeltaTracker().getGameTimeDeltaPartialTick(false), now = AbilityEffects.time + partial;
         Drawn drawn = new Drawn(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), camera);
-        if (view.entity() instanceof Player self && !view.isDetached()) firstPerson = firstPersonHand(self, view, now);
+        if (view.entity() instanceof Player self && !view.isDetached()) {
+            firstPerson = firstPersonHand(self, view, now, false);
+            if (Sculk.worn(self)) firstPersonSculk = firstPersonHand(self, view, now, true);
+        }
 
         for (AbilityEffects.Shot shot : AbilityEffects.SHOTS) {
             if (!(level.getEntity(shot.player()) instanceof Player player)) continue;
-            drawn.beams.add(new RepulsorDrawing.Beam(shot.player(), player == view.entity() && firstPerson != null, start(player, view, partial), shot.end(), shot.charged(), shot.met(), shot.face(),
+            drawn.beams.add(new RepulsorDrawing.Beam(shot.player(), player == view.entity() && firstPerson != null, start(player, view, partial, false), shot.end(), shot.charged(), shot.met(), shot.face(),
                     AbilityEffects.time - shot.start(), shot.seed()));
         }
         for (AbilityEffects.Wave wave : AbilityEffects.WAVES) {
@@ -141,7 +161,8 @@ final class AbilityDrawing {
             if (now < acting.hushed) drawn.rings.add(new Ring(player.getPosition(partial), ModConfig.SYNCED.hushRange.get().floatValue(), Math.min(0.22F, (acting.hushed - now) * 0.02F), AbilityEffects.colour(player)));
             // From inside only a hint of it, or they could not see for seconds.
             if (now < acting.bulwark) for (int i = 0; i < 3; i++) drawn.rings.add(new Ring(player.getPosition(partial).add(0, 0.05 + i * 0.6, 0), 1.15F, Math.min(player == view.entity() && firstPerson != null ? 0.04F : 0.18F, (acting.bulwark - now) * 0.03F), AbilityEffects.glow(player)));
-            Vec3 hand = start(player, view, partial);
+            boolean twin = Sculk.worn(player);
+            Vec3 hand = start(player, view, partial, false), other = twin ? start(player, view, partial, true) : hand;
             int colour = AbilityEffects.colour(player);
             if (acting.lance >= 0) drawn.orbs.add(new RepulsorDrawing.Orb(id, player == view.entity() && firstPerson != null, hand, player.getViewVector(partial), Acting.charge(acting.lance, now, CHARGE_TICKS), AbilityEffects.time - acting.lance));
             if (acting.cut >= 0 && CutterBeam.on(player)) {
@@ -150,16 +171,18 @@ final class AbilityDrawing {
                 SuitPaint paint = ModAttachments.form(player).colours();
                 if (Cutter.dust(player)) drawn.streams.add(new DustStream.Stream(id, own, hand, end.at(), end.solid(), end.face(), paint.primary(), paint.glow(), (float) Cutter.range(player) * 16F,
                         CutterBeam.warm(acting, now), now - acting.cut, light(level, hand)));
-                else drawn.lasers.add(new CutterDrawing.Laser(id, own, hand, end.at(), end.solid(), end.face(), paint.glow() == 0 && ModAttachments.form(player).wears(dev.scultech.form.FormType.SCULTECH) ? dev.scultech.silt.SculTechItem.AMBER : paint.glow(), CutterBeam.warm(acting, now), now - acting.cut));
+                else drawn.lasers.add(new CutterDrawing.Laser(id, own, hand, end.at(), end.solid(), end.face(), tint(player), CutterBeam.warm(acting, now), now - acting.cut));
             }
             if (Acting.progress(acting.lashed, now, WHIP_LIFE) >= 0) {
                 drawn.whips.add(new Whip(id, hand, now - acting.lashed, acting.lashYaw, acting.lashPitch, (float) lashRange(player), colour, light(level, player.getEyePosition())));
             }
+            if (acting.fuse >= 0 || now < acting.confluenceEnds) seam(drawn, player, acting, now, partial, colour, player == view.entity() && firstPerson != null);
+            if (now < acting.crossEnds + Acting.Rope.BACK) cross(level, drawn, player, acting, now, partial, hand, other, colour, player == view.entity() && firstPerson != null);
             Acting.Rope rope = acting.rope;
             if (rope == null) return;
             Entity target = rope.target < 0 ? null : level.getEntity(rope.target);
             Vec3 grip = target == null ? rope.lastGrip : target.getPosition(partial).add(0, target.getBbHeight() / 2, 0);
-            float age = now - rope.start, distance = (float) grip.distanceTo(hand);
+            float age = now - rope.start, distance = (float) grip.distanceTo(other);
             float out = Math.min(1F, age * (float) TENDRIL_SPEED / Math.max(0.1F, rope.length));
             float reached = age - rope.length / (float) TENDRIL_SPEED;
             // Thrown it is a loose wave, taut it only hums for a moment, close to the grip it hangs.
@@ -174,14 +197,52 @@ final class AbilityDrawing {
                 holds = false;
             }
             if (out <= 0.02F) return;
-            drawn.cords.add(new Cord(id, hand, grip, out, wobble, sag, age, holds, rope.face == null ? null : Vec3.atLowerCornerOf(rope.face.getUnitVec3i()),
-                    target == null ? null : new Vec3(target.getBbWidth() / 2, target.getBbHeight(), 0), colour, light(level, hand), light(level, grip)));
+            drawn.cords.add(new Cord(key(id, twin), other, grip, out, wobble, sag, age, holds, rope.face == null ? null : Vec3.atLowerCornerOf(rope.face.getUnitVec3i()),
+                    target == null ? null : new Vec3(target.getBbWidth() / 2, target.getBbHeight(), 0), colour, light(level, other), light(level, grip)));
         });
         event.getRenderState().setRenderData(KEY, drawn);
     }
 
-    private static Vec3 start(Player player, Camera view, float partial) {
-        return player == view.entity() && firstPerson != null ? firstPerson : guess(player, partial);
+    /** The line down the chest of a SculTech suit comes open: a light that grows, and during a Confluence rings that run inwards. */
+    private static void seam(Drawn drawn, Player player, Acting acting, float now, float partial, int colour, boolean own) {
+        Vec3 chest = player.getPosition(partial).add(0, player.getBbHeight() * 0.7, 0).add(Aim.look(Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot), 0F).scale(0.35));
+        boolean all = acting.fuse < 0;
+        float age = now - (all ? acting.confluence : acting.fuse), charge = all ? 1F : Math.min(1F, age / Fusion.HOLD);
+        if (!own) drawn.orbs.add(new RepulsorDrawing.Orb(player.getId() + SEAM, false, chest, player.getViewVector(partial), charge, (int) age));
+        if (!all) return;
+        float range = ModConfig.SYNCED.confluenceRange.get().floatValue();
+        for (int i = 0; i < 3; i++) {
+            float in = Mth.frac(age / 20F + i / 3F);
+            drawn.rings.add(new Ring(player.getPosition(partial), range * (1F - in), 0.3F * in * Math.min(1F, age / 6F), i == 1 ? AbilityEffects.glow(player) : colour));
+        }
+    }
+
+    /** A cord to each of them, and the laser that runs across them, all in half a second. */
+    private static void cross(ClientLevel level, Drawn drawn, Player player, Acting acting, float now, float partial, Vec3 hand, Vec3 other, int colour, boolean own) {
+        float age = now - acting.crossed, back = Math.clamp((now - acting.crossEnds) / Acting.Rope.BACK, 0F, 1F);
+        List<Vec3> ends = new ArrayList<>();
+        for (int id : acting.crossing) {
+            if (!(level.getEntity(id) instanceof LivingEntity target) || !target.isAlive()) continue;
+            Vec3 grip = target.getPosition(partial).add(0, target.getBbHeight() / 2, 0);
+            ends.add(grip);
+            float distance = (float) grip.distanceTo(other), out = Math.min(1F, age * (float) TENDRIL_SPEED / Math.max(0.1F, distance)) * (1F - back * back);
+            if (out > 0.02F) drawn.cords.add(new Cord(key(player.getId(), true), other, grip, out, out < 1F ? 0.25F : 0.05F, 0.012F * distance, age + id % 7, out >= 1F, null, new Vec3(target.getBbWidth() / 2, target.getBbHeight(), 0), colour, light(level, other), light(level, grip)));
+        }
+        if (ends.isEmpty() || back > 0F || age < 3F) return;
+        float across = Math.abs(Mth.positiveModulo(age / 10F, 2F) - 1F) * (ends.size() - 1);
+        int first = Math.min((int) across, ends.size() - 1), next = Math.min(first + 1, ends.size() - 1);
+        Vec3 end = ends.get(first).lerp(ends.get(next), across - first);
+        drawn.lasers.add(new CutterDrawing.Laser(player.getId(), own, hand, end, true, null, tint(player), 1F, age));
+    }
+
+    private static int tint(Player player) {
+        int glow = ModAttachments.form(player).colours().glow();
+        return glow == 0 && Sculk.worn(player) ? dev.scultech.silt.SculTechItem.AMBER : glow;
+    }
+
+    private static Vec3 start(Player player, Camera view, float partial, boolean sculk) {
+        Vec3 own = sculk ? firstPersonSculk : firstPerson;
+        return player == view.entity() && own != null ? own : guess(player, partial, sculk);
     }
 
     private static int light(ClientLevel level, Vec3 at) {
@@ -205,7 +266,7 @@ final class AbilityDrawing {
     }
 
     private static Vec3 exact(int player, Vec3 guess) {
-        Vec3 seen = firstPerson != null && guess == firstPerson ? null : HANDS.get(player);
+        Vec3 seen = firstPerson != null && (guess == firstPerson || guess == firstPersonSculk) ? null : HANDS.get(player);
         return seen != null && seen.distanceToSqr(guess) < 9 ? seen : guess;
     }
 

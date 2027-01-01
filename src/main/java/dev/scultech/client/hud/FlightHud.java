@@ -81,7 +81,7 @@ final class FlightHud {
         boolean room = x - PLATE - 2 >= 0, silt = suit == FormType.SILT;
         int left = room ? x - PLATE - 2 : x - 1, top = room ? y : y - 21;
         if (plain) graphics.fill(left, top, left + PLATE, top + 20, 0xE0101317);
-        else FormHud.sprite(graphics, silt ? "readout_silt" : "readout_starling", left, top, PLATE, 20, -1);
+        else FormHud.sprite(graphics, silt ? "readout_silt" : suit == FormType.SCULTECH ? "readout" : "readout_starling", left, top, PLATE, 20, -1);
         Level now = level(player);
         float seconds = left(player, mode);
         int colour = plain ? 0xFFFFFFFF : TechPanel.light(player, silt ? TechPanel.LIME : suit == FormType.SCULTECH ? TechPanel.AMBER : TechPanel.VIOLET);

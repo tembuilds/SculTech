@@ -87,6 +87,10 @@ final class Keys {
 
     /** What to write next to a symbol: the letter, or nothing if the key has a long name. */
     static String letter(AbilityClient.Key key) {
+        if (key == AbilityClient.Key.BOTH) {
+            String strike = letter(STRIKE), move = letter(MOVE);
+            return strike.isEmpty() || move.isEmpty() ? "" : strike + "+" + move;
+        }
         return letter(key == AbilityClient.Key.STRIKE ? STRIKE : MOVE);
     }
 

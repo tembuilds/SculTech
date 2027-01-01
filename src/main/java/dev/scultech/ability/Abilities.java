@@ -28,7 +28,8 @@ public final class Abilities {
     public static final String ARC_LANCE = "arc_lance", SERVO_LEAP = "servo_leap", LASH = "lash", POUNCE = "pounce", TENDRIL = "tendril", ECHO = "echo", SCAN = "scan", DEVOUR = "devour", SHADE = "shade",
             BLAST = "blast", HUSH = "hush", CALL = "call", BEHEMOTH = "behemoth", JAB = "jab", POUND = "pound", GRAB = "grab", SMASH = "smash", GRIP = "grip", CUTTER = "cutter", LAUNCH = Flight.LAUNCH,
             SWARM = "swarm", RECONSTRUCTION = "reconstruction",
-            GROUND_SLAM = "ground_slam", BULWARK = "bulwark", SONIC_BURST = "sonic_burst", STASIS_PULSE = "stasis_pulse", DUST_FORM = "dust_form", MIRROR_SWARM = "mirror_swarm";
+            GROUND_SLAM = "ground_slam", BULWARK = "bulwark", SONIC_BURST = "sonic_burst", STASIS_PULSE = "stasis_pulse", DUST_FORM = "dust_form", MIRROR_SWARM = "mirror_swarm",
+            CROSSFIRE = "crossfire", CONFLUENCE = "confluence";
 
     public static final int LANCE_COST = 1_500, LANCE_HEAT = 12, CHARGED_COST = 6_000, CHARGED_HEAT = 40, CHARGE_TICKS = 20;
     public static final int LEAP_COST = 2_000, LEAP_HEAT = 15, LEAP_TICKS = 15;
@@ -42,7 +43,7 @@ public final class Abilities {
     private static final int ECHO_TICKS = 100;
     private static final float YANK_HEALTH = 40F;
 
-    public static final ResourceKey<DamageType> ARC_LANCE_DAMAGE = damage("arc_lance"), LASH_DAMAGE = damage("lash"), POUNCE_DAMAGE = damage("pounce"), BLAST_DAMAGE = damage("blast"), BURST_DAMAGE = damage("burst"), TENTACLE_DAMAGE = damage("tentacle"), CRUSH_DAMAGE = damage("crush"), CUTTER_DAMAGE = damage("cutter"), SHRIKE_DAMAGE = damage("shrike"), SWARM_DAMAGE = damage("swarm"), SLAM_DAMAGE = damage("slam"), SONIC_DAMAGE = damage("sonic"), DUST_DAMAGE = damage("dust");
+    public static final ResourceKey<DamageType> ARC_LANCE_DAMAGE = damage("arc_lance"), LASH_DAMAGE = damage("lash"), POUNCE_DAMAGE = damage("pounce"), BLAST_DAMAGE = damage("blast"), BURST_DAMAGE = damage("burst"), TENTACLE_DAMAGE = damage("tentacle"), CRUSH_DAMAGE = damage("crush"), CUTTER_DAMAGE = damage("cutter"), SHRIKE_DAMAGE = damage("shrike"), SWARM_DAMAGE = damage("swarm"), SLAM_DAMAGE = damage("slam"), SONIC_DAMAGE = damage("sonic"), DUST_DAMAGE = damage("dust"), CROSSFIRE_DAMAGE = damage("crossfire"), CONFLUENCE_DAMAGE = damage("confluence");
 
     static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SculTech.MODID);
     /** What a player is in the middle of. Server only, neither saved nor sent. */
@@ -54,12 +55,12 @@ public final class Abilities {
             case ARC_LANCE -> 12;
             case SERVO_LEAP, LASH -> 20;
             case POUNCE -> 30;
-            case TENDRIL -> 10;
+            case TENDRIL -> Sculk.worn(player) ? ticks(ModConfig.SYNCED.scultechTendrilCooldown.get()) : 10;
             case ECHO -> 200;
             case SCAN -> 20 * ModConfig.SYNCED.scannerCooldown.get();
             case DEVOUR -> 20;
             case SHADE -> 20 * ModConfig.SYNCED.shadeCooldown.get();
-            case BLAST -> ticks(Math.max(0, ModConfig.SYNCED.blastCooldown.get() - (Upgrade.OPEN_THROAT.in(player) ? ModConfig.SYNCED.openThroat.get() : 0)));
+            case BLAST -> ticks(Sculk.worn(player) ? ModConfig.SYNCED.scultechBlastCooldown.get() : Math.max(0, ModConfig.SYNCED.blastCooldown.get() - (Upgrade.OPEN_THROAT.in(player) ? ModConfig.SYNCED.openThroat.get() : 0)));
             case HUSH -> 20 * ModConfig.SYNCED.hushCooldown.get();
             case CALL -> ticks(ModConfig.SYNCED.callCooldown.get());
             case BEHEMOTH -> 20 * ModConfig.SYNCED.behemothCooldown.get();
@@ -77,16 +78,22 @@ public final class Abilities {
             case STASIS_PULSE -> 20 * ModConfig.SYNCED.stasisCooldown.get();
             case DUST_FORM -> 20 * ModConfig.SYNCED.dustCooldown.get();
             case MIRROR_SWARM -> 20 * ModConfig.SYNCED.mirrorCooldown.get();
+            case CROSSFIRE -> ticks(ModConfig.SYNCED.crossfireCooldown.get());
+            case CONFLUENCE -> ticks(ModConfig.SYNCED.confluenceCooldown.get());
             default -> 0;
         };
     }
 
-    private static int ticks(double seconds) {
+    static int ticks(double seconds) {
         return (int) Math.round(seconds * 20);
     }
 
-    public static int blastCost() {
-        return ModConfig.SYNCED.blastCost.get();
+    public static int tendrilCost(Player player) {
+        return Sculk.worn(player) ? ModConfig.SYNCED.scultechTendrilCost.get() : TENDRIL_COST;
+    }
+
+    public static int blastCost(Player player) {
+        return Sculk.worn(player) ? ModConfig.SYNCED.scultechBlastCost.get() : ModConfig.SYNCED.blastCost.get();
     }
 
     public static int callCost() {
@@ -95,14 +102,17 @@ public final class Abilities {
 
     /** Ticks from the key to the blast. */
     public static int blastCharge(Player player) {
+        if (Sculk.worn(player)) return Math.max(1, ticks(ModConfig.SYNCED.scultechBlastCharge.get()));
         return Math.max(1, ticks((Upgrade.QUICK_BREATH.in(player) ? ModConfig.SYNCED.quickBreath : ModConfig.SYNCED.blastCharge).get()));
     }
 
     public static double blastRange(Player player) {
+        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechBlastRange.get();
         return ModConfig.SYNCED.blastRange.get() + (Upgrade.LONG_CALL.in(player) ? ModConfig.SYNCED.longCall.get() : 0);
     }
 
     public static float blastDamage(Player player) {
+        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechBlastDamage.get().floatValue();
         int stage = ModAttachments.form(player).genome().map(g -> g.stage()).orElse(1);
         double extra = Upgrade.DEEP_VOICE.in(player) ? ModConfig.SYNCED.deepVoice.get() : 0;
         return (float) (ModConfig.SYNCED.blastDamage.get() + ModConfig.SYNCED.blastStage.get() * (stage - 1) + extra);
@@ -145,11 +155,13 @@ public final class Abilities {
     }
 
     public static double tendrilRange(Player player) {
+        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechTendrilRange.get();
         return TENDRIL_RANGE + (Upgrade.LONG_TENDRIL.in(player) ? ModConfig.SYNCED.longTendril.get() : 0);
     }
 
     /** Creatures with more health than this pull you instead. */
     public static float yankHealth(Player player) {
+        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechTendrilPull.get().floatValue();
         return Upgrade.STRONG_GRIP.in(player) ? ModConfig.SYNCED.strongGrip.get().floatValue() : YANK_HEALTH;
     }
 
@@ -185,12 +197,13 @@ public final class Abilities {
             case LAUNCH -> form.flies() && ModConfig.SYNCED.flight.get();
             case LASH -> form == FormType.REAVER;
             case POUNCE -> form == FormType.STALKER;
-            case BLAST -> form == FormType.HOWLER;
+            case BLAST -> form == FormType.HOWLER || form == FormType.SCULTECH;
+            case CROSSFIRE, CONFLUENCE -> form == FormType.SCULTECH;
             case HUSH -> form == FormType.HOWLER && Upgrade.HUSH.in(player);
             case CALL -> form == FormType.BROOD;
             case BEHEMOTH -> form == FormType.BROOD && Upgrade.BEHEMOTH.in(player);
             case JAB, POUND, GRAB, SMASH, GRIP -> form == FormType.GRAPPLER;
-            case TENDRIL -> form.path == FormType.Path.SYMBIOTE && ModConfig.SYNCED.tendril.get();
+            case TENDRIL -> (form.path == FormType.Path.SYMBIOTE || form == FormType.SCULTECH) && ModConfig.SYNCED.tendril.get();
             case ECHO -> form.path == FormType.Path.SYMBIOTE;
             default -> false;
         };
@@ -199,7 +212,7 @@ public final class Abilities {
     /** Worn, settled, unlocked, of the right form, and free to move. Says nothing about cost and cooldown. */
     public static boolean available(Player player, String id) {
         FormType worn = ModAttachments.form(player).worn().orElse(null);
-        return worn != null && Forms.ready(player) && has(player, worn, id) && !player.isSleeping() && !DustForm.is(player);
+        return worn != null && (Sculk.side(player, id) ? Sculk.ready(player) : Forms.ready(player)) && has(player, worn, id) && !player.isSleeping() && !DustForm.is(player);
     }
 
     public static boolean affordable(Player player, int cost) {
@@ -210,7 +223,7 @@ public final class Abilities {
     }
 
     public static boolean usable(Player player, String id, int cost) {
-        return available(player, id) && affordable(player, cost)
+        return available(player, id) && (Sculk.side(player, id) ? Sculk.affordable(player, cost) : affordable(player, cost))
                 && !ModAttachments.vitals(player).onCooldown(id, player.level().getGameTime());
     }
 
@@ -226,6 +239,7 @@ public final class Abilities {
 
     public static void register(IEventBus modBus) {
         Grapple.register();
+        Sculk.register();
         TYPES.register(modBus);
         Brood.TYPES.register(modBus);
         Mirror.TYPES.register(modBus);

@@ -58,6 +58,7 @@ public final class FormStateModifier extends AvatarRenderStateModifier {
         if (renderer == FormRenderers.SCULTECH) {
             Flying.extract(player, state);
             SculkHalf.extract(player, state);
+            SiltMotion.extract(player, state);
         }
         if (renderer == FormRenderers.SYMBIOTE) FormRenderers.SYMBIOTE.remember(player, state, visual);
         renderer.extract(state, visual);

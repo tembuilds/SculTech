@@ -3,8 +3,11 @@ package dev.scultech.client.flight;
 import dev.scultech.ModConfig;
 import dev.scultech.SculTech;
 import dev.scultech.ability.Abilities;
+import dev.scultech.ability.Sculk;
+import dev.scultech.ability.SuitAbility;
 import dev.scultech.ability.AbilityPayloads.Use;
 import dev.scultech.ability.AbilityPayloads.Wish;
+import dev.scultech.client.ability.AbilityClient;
 import dev.scultech.client.ability.Drive;
 import dev.scultech.client.render.SceneCamera;
 import dev.scultech.form.Flight;
@@ -42,6 +45,8 @@ public final class FlightControl {
     private static final double SLOW = 0.35;
 
     private static boolean boost;
+    /** The sprint key as it was, and whether that says anything. */
+    private static boolean sprint, sprintKnown;
     private static double lift;
     /** Ticks since the jump start was asked for, -1 = not starting. */
     private static int start = -1;
@@ -93,6 +98,17 @@ public final class FlightControl {
         return true;
     }
 
+    /** The sprint key of a SculTech suit, whose move key belongs to the sculk arm: pressed again while it flies fast. With "Sprint: Toggle" one press begins it and the next one ends it. */
+    private static void listen(LocalPlayer player) {
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean down = minecraft.options.keySprint.isDown(), toggles = minecraft.options.toggleSprint().get(), known = sprintKnown;
+        boolean pressed = toggles ? down != sprint : down && !sprint;
+        sprint = down;
+        sprintKnown = minecraft.gui.screen() == null; // a screen lets go of every key, and may press this one again
+        if (boost && (pressed || !toggles && !down)) boost(player, false);
+        else if (pressed && known && sprintKnown && mode(player) == FlightMode.FLY) press(player);
+    }
+
     /** V came up. */
     public static void release(LocalPlayer player) {
         if (boost) boost(player, false);
@@ -114,13 +130,19 @@ public final class FlightControl {
     @SubscribeEvent
     static void steer(MovementInputUpdateEvent event) {
         if (!(event.getEntity() instanceof LocalPlayer player) || player != Minecraft.getInstance().player) return;
+        if (Sculk.worn(player)) listen(player);
         if (start >= 0) takeOff(player);
         if (boost && (!steered(player) || !Flight.mayBoost(player))) boost(player, false); // the key has to be pressed again
         FlightMode mode = mode(player);
         if (Drive.dusted()) {
             if (boost) boost(player, false);
             drift(player, event.getInput());
-        } else if (Drive.on()) {
+        } else if (Sculk.worn(player) && SuitAbility.rooted(player)) { // a Confluence: on the spot
+            if (boost) boost(player, false);
+            speed = null;
+            turn = 0;
+            player.setDeltaMovement(player.getAbilities().flying ? added(player, event.getInput()).scale(-1) : Vec3.ZERO);
+        } else if (Drive.on() || AbilityClient.reeling()) {
             speed = null;
             turn = 0;
             if (player.getAbilities().flying) player.setDeltaMovement(player.getDeltaMovement().subtract(added(player, event.getInput())));

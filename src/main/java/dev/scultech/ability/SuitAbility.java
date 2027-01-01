@@ -119,7 +119,7 @@ public final class SuitAbility {
         return Math.max(1, (int) Math.round(seconds * 20));
     }
 
-    /** Held in place by a Bulwark. */
+    /** Held in place by a Bulwark or a Confluence. */
     public static boolean rooted(Player player) {
         AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
         return speed != null && speed.hasModifier(ROOTED);
@@ -297,7 +297,7 @@ public final class SuitAbility {
         }
     }
 
-    private static void root(ServerPlayer player, boolean on) {
+    static void root(ServerPlayer player, boolean on) {
         ROOTS.forEach((attribute, modifier) -> {
             AttributeInstance instance = player.getAttribute(attribute);
             if (instance == null) return;

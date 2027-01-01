@@ -92,6 +92,11 @@ public final class ModConfig {
         // The SculTech suit.
         public ModConfigSpec.IntValue scultechEnergy, scultechReserve, scultechDeploy, scultechHit, scultechSolar;
         public ModConfigSpec.DoubleValue scultechHeal;
+        public ModConfigSpec.DoubleValue scultechBlade, scultechCharge, scultechRefill, scultechKill, scultechTendrilRange, scultechTendrilPull, scultechTendrilHold, scultechTendrilCooldown,
+                scultechBlastDamage, scultechBlastRange, scultechBlastCharge, scultechBlastCooldown, scultechInfestTouch, crossfireRange, crossfireSeconds, crossfireDamage, crossfireCooldown,
+                confluenceRange, confluenceSeconds, confluenceDamage, confluenceCooldown;
+        public ModConfigSpec.IntValue scultechTendrilCost, scultechBlastCost, scultechInfestCost, scultechInfestMost, scultechInfestSeconds, crossfireEnergy, crossfireCost, crossfireTargets,
+                confluenceEnergy, confluenceCost;
 
         private Flyer starlingFlyer, siltFlyer, scultechFlyer;
 
@@ -401,6 +406,37 @@ public final class ModConfig {
                     number(b, "scultechBeamMost", "Beam: damage after staying on the same target.", 20.0, 0.0, 1_000.0),
                     number(b, "scultechBeamRange", "Beam: how far it reaches, in blocks.", 64.0, 4.0, 128.0),
                     number(b, "scultechBeamHeat", "Beam: heat per tick. The suit cools by 0.5 per tick, and it overheats at 100.", 1.2, 0.0, 100.0));
+            scultechBlade = number(b, "scultechBlade", "Nanoforge: attack damage of the blade, as written on a sword. The suit adds its own on top.", 12.0, 1.0, 1_000.0);
+            scultechCharge = number(b, "scultechCharge", "Sculk charge the suit holds.", 100.0, 1.0, 10_000.0);
+            scultechRefill = number(b, "scultechRefill", "Sculk charge that comes back per second.", 2.0, 0.0, 10_000.0);
+            scultechKill = number(b, "scultechKill", "Sculk charge for every monster killed.", 20.0, 0.0, 10_000.0);
+            scultechTendrilCost = whole(b, "scultechTendrilCost", "Tendril: sculk charge.", 10, 0, 10_000);
+            scultechTendrilRange = number(b, "scultechTendrilRange", "Tendril: how far it reaches, in blocks.", 32.0, 1.0, 64.0);
+            scultechTendrilPull = number(b, "scultechTendrilPull", "Tendril: creatures with up to this much health are pulled in. Others pull you.", 80.0, 0.0, 10_000.0);
+            scultechTendrilHold = number(b, "scultechTendrilHold", "Tendril: seconds it holds what it pulled in.", 1.5, 0.0, 60.0);
+            scultechTendrilCooldown = number(b, "scultechTendrilCooldown", "Tendril: seconds until the next one.", 0.8, 0.0, 600.0);
+            scultechBlastCost = whole(b, "scultechBlastCost", "Sonic Blast: sculk charge.", 30, 0, 10_000);
+            scultechBlastDamage = number(b, "scultechBlastDamage", "Sonic Blast: damage. It ignores armour.", 16.0, 0.0, 1_000.0);
+            scultechBlastRange = number(b, "scultechBlastRange", "Sonic Blast: how far it reaches, in blocks.", 32.0, 1.0, 64.0);
+            scultechBlastCharge = number(b, "scultechBlastCharge", "Sonic Blast: seconds the key is held.", 0.6, 0.2, 5.0);
+            scultechBlastCooldown = number(b, "scultechBlastCooldown", "Sonic Blast: seconds until the next one.", 3.0, 0.0, 600.0);
+            scultechInfestCost = whole(b, "scultechInfestCost", "Infest: sculk charge for every monster that rises.", 15, 0, 10_000);
+            scultechInfestMost = whole(b, "scultechInfestMost", "Infest: how many fight for you at once. 0 turns it off.", 3, 0, 20);
+            scultechInfestSeconds = whole(b, "scultechInfestSeconds", "Infest: seconds they last.", 30, 1, 3_600);
+            scultechInfestTouch = number(b, "scultechInfestTouch", "Infest: seconds in which a monster has to die after the sculk arm touched it.", 5.0, 0.0, 600.0);
+            crossfireEnergy = whole(b, "crossfireEnergy", "Crossfire: FE.", 60_000, 0, 100_000_000);
+            crossfireCost = whole(b, "crossfireCost", "Crossfire: sculk charge.", 40, 0, 10_000);
+            crossfireRange = number(b, "crossfireRange", "Crossfire: how far it reaches, in blocks.", 16.0, 1.0, 48.0);
+            crossfireTargets = whole(b, "crossfireTargets", "Crossfire: enemies it holds at most.", 5, 1, 20);
+            crossfireSeconds = number(b, "crossfireSeconds", "Crossfire: seconds it lasts.", 3.0, 0.5, 60.0);
+            crossfireDamage = number(b, "crossfireDamage", "Crossfire: damage every half second, to each of them.", 12.0, 0.0, 1_000.0);
+            crossfireCooldown = number(b, "crossfireCooldown", "Crossfire: seconds until the next one.", 20.0, 0.0, 3_600.0);
+            confluenceEnergy = whole(b, "confluenceEnergy", "Confluence: FE.", 500_000, 0, 100_000_000);
+            confluenceCost = whole(b, "confluenceCost", "Confluence: sculk charge.", 100, 0, 10_000);
+            confluenceRange = number(b, "confluenceRange", "Confluence: how far it reaches, in blocks.", 16.0, 1.0, 48.0);
+            confluenceSeconds = number(b, "confluenceSeconds", "Confluence: seconds it pulls before it bursts.", 2.5, 0.5, 60.0);
+            confluenceDamage = number(b, "confluenceDamage", "Confluence: damage of the burst.", 60.0, 0.0, 10_000.0);
+            confluenceCooldown = number(b, "confluenceCooldown", "Confluence: seconds until the next one.", 180.0, 0.0, 86_400.0);
         }
 
         private void silt(ModConfigSpec.Builder b) {

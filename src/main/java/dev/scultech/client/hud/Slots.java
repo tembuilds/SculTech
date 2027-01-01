@@ -8,6 +8,8 @@ import dev.scultech.ModConfig;
 import dev.scultech.SculTech;
 import dev.scultech.ability.Abilities;
 import dev.scultech.ability.Cutter;
+import dev.scultech.ability.Fusion;
+import dev.scultech.ability.Sculk;
 import dev.scultech.client.ability.AbilityClient;
 import dev.scultech.client.ability.AbilityClient.Key;
 import dev.scultech.client.ability.CutterBeam;
@@ -22,6 +24,7 @@ import dev.scultech.form.SuitModule;
 import dev.scultech.form.Upgrade;
 import dev.scultech.form.Vitals;
 import dev.scultech.registry.ModAttachments;
+import dev.scultech.silt.SculTechItem;
 import java.util.Locale;
 import java.util.function.ToIntFunction;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -42,12 +45,15 @@ final class Slots {
 
             CUTTER = new Slot("cutter", Abilities.CUTTER, Cutter::cost, Key.STRIKE, false),
             DUST = new Slot("dust_stream", Abilities.CUTTER, Cutter::cost, Key.STRIKE, false),
+            CROSSFIRE = new Slot("crossfire", Abilities.CROSSFIRE, 0, Key.BOTH, false),
+            CONFLUENCE = new Slot("confluence", Abilities.CONFLUENCE, 0, Key.BOTH, false),
             BOOST = new Slot("boost", Abilities.LAUNCH, Flight::launchCost, Key.MOVE, false),
             LASH = new Slot("lash", Abilities.LASH, Abilities.LASH_COST, Key.STRIKE, false),
             POUNCE = new Slot("pounce", Abilities.POUNCE, Abilities.POUNCE_COST, Key.STRIKE, false),
-            TENDRIL = new Slot("tendril", Abilities.TENDRIL, Abilities.TENDRIL_COST, Key.MOVE, false),
+            TENDRIL = new Slot("tendril", Abilities.TENDRIL, Abilities::tendrilCost, Key.MOVE, false),
             ECHO = new Slot("echo", Abilities.ECHO, Abilities.ECHO_COST, Key.MOVE, true),
-            BLAST = new Slot("blast", Abilities.BLAST, player -> Abilities.blastCost(), Key.STRIKE, false),
+            BLAST = new Slot("blast", Abilities.BLAST, Abilities::blastCost, Key.STRIKE, false),
+            BREATH = new Slot("blast", Abilities.BLAST, Abilities::blastCost, Key.MOVE, false),
             CALL = new Slot("call", Abilities.CALL, player -> Abilities.callCost(), Key.STRIKE, false),
             JAB = new Slot("jab", Abilities.JAB, player -> ModConfig.SYNCED.strikeCost.get(), Key.STRIKE, false),
             SMASH = new Slot("smash", Abilities.SMASH, player -> ModConfig.SYNCED.smashCost.get(), Key.STRIKE, false),
@@ -84,7 +90,9 @@ final class Slots {
         Slot card = ability == null ? LOCKED : CARDS.get(ability);
         return switch (form) {
             case RIVET -> new Slot[] {LANCE, LEAP, card};
-            case STARLING, SCULTECH -> new Slot[] {CUTTER, BOOST, card};
+            case STARLING -> new Slot[] {CUTTER, BOOST, card};
+            // One key, two things: shown is what it would do now.
+            case SCULTECH -> new Slot[] {CUTTER, AbilityClient.charge(Key.MOVE) > 0F ? BREATH : TENDRIL, AbilityClient.charge(Key.BOTH) * Fusion.HOLD >= Fusion.TAP ? CONFLUENCE : CROSSFIRE};
             case SILT -> new Slot[] {DUST, BOOST, card};
             case REAVER -> new Slot[] {LASH, TENDRIL, ECHO};
             case STALKER -> new Slot[] {POUNCE, TENDRIL, ECHO};
@@ -100,16 +108,21 @@ final class Slots {
     /** How a panel wants them: its frame, the colour of a ready ability and of something fully charged. trim: laid over the corners of the frame, 0 = nothing. */
     record Style(Identifier frame, int ready, int hot, int letter, int trim) {}
 
+    /** The sculk arm of a SculTech suit, and both arms at once. */
+    private static final Style SCULK = new Style(SculTech.id("hud/slot_flesh"), 0xFF000000 | SculTechItem.CYAN, 0xFFFFFFFF, 0xFFD8CFB8, 0), BOTH = new Style(SculTech.id("hud/slot_scultech"), 0xFFF4F0E4, 0xFFFFFFFF, 0xFFD8CFB8, 0);
+
     /** All in a row, or strike above move when there is no room. shown: 0..3, how many are already there. */
-    static void row(GuiGraphicsExtractor graphics, int x, int y, FormType form, LocalPlayer player, Style style, boolean stacked, float shown, float time) {
+    static void row(GuiGraphicsExtractor graphics, int x, int y, FormType form, LocalPlayer player, Style look, boolean stacked, float shown, float time) {
+        Style style = look;
         Slot[] slots = of(form, player);
         boolean sneaking = player.isShiftKeyDown();
         if (sneaking && FlightControl.mode(player) == FlightMode.NONE) for (Slot special : SPECIAL) if (Abilities.available(player, special.cooldown)) slots[0] = special;
         for (int i = 0; i < slots.length; i++) {
             float alpha = Math.clamp(shown - i, 0F, 1F);
             if (alpha <= 0F) continue;
+            if (form == FormType.SCULTECH) style = i == 0 ? look : i == 1 ? SCULK : BOTH;
             if (!stacked) draw(graphics, x + i * STEP, y, slots[i], player, style, alpha, time, slots[i].key == Key.STRIKE || sneaking == slots[i].sneaking);
-            else if (i == 0 || slots[i].sneaking == sneaking) draw(graphics, x, y + (i == 0 ? 0 : SIZE + 2), slots[i], player, style, alpha, time, true);
+            else if (i == 0 || (form == FormType.SCULTECH ? (i == 2) == AbilityClient.charge(Key.BOTH) > 0F : slots[i].sneaking == sneaking)) draw(graphics, x, y + (i == 0 ? 0 : SIZE + 2), slots[i], player, style, alpha, time, true);
         }
     }
 
@@ -173,7 +186,7 @@ final class Slots {
         Vitals vitals = ModAttachments.vitals(player);
         long now = player.level().getGameTime();
         boolean flying = slot == BOOST && FlightControl.mode(player).flying(); // the same key, but nothing to pay at once
-        boolean usable = slot == LOCKED ? false : flying ? Flight.mayBoost(player) : Forms.ready(player) && Abilities.affordable(player, slot.cost.applyAsInt(player)) && (slot.cooldown.isEmpty() || Abilities.available(player, slot.cooldown));
+        boolean usable = slot == LOCKED ? false : flying ? Flight.mayBoost(player) : slot.key == Key.BOTH ? Fusion.usable(player, slot.cooldown) : slot == BREATH || slot == TENDRIL && Sculk.worn(player) ? Abilities.usable(player, slot.cooldown, slot.cost.applyAsInt(player)) : Forms.ready(player) && Abilities.affordable(player, slot.cost.applyAsInt(player)) && (slot.cooldown.isEmpty() || Abilities.available(player, slot.cooldown));
         graphics.blitSprite(GuiPipeline.TEXTURED, style.frame, x, y, SIZE, SIZE, alpha);
         if (style.trim != 0) graphics.blitSprite(GuiPipeline.TEXTURED, TRIM, x, y, SIZE, SIZE, ARGB.multiplyAlpha(style.trim, alpha));
 
