@@ -1,10 +1,14 @@
 package dev.scultech.silt;
 
 import dev.scultech.form.Forms;
+import dev.scultech.form.Growth;
 import dev.scultech.form.Implanting;
 import dev.scultech.form.SuitData;
 import dev.scultech.form.SuitModule;
+import dev.scultech.form.Upgrade;
 import dev.scultech.gantry.Gantry;
+import dev.scultech.registry.ModComponents;
+import java.util.Arrays;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -56,6 +60,8 @@ public final class SculTechItem extends Item {
         SuitData data = Gantry.data(stack);
         out.accept(Component.translatable("tooltip.scultech.rivet_suit.energy", String.format("%,d", data.energy()), String.format("%,d", data.capacity())).withColor(AMBER));
         out.accept(Component.translatable("tooltip.scultech.scultech_suit").withStyle(ChatFormatting.GRAY));
+        int learned = stack.getOrDefault(ModComponents.GROWTH, Growth.NONE).learned().size();
+        if (learned > 0) out.accept(Component.translatable("tooltip.scultech.scultech_suit.upgrades", learned, Arrays.stream(Upgrade.values()).filter(upgrade -> upgrade.fused).count()).withColor(CYAN));
         for (SuitModule module : data.modules()) out.accept(Component.literal("■ ").append(new ItemStack(Gantry.MODULES.get(module).get()).getHoverName()).withColor(CYAN));
     }
 }

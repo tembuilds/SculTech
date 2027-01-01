@@ -56,7 +56,8 @@ public enum SuitModule implements StringRepresentable {
             case LEAP_JETS, GROUND_SLAM, BULWARK -> suit == FormType.RIVET;
             case SHRIKE_FINS, SONIC_BURST, STASIS_PULSE -> suit == FormType.STARLING;
             case OVERDRIVE_THRUSTERS, QUARRY_LENS, REFLEX_BEACON -> suit.flies();
-            case NANO_MULTITOOL, NANO_COMBAT, ADAPTIVE_PLATING, SWARM, RECONSTRUCTION, SPARE_SWARM, DUST_FORM, MIRROR_SWARM -> suit == FormType.SILT;
+            case ADAPTIVE_PLATING -> suit == FormType.SILT || suit == FormType.SCULTECH;
+            case NANO_MULTITOOL, NANO_COMBAT, SWARM, RECONSTRUCTION, SPARE_SWARM, DUST_FORM, MIRROR_SWARM -> suit == FormType.SILT;
             case COOLING_VENTS -> suit.isTech() && suit != FormType.SILT;
             default -> suit.isTech();
         };
@@ -134,8 +135,8 @@ public enum SuitModule implements StringRepresentable {
             case COOLING_VENTS -> new Object[] {FormStat.plain(config.coolingVents.get())};
             case SERVO_BOOSTERS -> new Object[] {FormStat.plain(config.servoBoosters.get())};
             case LEAP_JETS -> new Object[] {config.leapJets.get()};
-            case RESERVE_CELL -> new Object[] {FormStat.plain(config.reserveCell.get()), FormStat.plain(config.starlingReserve.get()), FormStat.plain(config.siltReserve.get())};
-            case SOLAR_SKIN -> new Object[] {config.solarSkin.get(), config.starlingSolar.get(), config.siltSolar.get()};
+            case RESERVE_CELL -> new Object[] {FormStat.plain(config.reserveCell.get()), FormStat.plain(config.starlingReserve.get()), FormStat.plain(config.siltReserve.get()), FormStat.plain(config.scultechReserve.get())};
+            case SOLAR_SKIN -> new Object[] {config.solarSkin.get(), config.starlingSolar.get(), config.siltSolar.get(), config.scultechSolar.get()};
             case BORING_GAUNTLET -> new Object[] {config.boringGauntlet.get()};
             case SEALED_HELMET -> new Object[] {config.sealedHelmet.get()};
             case ORE_SCANNER -> new Object[] {config.scannerRange.get(), FormStat.plain(config.scannerCost.get()), Component.keybind("key.sneak"), Component.keybind("key.scultech.strike")};

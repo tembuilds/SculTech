@@ -7,6 +7,7 @@ import dev.scultech.form.FormState;
 import dev.scultech.form.FormType;
 import dev.scultech.form.Forms;
 import dev.scultech.form.Host;
+import dev.scultech.form.Upgrade;
 import dev.scultech.registry.ModAttachments;
 import java.util.List;
 import java.util.function.Supplier;
@@ -108,7 +109,7 @@ public final class Sculk {
     }
 
     public static float most(Player player) {
-        return ModConfig.SYNCED.scultechCharge.get().floatValue();
+        return (float) (ModConfig.SYNCED.scultechCharge.get() + (Upgrade.DEEP_WELL.in(player) ? ModConfig.SYNCED.deepWell.get() : 0));
     }
 
     public static boolean affordable(Player player, int cost) {
@@ -165,6 +166,7 @@ public final class Sculk {
             target.removeData(PIN);
             return;
         }
+        if ((pin.until - target.level().getGameTime()) % 20 == 10 && Upgrade.LIVE_WIRE.in(pin.by)) AbilityServer.hurt(pin.by, target, Abilities.BARBS_DAMAGE, ModConfig.SYNCED.liveWire.get().floatValue());
         Vec3 back = pin.at.subtract(target.position());
         if (back.lengthSqr() > DRAG * DRAG) back = back.normalize().scale(DRAG);
         target.resetFallDistance();
@@ -192,6 +194,7 @@ public final class Sculk {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     static void died(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof Mob dead) || !(dead.level() instanceof ServerLevel level)) return;
+        burst(dead);
         Touch touch = dead.getExistingDataOrNull(TOUCH);
         if (touch == null || !(dead instanceof Enemy) || dead instanceof Broodling || dead.hasData(RISEN) || dead.is(Tags.EntityTypes.BOSSES) || dead.is(CANNOT_BE_INFESTED)
                 || dead instanceof OwnableEntity pet && pet.getOwnerReference() != null) return;
@@ -199,7 +202,7 @@ public final class Sculk {
         long now = level.getGameTime();
         if (player.isRemoved() || player.level() != level || !ready(player) || now - touch.when > Abilities.ticks(ModConfig.SYNCED.scultechInfestTouch.get())) return;
         Motion motion = AbilityServer.motion(player);
-        if (!touch.free && (count(player, motion) >= ModConfig.SYNCED.scultechInfestMost.get() || !spend(player, ModConfig.SYNCED.scultechInfestCost.get()))) return;
+        if (!touch.free && (count(player, motion) >= ModConfig.SYNCED.scultechInfestMost.get() + (Upgrade.WIDE_INFEST.in(player) ? ModConfig.SYNCED.wideInfest.get() : 0) || !spend(player, ModConfig.SYNCED.scultechInfestCost.get()))) return;
         // Those that think for themselves, like piglins, cannot be told whom to fight.
         CompoundTag saved = dead.targetSelector.getAvailableGoals().isEmpty() ? null : save(dead);
         motion.rising.add(new Rising(now + FALLEN, dead.position(), dead.getYRot(), dead.getType(), saved, touch.free));
@@ -220,7 +223,7 @@ public final class Sculk {
 
     private static void rise(ServerPlayer player, Motion motion, Rising rising) {
         ServerLevel level = player.level();
-        int ticks = 20 * ModConfig.SYNCED.scultechInfestSeconds.get();
+        int ticks = 20 * (ModConfig.SYNCED.scultechInfestSeconds.get() + (Upgrade.WIDE_INFEST.in(player) ? ModConfig.SYNCED.wideInfestSeconds.get() : 0));
         if (!level.isLoaded(net.minecraft.core.BlockPos.containing(rising.at))) return;
         if (rising.saved == null) {
             if (!Brood.rise(player, rising.at, rising.yaw, ticks)) return;
@@ -261,7 +264,10 @@ public final class Sculk {
         for (Mob mob : motion.risen) {
             Risen risen = mob.getExistingDataOrNull(RISEN);
             if (mob.isRemoved() || !mob.isAlive() || risen == null) continue;
-            if (now >= risen.ends || mob.level() != player.level()) crumble(mob);
+            if (now >= risen.ends || mob.level() != player.level()) {
+                burst(mob);
+                crumble(mob);
+            }
             else if ((now + mob.getId()) % LOOKS == 0) lead(player, mob);
         }
         motion.risen.removeIf(mob -> mob.isRemoved() || !mob.isAlive());
@@ -293,6 +299,12 @@ public final class Sculk {
     /** It rose, and its time is not up. Also asked before it is saved: it never is. */
     public static boolean risen(Entity entity) {
         return entity.hasData(RISEN);
+    }
+
+    /** The Hive: it falls, or its time is up. */
+    private static void burst(Mob mob) {
+        Risen risen = mob.getExistingDataOrNull(RISEN);
+        if (risen != null && ready(risen.master) && risen.master.level() == mob.level() && Upgrade.HIVE.in(risen.master)) Brood.burst(mob, risen.master, mob.getTarget(), ModConfig.SYNCED.hive.get());
     }
 
     private static void crumble(Mob mob) {

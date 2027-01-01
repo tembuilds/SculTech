@@ -2,7 +2,10 @@ package dev.scultech.registry;
 
 import dev.scultech.SculTech;
 import dev.scultech.form.FormState;
+import dev.scultech.form.Genome;
+import dev.scultech.form.Growth;
 import dev.scultech.form.Home;
+import dev.scultech.form.Host;
 import dev.scultech.form.Implant;
 import dev.scultech.form.Vitals;
 import dev.scultech.form.Wardrobe;
@@ -35,6 +38,10 @@ public final class ModAttachments {
     /** The SILT that lives in them, see Implanting. Never synced: that there is one says the form. */
     public static final Supplier<AttachmentType<Implant>> IMPLANT = TYPES.register("implant",
             () -> AttachmentType.builder(() -> Implant.EMPTY).serialize(Implant.CODEC).copyOnDeath().build());
+
+    /** What the sculk half of a SculTech suit has learned: a copy of what its item says, for its owner too. Written by {@link #setImplant} only. */
+    public static final Supplier<AttachmentType<Growth>> GROWTH = TYPES.register("suit_growth",
+            () -> AttachmentType.builder(() -> Growth.NONE).serialize(Growth.CODEC.fieldOf("growth")).copyOnDeath().sync((holder, to) -> holder == to, Growth.STREAM_CODEC).build());
 
     /** FE in an implant that is not out, for its owner's display only. Never saved: Nanobots writes it again and again. */
     public static final Supplier<AttachmentType<Integer>> CHARGE = TYPES.register("implant_charge",
@@ -104,7 +111,18 @@ public final class ModAttachments {
     }
 
     public static void setImplant(Player player, Implant implant) {
-        if (!player.level().isClientSide()) player.setData(IMPLANT, implant);
+        if (player.level().isClientSide()) return;
+        player.setData(IMPLANT, implant);
+        Growth growth = implant.item().getOrDefault(ModComponents.GROWTH, Growth.NONE);
+        if (!growth.equals(player.getExistingDataOrNull(GROWTH))) player.setData(GROWTH, growth);
+    }
+
+    /** What lives in them has learned this. On a client for its own player. */
+    public static Growth growth(Player player) {
+        FormState form = form(player);
+        if (form.host() != Host.FUSED) return form.genome().map(Genome::growth).orElse(Growth.NONE);
+        Growth growth = player.getExistingDataOrNull(GROWTH);
+        return growth == null ? Growth.NONE : growth;
     }
 
     private ModAttachments() {}

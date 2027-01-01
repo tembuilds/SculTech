@@ -147,7 +147,7 @@ public final class FormEvents {
         int xp = dead.getExperienceReward(level, event.getSource().getEntity());
         int left = xp;
         Player killer = killer(dead, event);
-        ServerPlayer wearer = killer instanceof ServerPlayer player && !player.isSpectator() && ModAttachments.form(player).worn().map(worn -> !worn.isTech()).orElse(false) ? player : null;
+        ServerPlayer wearer = killer instanceof ServerPlayer player && !player.isSpectator() && ModAttachments.form(player).worn().map(worn -> !worn.isTech() || worn == FormType.SCULTECH).orElse(false) ? player : null;
         List<CradleBlockEntity> cradles = xp > 0 && ModConfig.SYNCED.killIchor.get() > 0 ? Cradle.hungry(level, dead.position()) : List.of();
         if (!cradles.isEmpty()) {
             int all = Cradle.killIchor(dead, xp), forCradles = wearer == null ? all : all / 2;

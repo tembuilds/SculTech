@@ -210,7 +210,7 @@ final class AbilityDrawing {
         float age = now - (all ? acting.confluence : acting.fuse), charge = all ? 1F : Math.min(1F, age / Fusion.HOLD);
         if (!own) drawn.orbs.add(new RepulsorDrawing.Orb(player.getId() + SEAM, false, chest, player.getViewVector(partial), charge, (int) age));
         if (!all) return;
-        float range = ModConfig.SYNCED.confluenceRange.get().floatValue();
+        float range = Fusion.confluenceRange(player);
         for (int i = 0; i < 3; i++) {
             float in = Mth.frac(age / 20F + i / 3F);
             drawn.rings.add(new Ring(player.getPosition(partial), range * (1F - in), 0.3F * in * Math.min(1F, age / 6F), i == 1 ? AbilityEffects.glow(player) : colour));

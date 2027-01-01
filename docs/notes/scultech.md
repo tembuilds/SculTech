@@ -1,6 +1,6 @@
 # The SculTech suit
 
-Design: `docs/PHASE12_DESIGN.md`. The rules of deploying are those of the SILT, see silt.md.
+Design: `docs/PHASE12_DESIGN.md`, all phases are built. The rules of deploying are those of the SILT, see silt.md.
 
 ## Rules
 - `FormType.SCULTECH`, `Host.FUSED`. Ask `FormType.implanted()`, `FormState.deployed()` and `asleep()`, not for SILT, wherever both suits are meant.
@@ -25,6 +25,14 @@ Design: `docs/PHASE12_DESIGN.md`. The rules of deploying are those of the SILT, 
 - Seen: `client/fusion/`: outline and halves in `HeartRenderer`, sparks and sound in `ChamberEffects`. Blocks come from `tools/ChamberArt.java` (`check.sh`, then `bash tools/chamber_art.sh`). `ScultechPlates` is the hologram.
 - Recipe: JEI page `Fusing` and `GuideRecipes.fusion` read `HeartBlockEntity.Ingredient`.
 - Tests: `FusionTests`; pictures: `fusionChamber`; two players, one valve each: `lan.sh lanFusion lanFusionGuest`.
+
+## Upgrades
+- `Upgrade` has them at its end: `fused` = of this suit, `module` = a fusion upgrade, which only works while that module is in the suit. `Upgrade.of(FormState)` lists what can be learned, `X.in(player)` asks for everything.
+- What is learned is a `Growth` in the component `scultech:growth` of the item, so it goes wherever the suit goes. `ModAttachments.setImplant` copies it into the attachment `suit_growth` for the client of its owner. Read `ModAttachments.growth(player)`, write only through `Forms.nourish|grow`.
+- Other clients do not know it. `Fusion.confluenceRange` is therefore drawn without the Undertow for other players.
+- Fusion upgrades cost the ichor of tier 4 and `fusedPower` FE out of the suit.
+- Barbs and Live Wire share the damage type `barbs`. Hive uses `Brood.burst`, Echo Chain `Howl.resonate`.
+- Tests: `ScultechUpgradeTests`; pictures, with the guide chapter: `scultechUpgrades`.
 
 ## Look
 - `ScultechShape`: the box table. Right (x < 0) is tech, left is sculk, for left-handed players too. UNDER is closed and keeps skin from showing. SCULK and TECH go round head, chest and pelvis as whole shells at two heights,

@@ -330,8 +330,11 @@ final class ModuleTests {
         starling.remove(SuitModule.LEAP_JETS);
         starling.removeAll(nanobots);
         silt.removeAll(List.of(SuitModule.LEAP_JETS, SuitModule.SHRIKE_FINS, SuitModule.COOLING_VENTS));
+        List<SuitModule> fused = List.of(SuitModule.FOCUS_LENS, SuitModule.SHOCK_PLATING, SuitModule.COOLING_VENTS, SuitModule.SERVO_BOOSTERS, SuitModule.RESERVE_CELL, SuitModule.SOLAR_SKIN, SuitModule.BORING_GAUNTLET, SuitModule.SEALED_HELMET, SuitModule.ORE_SCANNER,
+                SuitModule.OVERDRIVE_THRUSTERS, SuitModule.QUARRY_LENS, SuitModule.REFLEX_BEACON, SuitModule.LONG_ARM, SuitModule.GYRO_FRAME, SuitModule.MAGNET_COIL, SuitModule.DEFLECTOR, SuitModule.ADAPTIVE_PLATING);
         for (SuitModule module : SuitModule.values()) {
             helper.assertTrue(module.fits(FormType.RIVET) == rivet.contains(module) && module.fits(FormType.STARLING) == starling.contains(module) && module.fits(FormType.SILT) == silt.contains(module) && !module.fits(FormType.REAVER), "fits: " + module);
+            helper.assertTrue(module.fits(FormType.SCULTECH) == fused.contains(module), "fits the SculTech suit: " + module);
         }
         helper.assertTrue(SuitModule.MAGNET_COIL.suits().getString().contains("rivet") || SuitModule.MAGNET_COIL.suits().getString().contains("RIVET, STARLING"), "tooltip: " + SuitModule.MAGNET_COIL.suits().getString());
         helper.succeed();

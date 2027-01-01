@@ -36,7 +36,8 @@ public final class Howl {
             if (Aim.hurtable(player, target) && (straight || player.hasLineOfSight(target)) && strike(player, target, look, damage)) hit.add(target);
         }
         for (LivingEntity dragon : Aim.dragons(player, line)) if (strike(player, dragon, look, damage)) hit.add(dragon);
-        if (Upgrade.RESONANCE.in(player)) resonate(player, hit, damage * ModConfig.SYNCED.resonanceDamage.get().floatValue() / 100F);
+        int jumps = Upgrade.RESONANCE.in(player) ? ModConfig.SYNCED.resonance.get() : Upgrade.ECHO_CHAIN.in(player) ? ModConfig.SYNCED.echoChain.get() : 0;
+        resonate(player, hit, damage * ModConfig.SYNCED.resonanceDamage.get().floatValue() / 100F, jumps);
         player.level().gameEvent(player, GameEvent.ENTITY_ACTION, player.position());
         AbilityServer.show(player, Kind.BLAST, line.to(), line.side() == null ? 0 : Show.MET, false);
         return true;
@@ -60,9 +61,9 @@ public final class Howl {
     }
 
     /** From everything hit so far to the nearest enemy that was not. */
-    private static void resonate(ServerPlayer player, List<LivingEntity> hit, float damage) {
+    private static void resonate(ServerPlayer player, List<LivingEntity> hit, float damage, int jumps) {
         double range = ModConfig.SYNCED.resonanceRange.get();
-        for (int i = ModConfig.SYNCED.resonance.get(); i > 0; i--) {
+        for (int i = jumps; i > 0; i--) {
             LivingEntity from = null, to = null;
             double nearest = range * range;
             for (LivingEntity source : hit) {

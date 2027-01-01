@@ -48,7 +48,7 @@ final class ScultechAbilityTests {
         tests.test("scultech_nanoforge", 5, ScultechAbilityTests::nanoforge);
     }
 
-    private static Ward worn(GameTestHelper helper) {
+    static Ward worn(GameTestHelper helper) {
         Ward w = new Ward(helper);
         ItemStack suit = new ItemStack(Silt.SCULTECH.get());
         suit.set(ModComponents.SUIT, SuitData.core(FormType.SCULTECH).withEnergy(FE));
@@ -65,44 +65,44 @@ final class ScultechAbilityTests {
         return w;
     }
 
-    private static void fill(Ward w, float charge) {
+    static void fill(Ward w, float charge) {
         ModAttachments.setVitals(w.player, vitals(w).withCharge(charge));
     }
 
-    private static Vitals vitals(Ward w) {
+    static Vitals vitals(Ward w) {
         return ModAttachments.vitals(w.player);
     }
 
-    private static void use(Ward w, Wish wish, int number) {
+    static void use(Ward w, Wish wish, int number) {
         AbilityServer.use(w.player, new Use(wish, 0F, 0F, number));
     }
 
-    private static void near(Ward w, double is, double expected, double by, String what) {
+    static void near(Ward w, double is, double expected, double by, String what) {
         w.check(Math.abs(is - expected) <= by, what + ": expected " + expected + " but was " + is);
     }
 
-    private static void ticking(Ward w, int ticks) {
+    static void ticking(Ward w, int ticks) {
         for (int i = 1; i <= ticks; i++) w.helper.runAfterDelay(i, () -> {
             if (!w.player.isRemoved()) w.player.doTick();
         });
     }
 
-    private static void done(Ward w) {
+    static void done(Ward w) {
         w.clean();
         ModAttachments.setForm(w.player, FormState.NONE);
         Tests.remove(w.player);
         w.helper.succeed();
     }
 
-    private static Mob still(GameTestHelper helper, EntityType<? extends Mob> type, int x, int z) {
+    static Mob still(GameTestHelper helper, EntityType<? extends Mob> type, int x, int z) {
         return helper.spawnWithNoFreeWill(type, new BlockPos(x, 0, z));
     }
 
-    private static float lost(LivingEntity target) {
+    static float lost(LivingEntity target) {
         return target.getMaxHealth() - target.getHealth();
     }
 
-    private static List<Mob> risen(Ward w) {
+    static List<Mob> risen(Ward w) {
         return w.helper.getLevel().getEntitiesOfClass(Mob.class, w.player.getBoundingBox().inflate(20), mob -> mob.isAlive() && Sculk.risen(mob));
     }
 

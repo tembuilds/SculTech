@@ -12,6 +12,7 @@ import dev.scultech.form.FormType;
 import dev.scultech.form.Forms;
 import dev.scultech.form.Nanobots;
 import dev.scultech.form.SuitModule;
+import dev.scultech.form.Upgrade;
 import dev.scultech.registry.ModAttachments;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
@@ -108,6 +109,7 @@ public final class Cutter {
                 motion.cutTarget = target.getId();
                 motion.cutSince = now;
             }
+            if (Upgrade.LIVING_BEAM.in(player)) Sculk.touch(player, target, false);
             // Not a clock: a hit that something else swallowed is tried again in the next tick.
             if (now >= motion.cutNext && AbilityServer.hurt(player, target, dust ? DUST_DAMAGE : CUTTER_DAMAGE, damage(player, (int) (now - motion.cutSince)))) {
                 motion.cutNext = now + HIT_EVERY;

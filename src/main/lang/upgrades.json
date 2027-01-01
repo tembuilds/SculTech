@@ -108,7 +108,7 @@
   "gui.scultech.upgrades.needs": "Needs %s",
   "gui.scultech.upgrades.costs": "Costs %s mB",
   "gui.scultech.upgrades.too_dear": "Not enough ichor",
-  "gui.scultech.upgrades.no_symbiote": "You host no symbiote.",
+  "gui.scultech.upgrades.no_symbiote": "You have neither a symbiote nor a SculTech suit.",
 
   "gui.scultech.cradle.feed": "Feed",
   "gui.scultech.cradle.feed.hint": "Gives your symbiote up to %s mB for upgrades. It has %s mB.",

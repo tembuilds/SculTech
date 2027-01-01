@@ -110,6 +110,7 @@ final class UpgradeTests {
             else helper.assertTrue(upgrade.needs.tier < upgrade.tier && upgrade.needs.ordinal() < upgrade.ordinal() && (upgrade.needs.strain == null || upgrade.needs.strain == upgrade.strain), upgrade + " needs " + upgrade.needs);
         }
         for (Strain strain : Strain.values()) equal(helper, 2, Upgrade.of(strain).stream().filter(Upgrade::last).count(), "last upgrades of " + strain);
+        equal(helper, 2, java.util.Arrays.stream(Upgrade.values()).filter(upgrade -> upgrade.fused && upgrade.last()).count(), "last upgrades of the suit");
         int before = 0;
         for (var price : dev.scultech.ModConfig.SYNCED.prices) {
             helper.assertTrue(price.get() > before, "dearer from tier to tier");

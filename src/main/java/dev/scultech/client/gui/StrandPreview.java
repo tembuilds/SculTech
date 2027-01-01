@@ -10,6 +10,7 @@ import dev.scultech.client.render.FormRenderers;
 import dev.scultech.client.render.FormVisual;
 import dev.scultech.form.Genome;
 import dev.scultech.form.FormStat;
+import dev.scultech.form.FormType;
 import dev.scultech.form.Strain;
 import dev.scultech.form.SuitPaint;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,16 @@ public final class StrandPreview {
 
     /** @param size pixels for one block; a player is almost two of them high, and what grows on the back needs room */
     public static void draw(GuiGraphicsExtractor graphics, Strain strain, int colour, int x0, int y0, int x1, int y1, float size) {
-        float seconds = Util.getMillis() % 3_600_000 / 1_000F;
+        float age = Util.getMillis() % 3_600_000 / 50F;
+        draw(graphics, new FormVisual(strain.form(), new Genome(strain, 1, colour), null, 0F, 4, age, 0F, SuitPaint.NONE, false, show(age)), x0, y0, x1, y1, size);
+    }
+
+    /** The player in the suit that both halves make. */
+    public static void suit(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, float size) {
+        draw(graphics, new FormVisual(FormType.SCULTECH, null, null, 0F, 4, Util.getMillis() % 3_600_000 / 50F, 0F, SuitPaint.NONE, false, 0F), x0, y0, x1, y1, size);
+    }
+
+    private static void draw(GuiGraphicsExtractor graphics, FormVisual visual, int x0, int y0, int x1, int y1, float size) {
         // Made from nothing: neither armour, items nor what the player is doing right now may show.
         AvatarRenderState state = new AvatarRenderState();
         state.entityType = EntityTypes.PLAYER;
@@ -39,12 +49,11 @@ public final class StrandPreview {
         state.boundingBoxWidth = 0.6F;
         state.boundingBoxHeight = 1.8F;
         state.eyeHeight = 1.62F;
-        state.ageInTicks = seconds * 20F;
-        state.bodyRot = 180F + seconds * SPEED;
-        FormVisual visual = new FormVisual(strain.form(), new Genome(strain, 1, colour), null, 0F, 4, state.ageInTicks, 0F, SuitPaint.NONE, false, show(state.ageInTicks));
+        state.ageInTicks = visual.age();
+        state.bodyRot = 180F + visual.age() / 20F * SPEED;
         state.setRenderData(FormVisual.KEY, visual);
-        FormRenderers.SYMBIOTE.still(state, visual);
-        FormRenderers.SYMBIOTE.extract(state, visual);
+        if (visual.genome() != null) FormRenderers.SYMBIOTE.still(state, visual);
+        FormRenderers.of(visual).extract(state, visual);
         graphics.entity(state, size, new Vector3f(0F, 1.02F, 0F), new Quaternionf().rotateZ((float) Math.PI).rotateX(0.12F), new Quaternionf().rotateX(0.12F), x0, y0, x1, y1);
     }
 

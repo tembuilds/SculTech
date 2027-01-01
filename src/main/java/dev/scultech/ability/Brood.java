@@ -129,7 +129,7 @@ public final class Brood {
         creature.belongTo(player, seconds * 20);
         if (!player.level().addFreshEntity(creature)) return false;
         AbilityServer.motion(player).brood.add(creature);
-        AbilityServer.show(player, Kind.CALL, creature.position(), creature.isBehemoth() ? 1 : 0, true);
+        AbilityServer.show(player, Kind.CALL, creature.position(), creature instanceof Broodling brood && brood.isBehemoth() ? 1 : 0, true);
         return true;
     }
 
@@ -220,17 +220,21 @@ public final class Brood {
 
     static void burst(Broodling creature) {
         ServerPlayer master = creature.master;
-        if (master == null || master.isRemoved() || !keeps(master) || !Upgrade.BURST.in(master)) return;
+        if (master == null || master.isRemoved() || !keeps(master)) return;
+        if (Upgrade.BURST.in(master) || Upgrade.HIVE.in(master)) burst(creature, master, creature.getTarget(), (Upgrade.HIVE.in(master) ? ModConfig.SYNCED.hive : ModConfig.SYNCED.burst).get());
+    }
+
+    static void burst(LivingEntity creature, ServerPlayer master, @Nullable LivingEntity fights, double damage) {
         double range = ModConfig.SYNCED.burstRange.get();
         ServerLevel level = (ServerLevel) creature.level();
-        float amount = ModConfig.SYNCED.burst.get().floatValue() * (float) ModConfig.SYNCED.abilityDamage.getAsDouble();
+        float amount = (float) damage * (float) ModConfig.SYNCED.abilityDamage.getAsDouble();
         DamageSource source = level.damageSources().source(BURST_DAMAGE, creature);
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, creature.getBoundingBox().inflate(range), e -> e != creature)) {
-            boolean fought = target == creature.getTarget() || target == creature.getLastHurtByMob();
+            boolean fought = target == fights || target == creature.getLastHurtByMob();
             if (target.getBoundingBox().distanceToSqr(creature.getBoundingBox().getCenter()) > (range + 1) * (range + 1) || !mayHurt(master, target) || !fought && !Aim.enemy(master, target)) continue;
             target.hurtServer(level, source, amount);
         }
-        AbilityServer.show(master, Kind.BURST, creature.getBoundingBox().getCenter(), creature.isBehemoth() ? 1 : 0, true);
+        AbilityServer.show(master, Kind.BURST, creature.getBoundingBox().getCenter(), creature instanceof Broodling brood && brood.isBehemoth() ? 1 : 0, true);
     }
 
     // ---- whom they fight ----

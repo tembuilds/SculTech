@@ -21,13 +21,13 @@
   "guide.scultech.list.down": "Scroll down",
 
   "guide.scultech.page.welcome": "Welcome",
-  "guide.scultech.page.welcome.text": "Build a powered suit, or grow a symbiote that lives in you. You can own both, but use only one at a time.\nPoint at any SculTech item in a menu and hold {guide} to open its page.",
+  "guide.scultech.page.welcome.text": "Build a powered suit, or grow a symbiote that lives in you. You can own both, but use only one at a time.\nIn the end you can fuse both: the SculTech suit, half machine and half sculk.\nPoint at any SculTech item in a menu and hold {guide} to open its page.",
 
   "guide.scultech.page.choice": "Which first?",
   "guide.scultech.page.choice.text": "- Rivet suit: needs metal, redstone and machines. Start with a Thermal Dynamo and a Die Press.\n- Symbiote: needs sculk and a trip to the deep dark, but no machines. Start by mining sculk with Silk Touch.\n# Switching\nYou cannot wear the suit while you host a symbiote, or bond while you wear the suit. Return the symbiote to a cradle, or the suit to a gantry, to switch.",
 
   "guide.scultech.page.keys": "Keybinds",
-  "guide.scultech.page.keys.text": "- {form}, hold: suit on or off, symbiote out or in\n- {strike}: strike. STARLING: hold for the laser. SILT: hold for the dust stream\n- {move}: move. STARLING: jump start, hold to boost\n- {sneak} + {move}: sense with a symbiote, ability card of a tech suit\n- {upgrades}: what your symbiote can learn\nChange them in Options, Controls. They do not work in menus, where {guide} opens this book.",
+  "guide.scultech.page.keys.text": "- {form}, hold: suit on or off, symbiote out or in\n- {strike}: strike. STARLING: hold for the laser. SILT: hold for the dust stream. SculTech: hold for the beam\n- {move}: move. STARLING: jump start, hold to boost. SculTech: tap for the tendril, hold for the blast\n- {strike} and {move} together: fusion abilities of the SculTech suit\n- {sneak} + {move}: sense with a symbiote, ability card of a tech suit\n- {upgrades}: what your symbiote or SculTech suit can learn\nChange them in Options, Controls. They do not work in menus, where {guide} opens this book.",
 
   "guide.scultech.page.thermal_dynamo": "Thermal Dynamo",
   "guide.scultech.page.thermal_dynamo.text": "Add furnace fuel to make {dynamo} FE per tick. It powers every machine it touches. Use Flux Conduits to reach others.\n# Cooling\nPlace something cold against any side to get more from the same fuel. Only the coldest block counts.\n- Water: x1.5\n- Packed ice: x2\n- Blue ice: x3\nIt stops burning when it is full. Hoppers can fill it, and take empty buckets out from below.",
@@ -81,7 +81,7 @@
   "guide.scultech.page.ability_cards.text": "Each tech suit has one more ability. A lock on the ability bar shows that it is still missing.\n- Put a card into the suit like any module\n- Use it with {sneak} + {move}\n- Each card fits one suit. A suit takes one card at a time: swap it for another ability\n# What they do\n{modules}",
   "guide.scultech.page.modules_both": "For All Suits",
   "guide.scultech.page.modules_both.text": "These fit every suit. They stop when the suit has no power.\n{modules}\nThe Magnet Coil leaves alone what you threw away yourself, and what you have no room for.",
-  "guide.scultech.page.modules.text": "Dock a finished suit and open the pad's screen. Click the tab with the module and put them in: up to three into a Rivet, five into a STARLING, each only once. A SILT takes seven, at the Nanobot Fabricator. Swap them as often as you like, nothing is lost.\nCraft a Blank Module first. Every module is made from one.\n# What they do\n{modules}",
+  "guide.scultech.page.modules.text": "Dock a finished suit and open the pad's screen. Click the tab with the module and put them in: up to three into a Rivet, five into a STARLING, each only once. A SILT takes seven, at the Nanobot Fabricator, and so does a SculTech suit, in its Fusion Chamber. Swap them as often as you like, nothing is lost.\nCraft a Blank Module first. Every module is made from one.\n# What they do\n{modules}",
 
   "guide.scultech.page.starling_parts": "STARLING parts",
   "guide.scultech.page.starling_parts.text": "You need materials from the Nether, trial chambers and the deep dark.\n- Layered Cindersteel: craft it by hand\n- Cindersteel Plate: press Layered Cindersteel. All other parts but the chip need plates\n- Homing Chip: lets a section find you\n- Thruster: for arms, legs and back",

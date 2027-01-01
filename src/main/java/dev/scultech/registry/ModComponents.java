@@ -1,6 +1,7 @@
 package dev.scultech.registry;
 
 import dev.scultech.SculTech;
+import dev.scultech.form.Growth;
 import dev.scultech.form.SuitData;
 import dev.scultech.form.SuitPaint;
 import dev.scultech.form.SymbioteData;
@@ -23,6 +24,10 @@ public final class ModComponents {
     /** Of a SILT that was taken out: how many it has left. Missing = all, see Nanobots. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> NANOBOTS = TYPES.registerComponentType("nanobots",
             b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).ignoreSwapAnimation());
+
+    /** What the sculk half of a SculTech suit has learned. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Growth>> GROWTH = TYPES.registerComponentType("growth",
+            b -> b.persistent(Growth.CODEC).networkSynchronized(Growth.STREAM_CODEC).ignoreSwapAnimation());
 
     /** Of a painted suit, beside dyed_color. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SuitPaint.Accents>> SUIT_COLOURS = TYPES.registerComponentType("suit_colours",

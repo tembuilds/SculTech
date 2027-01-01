@@ -368,6 +368,7 @@ public final class AbilityServer {
         motion.dash = null;
         motion.tether = tether;
         motion.holdUntil = 0;
+        motion.barbed = tether.target() != null && Upgrade.BARBS.in(player);
         if (tether.target() != null) Sculk.touch(player, tether.target(), false);
         player.level().gameEvent(player, GameEvent.ENTITY_ACTION, player.position());
         show(player, Kind.TENDRIL, tether.grip(), tether.target() == null ? -1 : tether.target().getId(), false);
@@ -402,6 +403,10 @@ public final class AbilityServer {
             endTether(player, motion, true);
             return;
         }
+        if (motion.barbed && now >= tether.pullAt()) {
+            motion.barbed = false;
+            hurt(player, target, BARBS_DAMAGE, ModConfig.SYNCED.barbs.get().floatValue());
+        }
         Vec3 grip = target == null ? tether.grip() : target.getBoundingBox().getCenter();
         Vec3 to = player.getBoundingBox().getCenter().subtract(grip);
         if (to.length() > tendrilRange(player) + 6) {
@@ -421,7 +426,7 @@ public final class AbilityServer {
                 other.applyPostImpulseGraceTime(SLACK);
             }
             if (arrived || now > tether.pullAt() + YANK_LIMIT) {
-                int hold = arrived && Sculk.worn(player) ? ticks(ModConfig.SYNCED.scultechTendrilHold.get()) : 0;
+                int hold = arrived && Sculk.worn(player) ? ticks(ModConfig.SYNCED.scultechTendrilHold.get() + (Upgrade.BARBS.in(player) ? ModConfig.SYNCED.barbsHold.get() : 0)) : 0;
                 if (hold > 0 && Sculk.pin(player, target, hold)) motion.holdUntil = now + hold;
                 else endTether(player, motion, true);
             }

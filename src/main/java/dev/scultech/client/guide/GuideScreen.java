@@ -1,8 +1,10 @@
 package dev.scultech.client.guide;
 
 import net.minecraft.util.ARGB;
-import dev.scultech.form.Strain;
 import dev.scultech.client.gui.StrandPreview;
+import dev.scultech.form.FormType;
+import dev.scultech.form.Strain;
+import dev.scultech.silt.SculTechItem;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import dev.scultech.ModConfig;
@@ -17,6 +19,7 @@ import dev.scultech.machine.MachineRecipe;
 import dev.scultech.machine.Machines;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 import java.util.function.Supplier;
@@ -434,12 +437,15 @@ public final class GuideScreen extends Screen {
     }
 
     /** Beside the words, on every sheet of the page. */
-    private void model(GuiGraphicsExtractor graphics, Strain strain) {
-        int x1 = textX + fullWidth, x0 = x1 - modelWidth, y0 = top + 37, y1 = Math.min(top + bookHeight - 26, y0 + modelWidth * 2), glow = 0xFF000000 | Guide.glow(strain);
+    private void model(GuiGraphicsExtractor graphics, FormType form) {
+        Strain strain = Arrays.stream(Strain.values()).filter(each -> each.form() == form).findFirst().orElse(null); // none: the SculTech suit
+        int x1 = textX + fullWidth, x0 = x1 - modelWidth, y0 = top + 37, y1 = Math.min(top + bookHeight - 26, y0 + modelWidth * 2), glow = 0xFF000000 | (strain == null ? SculTechItem.CYAN : Guide.glow(strain));
         graphics.fill(x0, y0, x1, y1, 0xFF05090C);
         graphics.fill(x0 + 1, y1 - (y1 - y0) / 4, x1 - 1, y1 - 1, ARGB.color(0.10F, glow));
         graphics.outline(x0, y0, x1 - x0, y1 - y0, ARGB.color(0.45F, glow));
-        StrandPreview.draw(graphics, strain, Guide.glow(strain), x0 + 1, y0 + 1, x1 - 1, y1 - 1, Math.min(modelWidth / 1.9F, (y1 - y0) / 2.6F));
+        float size = Math.min(modelWidth / 1.9F, (y1 - y0) / 2.6F);
+        if (strain == null) StrandPreview.suit(graphics, x0 + 1, y0 + 1, x1 - 1, y1 - 1, size);
+        else StrandPreview.draw(graphics, strain, Guide.glow(strain), x0 + 1, y0 + 1, x1 - 1, y1 - 1, size);
     }
 
     private boolean leadsOn(ItemStack stack) {

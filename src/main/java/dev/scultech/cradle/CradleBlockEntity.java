@@ -6,8 +6,9 @@ import dev.scultech.form.Genome;
 import dev.scultech.form.Strain;
 import dev.scultech.form.SymbioteData;
 import dev.scultech.form.SymbioteVessel;
-import dev.scultech.registry.ModComponents;
 import dev.scultech.logistics.Ichor;
+import dev.scultech.registry.ModAttachments;
+import dev.scultech.registry.ModComponents;
 import dev.scultech.research.Researcher;
 import java.util.Objects;
 import java.util.UUID;
@@ -410,7 +411,7 @@ public class CradleBlockEntity extends BlockEntity implements MenuProvider, Symb
     /** From the tank into the reserve of the symbiote that lives in this player. */
     boolean feed(ServerPlayer player) {
         int amount = Math.min(FEED, ichor);
-        if (amount <= 0 || !Forms.nourish(player, amount)) return false;
+        if (amount <= 0 || ModAttachments.form(player).genome().isEmpty() || !Forms.nourish(player, amount)) return false;
         ichor -= amount;
         changed();
         play(SoundEvents.HONEY_DRINK.value(), 0.8F, 0.7F);

@@ -2,15 +2,14 @@ package dev.scultech.client.ability;
 
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.minecraft.world.entity.projectile.Projectile;
-import dev.scultech.form.FormType;
-import dev.scultech.form.FormState;
+import dev.scultech.ability.Fusion;
 import dev.scultech.ability.Sculk;
 import dev.scultech.ability.SuitAbility;
+import dev.scultech.form.FormState;
+import dev.scultech.form.FormType;
 import static dev.scultech.ability.Abilities.*;
 
 import dev.scultech.ModConfig;
-import dev.scultech.client.render.starling.Shrikes;
-import dev.scultech.client.render.symbiote.Limbs;
 import dev.scultech.SculTech;
 import dev.scultech.ability.AbilityPayloads.Kind;
 import dev.scultech.ability.AbilityPayloads.Reveal;
@@ -24,6 +23,8 @@ import dev.scultech.client.render.silt.Grains;
 import dev.scultech.client.render.silt.Raids;
 import dev.scultech.client.render.silt.SiltMotion;
 import dev.scultech.client.render.silt.SiltPulse;
+import dev.scultech.client.render.starling.Shrikes;
+import dev.scultech.client.render.symbiote.Limbs;
 import dev.scultech.form.Genome;
 import dev.scultech.registry.ModAttachments;
 import java.util.ArrayList;
@@ -481,7 +482,7 @@ public final class AbilityEffects {
                     return;
                 }
                 acting.confluenceEnds = time;
-                float range = ModConfig.SYNCED.confluenceRange.get().floatValue();
+                float range = Fusion.confluenceRange(player);
                 for (int i = -1; i <= 1; i++) WAVES.add(new Wave(at.add(0, i * 1.2 - 0.6, 0), i == 0 ? glow(player) : colour(player), time, range, i == 0));
                 for (int i = -2; i <= 2; i++) Sparks.ring(level, at.add(0, i * 0.6, 0), new Vec3(0, 1, 0), 24, glow(player));
                 burst(level, at, new Vec3(0, 1, 0), ParticleTypes.SCULK_SOUL, 40, 0.35);

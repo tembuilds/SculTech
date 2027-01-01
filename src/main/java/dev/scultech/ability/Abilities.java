@@ -43,7 +43,7 @@ public final class Abilities {
     private static final int ECHO_TICKS = 100;
     private static final float YANK_HEALTH = 40F;
 
-    public static final ResourceKey<DamageType> ARC_LANCE_DAMAGE = damage("arc_lance"), LASH_DAMAGE = damage("lash"), POUNCE_DAMAGE = damage("pounce"), BLAST_DAMAGE = damage("blast"), BURST_DAMAGE = damage("burst"), TENTACLE_DAMAGE = damage("tentacle"), CRUSH_DAMAGE = damage("crush"), CUTTER_DAMAGE = damage("cutter"), SHRIKE_DAMAGE = damage("shrike"), SWARM_DAMAGE = damage("swarm"), SLAM_DAMAGE = damage("slam"), SONIC_DAMAGE = damage("sonic"), DUST_DAMAGE = damage("dust"), CROSSFIRE_DAMAGE = damage("crossfire"), CONFLUENCE_DAMAGE = damage("confluence");
+    public static final ResourceKey<DamageType> ARC_LANCE_DAMAGE = damage("arc_lance"), LASH_DAMAGE = damage("lash"), POUNCE_DAMAGE = damage("pounce"), BLAST_DAMAGE = damage("blast"), BURST_DAMAGE = damage("burst"), TENTACLE_DAMAGE = damage("tentacle"), CRUSH_DAMAGE = damage("crush"), CUTTER_DAMAGE = damage("cutter"), SHRIKE_DAMAGE = damage("shrike"), SWARM_DAMAGE = damage("swarm"), SLAM_DAMAGE = damage("slam"), SONIC_DAMAGE = damage("sonic"), DUST_DAMAGE = damage("dust"), CROSSFIRE_DAMAGE = damage("crossfire"), CONFLUENCE_DAMAGE = damage("confluence"), BARBS_DAMAGE = damage("barbs");
 
     static final DeferredRegister<AttachmentType<?>> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SculTech.MODID);
     /** What a player is in the middle of. Server only, neither saved nor sent. */
@@ -107,12 +107,12 @@ public final class Abilities {
     }
 
     public static double blastRange(Player player) {
-        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechBlastRange.get();
+        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechBlastRange.get() + (Upgrade.CLEAR_TONE.in(player) ? ModConfig.SYNCED.clearToneRange.get() : 0);
         return ModConfig.SYNCED.blastRange.get() + (Upgrade.LONG_CALL.in(player) ? ModConfig.SYNCED.longCall.get() : 0);
     }
 
     public static float blastDamage(Player player) {
-        if (Sculk.worn(player)) return ModConfig.SYNCED.scultechBlastDamage.get().floatValue();
+        if (Sculk.worn(player)) return (float) (ModConfig.SYNCED.scultechBlastDamage.get() + (Upgrade.CLEAR_TONE.in(player) ? ModConfig.SYNCED.clearTone.get() : 0));
         int stage = ModAttachments.form(player).genome().map(g -> g.stage()).orElse(1);
         double extra = Upgrade.DEEP_VOICE.in(player) ? ModConfig.SYNCED.deepVoice.get() : 0;
         return (float) (ModConfig.SYNCED.blastDamage.get() + ModConfig.SYNCED.blastStage.get() * (stage - 1) + extra);

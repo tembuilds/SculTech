@@ -55,6 +55,7 @@ final class Upkeep {
         double perTick = wearing(worn) + (sealed(player) ? ModConfig.SYNCED.sealedHelmet.get() : 0) + Flight.price(player, body);
         int energy = vitals.energy() - due(body.clock / 10, perTick * 10 * Forms.costFactor(worn));
         if (SuitModule.SOLAR_SKIN.in(player) && sunny(player)) energy += 10 * solar(worn);
+        if (Upgrade.CLOSED_LOOP.in(player) && vitals.charge() >= Sculk.most(player)) energy += ModConfig.SYNCED.closedLoop.get() / 2;
         // Never less than before for being too full: the config may have changed.
         energy = Math.min(energy, Math.max(vitals.energy(), form.capacity(worn)));
         return energy == vitals.energy() ? vitals : vitals.withEnergy(energy);

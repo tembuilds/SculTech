@@ -576,33 +576,50 @@ public final class Forms {
         return amount - room;
     }
 
-    /** Ichor for the reserve that buys upgrades. False if no symbiote lives here. */
+    /** Ichor for the reserve that buys upgrades. False if nothing lives here that could learn. */
     public static boolean nourish(ServerPlayer player, int mb) {
         FormState form = ModAttachments.form(player);
-        Genome genome = form.genome().orElse(null);
-        if (genome == null) return false;
-        ModAttachments.setForm(player, form.withHost(form.host(), Optional.of(genome.withGrowth(genome.growth().withReserve((long) genome.growth().reserve() + mb)))));
+        if (form.genome().isEmpty() && form.host() != Host.FUSED) return false;
+        Growth growth = ModAttachments.growth(player);
+        learned(player, growth.withReserve((long) growth.reserve() + mb), 0);
         return true;
     }
 
-    /** The symbiote learns this, or uses this one of its last upgrades from now on. False if it cannot. Free in creative. */
+    /** The symbiote or the sculk half of the suit learns this, or uses this one of its last upgrades from now on. False if it cannot. Free in creative. */
     public static boolean grow(ServerPlayer player, Upgrade upgrade) {
         FormState form = ModAttachments.form(player);
-        Genome genome = form.genome().orElse(null);
-        if (genome == null || !upgrade.fits(genome.strain()) || !player.isAlive() || player.isSpectator()) return false;
-        Growth growth = genome.growth();
+        if (!upgrade.fits(form) || !player.isAlive() || player.isSpectator()) return false;
+        Growth growth = ModAttachments.growth(player);
+        int power = 0;
         if (growth.learned().contains(upgrade)) {
             if (growth.has(upgrade)) return false;
             growth = growth.withActive(upgrade);
         } else {
-            int price = player.hasInfiniteMaterials() ? 0 : upgrade.price();
+            boolean free = player.hasInfiniteMaterials();
+            int price = free ? 0 : upgrade.price();
+            power = free ? 0 : upgrade.power();
             if (!growth.open(upgrade) || growth.reserve() < price) return false;
+            if (upgrade.module != null && !form.modules().contains(upgrade.module) || power > 0 && Gantry.data(Implanting.current(player)).energy() < power) return false;
             growth = growth.withReserve(growth.reserve() - price).withLearned(upgrade);
             player.level().playSound(null, player, SoundEvents.SCULK_CATALYST_BLOOM, SoundSource.PLAYERS, 1F, 0.8F);
             player.level().sendParticles(ParticleTypes.SCULK_SOUL, player.getX(), player.getY(0.6), player.getZ(), 8, 0.35, 0.4, 0.35, 0.03);
         }
-        ModAttachments.setForm(player, form.withHost(form.host(), Optional.of(genome.withGrowth(growth))));
+        learned(player, growth, power);
         return true;
+    }
+
+    /**  power FE that it costs the suit */
+    private static void learned(ServerPlayer player, Growth growth, int power) {
+        FormState form = ModAttachments.form(player);
+        if (form.host() == Host.FUSED) {
+            ItemStack suit = Implanting.current(player);
+            suit.set(ModComponents.GROWTH, growth);
+            SuitData data = Gantry.data(suit);
+            suit.set(ModComponents.SUIT, data.withEnergy(data.energy() - power));
+            Implanting.change(player, suit);
+        } else {
+            ModAttachments.setForm(player, form.withHost(form.host(), form.genome().map(genome -> genome.withGrowth(growth))));
+        }
     }
 
     /** Tech only. At 100 the vents open and abilities lock for 60 ticks. Free in creative. */

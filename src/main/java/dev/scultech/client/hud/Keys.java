@@ -7,6 +7,7 @@ import dev.scultech.SculTech;
 import dev.scultech.client.ability.AbilityClient;
 import dev.scultech.form.FormType;
 import dev.scultech.form.TogglePayload;
+import dev.scultech.form.Upgrade;
 import dev.scultech.registry.ModAttachments;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -63,10 +64,10 @@ final class Keys {
         }
     }
 
-    /** The upgrades of the symbiote. While sneaking, or without a symbiote: the link with a STARLING. */
+    /** The upgrades of the symbiote. Of the SculTech suit too. While sneaking, or without either: the link with a STARLING. */
     private static void open(LocalPlayer player) {
         boolean link = player.hasData(ModAttachments.HOME) || ModAttachments.form(player).carries(FormType.STARLING) || ModAttachments.form(player).wears(FormType.STARLING);
-        if (player.isShiftKeyDown() || link && ModAttachments.form(player).genome().isEmpty()) Minecraft.getInstance().gui.setScreen(new LinkScreen());
+        if (player.isShiftKeyDown() || link && Upgrade.of(ModAttachments.form(player)).isEmpty()) Minecraft.getInstance().gui.setScreen(new LinkScreen());
         else UpgradeScreen.open();
     }
 

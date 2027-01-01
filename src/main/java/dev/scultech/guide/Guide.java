@@ -45,14 +45,18 @@ import org.jspecify.annotations.Nullable;
  * "- " a point of a list, {name} is one of {@link #value}, and a line {sections} shows what the gantry needs for each section of the page's suit,
  * a line {stats_rivet} what the form does to its wearer, a line {modules} what each module does,
  * a line {made} what the page's machine makes, with its price or chance,
- * a line {upgrades_shared} or {upgrades_reaver} what these upgrades do.
+ * a line {upgrades_shared} or {upgrades_reaver} what these upgrades do, {upgrades_sculk} and {upgrades_fusion} are those of the SculTech suit.
  * Recipes of a page's items appear by themselves, see {@link GuideRecipes}. An item belongs to the first page that names it.
  */
 public final class Guide {
     /** Items by name, without "scultech:". Names that do not exist are left out. icon: beside the title in the list. model: turns at the side of the page. */
-    public record Page(String id, List<String> names, Supplier<ItemStack> icon, @Nullable Strain model) {
+    public record Page(String id, List<String> names, Supplier<ItemStack> icon, @Nullable FormType model) {
         private Page with(Supplier<ItemStack> other) {
             return new Page(id, names, other, model);
+        }
+
+        private Page turning(FormType other) {
+            return new Page(id, names, icon, other);
         }
 
         public Component title() {
@@ -85,7 +89,7 @@ public final class Guide {
 
     /** In the order in which a player needs them. The suits stand together. */
     public static final List<Chapter> CHAPTERS = List.of(
-            new Chapter("first_steps", false, ours("guide_book"), List.of(page("welcome", "guide_book"), page("choice").with(() -> new ItemStack(Items.COMPASS)))),
+            new Chapter("first_steps", false, ours("guide_book"), List.of(page("welcome", "guide_book").turning(FormType.SCULTECH), page("choice").with(() -> new ItemStack(Items.COMPASS)))),
             new Chapter("keys", false, () -> new ItemStack(Items.TRIAL_KEY), List.of(page("keys").with(() -> new ItemStack(Items.TRIAL_KEY)))),
             new Chapter("materials", false, ours("iron_plate"), List.of(page("plates", "iron_plate", "layered_plate", "composite_plate"),
                     page("parts", "copper_coil", "servo", "logic_board", "flux_core"), page("living_parts", "sculk_fibre", "resonant_membrane"))),
@@ -99,7 +103,9 @@ public final class Guide {
                     page("starling_stats").with(() -> new ItemStack(Items.REDSTONE))), true),
             new Chapter("silt", false, ours("silt_implant"), List.of(page("silt_parts", "lattice_crystal", "layered_wafer", "nano_wafer", "nanobot_canister", "silt_core").with(ours("nano_wafer")), page("nanobot_fabricator", "nanobot_fabricator"), page("silt_implant", "silt_implant"),
                     page("silt_suit").with(ours("silt_implant")), page("silt_swarm").with(ours("nanobot_canister")), page("silt_stats").with(() -> new ItemStack(Items.REDSTONE))), true),
-            new Chapter("scultech", true, ours("scultech_suit"), List.of(page("scultech_parts", "living_circuit", "seam_core").with(ours("living_circuit")), page("fusion_chamber", "fusion_heart", "fusion_casing", "flux_injector", "ichor_injector"), page("fusion", "scultech_suit").with(ours("seam_core"))), true),
+            new Chapter("scultech", true, ours("scultech_suit"), List.of(page("scultech_suit", "scultech_suit").turning(FormType.SCULTECH), page("scultech_parts", "living_circuit", "seam_core").with(ours("living_circuit")), page("fusion_chamber", "fusion_heart", "fusion_casing", "flux_injector", "ichor_injector"), page("fusion").with(ours("seam_core")),
+                    page("scultech_flying").with(ours("thruster")), page("scultech_tech").with(ours("cutter_emitter")), page("scultech_sculk").with(ours("sculk_fibre")), page("scultech_both").with(ours("living_circuit")),
+                    page("upgrades_scultech").with(() -> new ItemStack(Items.EXPERIENCE_BOTTLE)).turning(FormType.SCULTECH), page("scultech_stats").with(() -> new ItemStack(Items.REDSTONE))), true),
             new Chapter("modules", false, ours("blank_module"), List.of(page("modules", "blank_module", "focus_lens", "shock_plating", "cooling_vents", "servo_boosters", "leap_jets",
                     "reserve_cell", "solar_skin", "boring_gauntlet", "sealed_helmet", "ore_scanner").with(ours("blank_module")),
                     page("modules_starling", "overdrive_thrusters", "quarry_lens", "shrike_fins", "reflex_beacon"), page("modules_both", "long_arm", "gyro_frame", "magnet_coil", "deflector"),
@@ -128,7 +134,7 @@ public final class Guide {
     private static @Nullable Component value(String name) {
         return switch (name) {
             case "form", "strike", "move", "guide", "upgrades" -> Component.keybind("key.scultech." + name);
-            case "sneak", "jump", "sprint", "forward" -> Component.keybind("key." + name);
+            case "sneak", "jump", "sprint", "forward", "use" -> Component.keybind("key." + name);
             case "dynamo" -> number(ThermalDynamoBlockEntity.OUTPUT);
             case "dress" -> number(GantryPadBlockEntity.DRESSING);
             case "suit" -> number(FormType.RIVET.capacity);
@@ -137,6 +143,48 @@ public final class Guide {
             case "weld" -> number(SuitSection.ticks(FormType.STARLING) * SuitSection.power(FormType.STARLING));
             case "implant_cost" -> number(ModConfig.SYNCED.implantCost.get());
             case "implant_again" -> number(ModConfig.SYNCED.implantAgainCost.get());
+            case "fused_hover" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).hoverSpeed().get());
+            case "fused_fly" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).flySpeed().get());
+            case "fused_boost" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).boostSpeed().get());
+            case "fused_hover_cost" -> cost(ModConfig.SYNCED.flyer(FormType.SCULTECH).hoverCost().get());
+            case "fused_fly_cost" -> cost(ModConfig.SYNCED.flyer(FormType.SCULTECH).flyCost().get());
+            case "fused_boost_cost" -> cost(ModConfig.SYNCED.flyer(FormType.SCULTECH).boostCost().get());
+            case "beam_range" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).cutterRange().get());
+            case "beam_damage" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).cutterDamage().get() * ModConfig.SYNCED.abilityDamage.get());
+            case "beam_most" -> plain(ModConfig.SYNCED.flyer(FormType.SCULTECH).cutterMost().get() * ModConfig.SYNCED.abilityDamage.get());
+            case "beam_cost" -> cost(ModConfig.SYNCED.flyer(FormType.SCULTECH).cutterCost().get());
+            case "fused_worn" -> cost(ModConfig.SYNCED.flyer(FormType.SCULTECH).worn().get());
+            case "fused_energy" -> number(ModConfig.SYNCED.scultechEnergy.get());
+            case "fused_deploy" -> cost(ModConfig.SYNCED.scultechDeploy.get());
+            case "fused_heal" -> plain(ModConfig.SYNCED.scultechHeal.get());
+            case "fused_blade" -> plain(ModConfig.SYNCED.scultechBlade.get());
+            case "charge" -> plain(ModConfig.SYNCED.scultechCharge.get());
+            case "charge_refill" -> plain(ModConfig.SYNCED.scultechRefill.get());
+            case "charge_kill" -> plain(ModConfig.SYNCED.scultechKill.get());
+            case "fused_tendril" -> plain(ModConfig.SYNCED.scultechTendrilRange.get());
+            case "fused_tendril_cost" -> number(ModConfig.SYNCED.scultechTendrilCost.get());
+            case "fused_blast" -> plain(ModConfig.SYNCED.scultechBlastDamage.get() * ModConfig.SYNCED.abilityDamage.get());
+            case "fused_blast_range" -> plain(ModConfig.SYNCED.scultechBlastRange.get());
+            case "fused_blast_cost" -> number(ModConfig.SYNCED.scultechBlastCost.get());
+            case "infest_cost" -> number(ModConfig.SYNCED.scultechInfestCost.get());
+            case "infest_most" -> number(ModConfig.SYNCED.scultechInfestMost.get());
+            case "infest_seconds" -> number(ModConfig.SYNCED.scultechInfestSeconds.get());
+            case "infest_touch" -> plain(ModConfig.SYNCED.scultechInfestTouch.get());
+            case "crossfire_targets" -> number(ModConfig.SYNCED.crossfireTargets.get());
+            case "crossfire_range" -> plain(ModConfig.SYNCED.crossfireRange.get());
+            case "crossfire_seconds" -> plain(ModConfig.SYNCED.crossfireSeconds.get());
+            case "crossfire_damage" -> plain(ModConfig.SYNCED.crossfireDamage.get() * ModConfig.SYNCED.abilityDamage.get());
+            case "crossfire_energy" -> cost(ModConfig.SYNCED.crossfireEnergy.get());
+            case "crossfire_cost" -> number(ModConfig.SYNCED.crossfireCost.get());
+            case "crossfire_wait" -> plain(ModConfig.SYNCED.crossfireCooldown.get());
+            case "confluence_range" -> plain(ModConfig.SYNCED.confluenceRange.get());
+            case "confluence_seconds" -> plain(ModConfig.SYNCED.confluenceSeconds.get());
+            case "confluence_damage" -> plain(ModConfig.SYNCED.confluenceDamage.get() * ModConfig.SYNCED.abilityDamage.get());
+            case "confluence_energy" -> cost(ModConfig.SYNCED.confluenceEnergy.get());
+            case "confluence_cost" -> number(ModConfig.SYNCED.confluenceCost.get());
+            case "confluence_wait" -> plain(ModConfig.SYNCED.confluenceCooldown.get());
+            case "fused_price" -> number(Upgrade.LIVING_BEAM.price());
+            case "fused_power" -> number(ModConfig.SYNCED.fusedPower.get());
             case "fusion_power" -> number(ModConfig.SYNCED.fusionPower.get());
             case "fusion_ichor" -> number(ModConfig.SYNCED.fusionIchor.get());
             case "fusion_again" -> number(ModConfig.SYNCED.fusionAgainCost.get());
@@ -226,7 +274,7 @@ public final class Guide {
     }
 
     private static Page upgrades(Strain strain) {
-        return new Page("upgrades_" + strain.getSerializedName(), List.of(), () -> symbiote(strain), strain);
+        return new Page("upgrades_" + strain.getSerializedName(), List.of(), () -> symbiote(strain), strain.form());
     }
 
     /** The glow each strand has in the book. */
@@ -284,7 +332,8 @@ public final class Guide {
                 if (Gantry.MODULES.get(module).get() == item) lines.add(new Line(Kind.POINT, Component.empty().append(new ItemStack(item).getHoverName().copy().withColor(KEY_COLOUR)).append(": ").append(module.effect())));
             }
             else if (line.startsWith("{upgrades_")) for (Upgrade upgrade : Upgrade.values()) {
-                if (line.equals("{upgrades_" + (upgrade.strain == null ? "shared" : upgrade.strain.getSerializedName()) + "}")) {
+                String whose = upgrade.module != null ? "fusion" : upgrade.fused ? "sculk" : upgrade.strain == null ? "shared" : upgrade.strain.getSerializedName();
+                if (line.equals("{upgrades_" + whose + "}")) {
                     lines.add(new Line(Kind.POINT, Component.empty().append(upgrade.title().copy().withColor(KEY_COLOUR)).append(": ").append(upgrade.effect())));
                 }
             } else if (line.startsWith("# ")) lines.add(new Line(Kind.HEADING, fill(line.substring(2))));

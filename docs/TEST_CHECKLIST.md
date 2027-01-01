@@ -649,3 +649,26 @@ Blocks and parts are in the SculTech tab. Creative sources of energy and ichor f
 - [ ] Close to the chamber the suit in you charges.
 - [ ] Leave, die or go through a portal during each scene: the suit is in exactly one place.
 - [ ] *Concord* comes with the first suit that moves into you.
+
+# Update 10, phase 6: upgrades and guide
+
+## Modules
+- [ ] In the chamber's second page: seven modules go in, each once. Nanobot modules, ability cards, Strike Fins and Leap Jets are refused.
+- [ ] Focus Lens: the beam hurts more. Reserve Cell: the dial holds 12,000,000 FE. Sneak + R: the Ore Scanner.
+
+## Sculk branch
+- [ ] K with the suit in you: the tree, fusion on the left, sculk on the right. Kills with the suit on fill the reserve, and you still get the experience.
+- [ ] Deep Well: the charge goes up to 150.
+- [ ] Barbs: the tendril hurts and holds longer. Clear Tone: a stronger, longer blast.
+- [ ] Wide Infest: five risen monsters, 45 seconds. Echo Chain: the blast jumps to two more.
+- [ ] Hive: a risen monster that falls bursts. Undertow: Confluence reaches 24 blocks and heals you. Only one of these two works, switching is free.
+
+## Fusion upgrades
+- [ ] Without the module beside it in the suit, or with too little FE, it says so.
+- [ ] Living Beam: what the beam kills rises. Live Wire: whatever a tendril holds takes damage. Closed Loop: with full charge the FE go up.
+- [ ] Take the module out: the upgrade sleeps. Put it back: it works again, nothing is paid twice.
+- [ ] Take the suit out of you and let a friend step into the chamber: the upgrades go with the suit.
+
+## Guide
+- [ ] The first page and the chapter SculTech show the suit, large and turning.
+- [ ] Every page of the chapter fits its sheets, also with GUI scale 4.

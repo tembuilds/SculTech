@@ -44,6 +44,7 @@ Six modules of `Kind.ABILITY`, two for each tech suit, one at a time (`SuitModul
 - Old genomes have no growth and start with an empty one. Unknown upgrades are dropped when loading, the rest stays.
 - **Only the server decides**: the screen sends `GrowPayload(upgrade)`, `Forms.grow` checks strain, order, price, spectator. Creative pays nothing but keeps the order.
 - **Reserve**: `Forms.nourish`. Kills while the symbiote is worn (20 mB per experience point, the player keeps the experience; near a cradle with room half of what the kill gives, see [cradle.md](cradle.md)) and *Feed* in the cradle.
+- The SculTech suit learns with the same tree, see scultech.md.
 - Always ask `Upgrade.X.in(player)`: false as well while the symbiote is not worn or the other last upgrade is in use.
 - Numbers that depend on an upgrade are functions in `Abilities` (`lashRange(player)`, `tendrilRange(player)`...). Client and server ask the same ones.
 - The Grappler's branch is asked in `ability/Tentacles` and `ability/FarHands`.

@@ -8,6 +8,7 @@ import static dev.scultech.ability.Abilities.CROSSFIRE_DAMAGE;
 import dev.scultech.ModConfig;
 import dev.scultech.ability.AbilityPayloads.Kind;
 import dev.scultech.form.Forms;
+import dev.scultech.form.Upgrade;
 import dev.scultech.registry.ModAttachments;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -47,6 +48,11 @@ public final class Fusion {
         boolean all = id.equals(CONFLUENCE);
         return Abilities.usable(player, id, (all ? ModConfig.SYNCED.confluenceEnergy : ModConfig.SYNCED.crossfireEnergy).get())
                 && Sculk.affordable(player, (all ? ModConfig.SYNCED.confluenceCost : ModConfig.SYNCED.crossfireCost).get());
+    }
+
+    /** Blocks. shortcut: a client knows the upgrades of its own player only and draws the plain range for others, send it along if that is ever missed */
+    public static float confluenceRange(Player player) {
+        return (float) (ModConfig.SYNCED.confluenceRange.get() + (Upgrade.UNDERTOW.in(player) ? ModConfig.SYNCED.undertow.get() : 0));
     }
 
     // ---- server
@@ -108,7 +114,7 @@ public final class Fusion {
         if (motion.crossfire != null && (now >= motion.crossfire.until || motion.crossfire.targets.stream().noneMatch(LivingEntity::isAlive))) motion.crossfire = null;
         if (motion.confluence == 0) return;
         AbilityServer.carry(player, motion, SLACK);
-        double range = ModConfig.SYNCED.confluenceRange.get();
+        double range = confluenceRange(player);
         Vec3 middle = player.getBoundingBox().getCenter();
         if (now < motion.confluence) {
             for (LivingEntity target : near(player, range)) drag(target, middle);
@@ -117,7 +123,9 @@ public final class Fusion {
         SuitAbility.root(player, false);
         motion.confluence = 0;
         AbilityServer.show(player, Kind.CONFLUENCE, middle, 0, true);
-        for (LivingEntity target : near(player, range)) {
+        List<LivingEntity> caught = near(player, range);
+        if (Upgrade.UNDERTOW.in(player)) player.heal(caught.size() * ModConfig.SYNCED.undertowHeal.get().floatValue());
+        for (LivingEntity target : caught) {
             Sculk.touch(player, target, true);
             Vec3 away = target.position().subtract(player.position());
             if (AbilityServer.hurt(player, target, CONFLUENCE_DAMAGE, ModConfig.SYNCED.confluenceDamage.get().floatValue())) target.knockback(1, -away.x, -away.z, AbilityServer.source(player, CONFLUENCE_DAMAGE), 0F);

@@ -93,6 +93,8 @@ public final class ModConfig {
         public ModConfigSpec.IntValue scultechEnergy, scultechReserve, scultechDeploy, scultechHit, scultechSolar;
         public ModConfigSpec.IntValue fusionPower, fusionIchor, fusionAgainCost, fusionInput, fusionCharge, fusionSeconds, fusionSwing, fusionLost;
         public ModConfigSpec.DoubleValue fusionRange, fusionClose, fusionNear, fusionRecover, fusionLoss, fusionHeavyLoss;
+        public ModConfigSpec.IntValue wideInfest, wideInfestSeconds, echoChain, closedLoop, fusedPower;
+        public ModConfigSpec.DoubleValue deepWell, barbs, barbsHold, clearTone, clearToneRange, hive, undertow, undertowHeal, liveWire;
         public ModConfigSpec.DoubleValue scultechHeal;
         public ModConfigSpec.DoubleValue scultechBlade, scultechCharge, scultechRefill, scultechKill, scultechTendrilRange, scultechTendrilPull, scultechTendrilHold, scultechTendrilCooldown,
                 scultechBlastDamage, scultechBlastRange, scultechBlastCharge, scultechBlastCooldown, scultechInfestTouch, crossfireRange, crossfireSeconds, crossfireDamage, crossfireCooldown,
@@ -439,6 +441,20 @@ public final class ModConfig {
             confluenceSeconds = number(b, "confluenceSeconds", "Confluence: seconds it pulls before it bursts.", 2.5, 0.5, 60.0);
             confluenceDamage = number(b, "confluenceDamage", "Confluence: damage of the burst.", 60.0, 0.0, 10_000.0);
             confluenceCooldown = number(b, "confluenceCooldown", "Confluence: seconds until the next one.", 180.0, 0.0, 86_400.0);
+            deepWell = number(b, "deepWell", "Deep Well: extra sculk charge.", 50.0, 0.0, 10_000.0);
+            barbs = number(b, "barbs", "Barbs: damage of the tendril.", 8.0, 0.0, 1_000.0);
+            barbsHold = number(b, "barbsHold", "Barbs: extra seconds the tendril holds.", 1.5, 0.0, 60.0);
+            clearTone = number(b, "clearTone", "Clear Tone: extra damage of the blast.", 6.0, 0.0, 1_000.0);
+            clearToneRange = number(b, "clearToneRange", "Clear Tone: extra range of the blast in blocks.", 12.0, 0.0, 64.0);
+            wideInfest = whole(b, "wideInfest", "Wide Infest: how many more fight for you at once.", 2, 0, 20);
+            wideInfestSeconds = whole(b, "wideInfestSeconds", "Wide Infest: extra seconds they last.", 15, 0, 3_600);
+            echoChain = whole(b, "echoChain", "Echo Chain: how many more enemies the blast jumps to. Damage and range are those of Resonance.", 2, 0, 20);
+            hive = number(b, "hive", "Hive: damage of an ally that falls. The range is that of Burst.", 10.0, 0.0, 1_000.0);
+            undertow = number(b, "undertow", "Undertow: extra range of Confluence in blocks.", 8.0, 0.0, 48.0);
+            undertowHeal = number(b, "undertowHeal", "Undertow: health for every enemy caught.", 2.0, 0.0, 100.0);
+            liveWire = number(b, "liveWire", "Live Wire: damage per second to whatever a tendril holds.", 4.0, 0.0, 1_000.0);
+            closedLoop = whole(b, "closedLoop", "Closed Loop: FE per second while the charge is full.", 2_000, 0, 20_000_000);
+            fusedPower = whole(b, "fusedPower", "FE from the suit for each fusion upgrade, on top of the ichor of tier 4.", 1_000_000, 0, 1_000_000_000);
             fusionPower = whole(b, "fusionPower", "FE for fusing the suit. The chamber holds 32,000,000.", 30_000_000, 0, 32_000_000);
             fusionIchor = whole(b, "fusionIchor", "mB of ichor for fusing the suit, and what the chamber holds.", 16_000, 0, 1_000_000);
             fusionAgainCost = whole(b, "fusionAgainCost", "FE for putting a suit that was taken out into somebody.", 500_000, 0, 32_000_000);

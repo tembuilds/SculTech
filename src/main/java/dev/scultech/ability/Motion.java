@@ -85,6 +85,8 @@ final class Motion {
 
     /** What a tendril of a SculTech suit pulled in is held until then, 0 = nothing. When both keys went down, -1 = they are not. */
     long holdUntil, fuseSince = -1;
+    /** The tendril on its way will hurt when it gets there. */
+    boolean barbed;
     /** Monsters that rise in a moment, and those that did. */
     final List<Sculk.Rising> rising = new ArrayList<>();
     final List<Mob> risen = new ArrayList<>();

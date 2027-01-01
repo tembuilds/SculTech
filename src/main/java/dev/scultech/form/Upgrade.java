@@ -32,7 +32,11 @@ public enum Upgrade implements StringRepresentable {
     ARCHERS(3, SHARP_TEETH, Strain.BROOD), LONG_LIFE(3, THICK_SHELLS, Strain.BROOD), BURST(5, ARCHERS, Strain.BROOD), BEHEMOTH(5, LONG_LIFE, Strain.BROOD),
 
     LONG_REACH(1, null, Strain.GRAPPLER), HEAVY_CATCH(2, LONG_REACH, Strain.GRAPPLER), SWIFT_CLIMB(2, LONG_REACH, Strain.GRAPPLER),
-    WRECKER(3, HEAVY_CATCH, Strain.GRAPPLER), FETCH(3, SWIFT_CLIMB, Strain.GRAPPLER), DOUBLE_GRASP(5, WRECKER, Strain.GRAPPLER), FOUR_HANDS(5, FETCH, Strain.GRAPPLER);
+    WRECKER(3, HEAVY_CATCH, Strain.GRAPPLER), FETCH(3, SWIFT_CLIMB, Strain.GRAPPLER), DOUBLE_GRASP(5, WRECKER, Strain.GRAPPLER), FOUR_HANDS(5, FETCH, Strain.GRAPPLER),
+
+    // The sculk half of a SculTech suit, then what both halves do together.
+    DEEP_WELL(1, null), BARBS(2, DEEP_WELL), CLEAR_TONE(2, DEEP_WELL), WIDE_INFEST(3, BARBS), ECHO_CHAIN(3, CLEAR_TONE), HIVE(5, WIDE_INFEST), UNDERTOW(5, ECHO_CHAIN),
+    LIVING_BEAM(4, CLEAR_TONE, null, true, SuitModule.FOCUS_LENS), LIVE_WIRE(4, BARBS, null, true, SuitModule.SHOCK_PLATING), CLOSED_LOOP(4, DEEP_WELL, null, true, SuitModule.RESERVE_CELL);
 
     public static final int LAST_TIER = 5;
 
@@ -42,13 +46,36 @@ public enum Upgrade implements StringRepresentable {
 
     public final int tier;
     public final @Nullable Upgrade needs;
-    /** Only this strain can learn it. Null: both. */
+    /** Only this strain can learn it. Null: all of them, or none if it is {@link #fused}. */
     public final @Nullable Strain strain;
+    /** Of a SculTech suit, not of a symbiote. */
+    public final boolean fused;
+    /** Only works while this is in the suit, and costs FE too. */
+    public final @Nullable SuitModule module;
 
     Upgrade(int tier, @Nullable Upgrade needs, @Nullable Strain strain) {
+        this(tier, needs, strain, false, null);
+    }
+
+    Upgrade(int tier, @Nullable Upgrade needs) {
+        this(tier, needs, null, true, null);
+    }
+
+    Upgrade(int tier, @Nullable Upgrade needs, @Nullable Strain strain, boolean fused, @Nullable SuitModule module) {
         this.tier = tier;
         this.needs = needs;
         this.strain = strain;
+        this.fused = fused;
+        this.module = module;
+    }
+
+    /** All that what lives in this player can learn. */
+    public static List<Upgrade> of(FormState form) {
+        return Arrays.stream(VALUES).filter(upgrade -> upgrade.fits(form)).toList();
+    }
+
+    public boolean fits(FormState form) {
+        return form.host() == Host.FUSED ? fused : form.genome().filter(genome -> fits(genome.strain())).isPresent();
     }
 
     public static List<Upgrade> of(Strain strain) {
@@ -56,7 +83,7 @@ public enum Upgrade implements StringRepresentable {
     }
 
     public boolean fits(Strain other) {
-        return strain == null || strain == other;
+        return !fused && (strain == null || strain == other);
     }
 
     /** Of these a symbiote uses only one at a time. */
@@ -69,9 +96,15 @@ public enum Upgrade implements StringRepresentable {
         return ModConfig.SYNCED.prices.get(tier - 1).get();
     }
 
-    /** Does it work in this player's symbiote? On both sides. Says nothing about whether the symbiote is worn. */
+    /** FE on top, out of the suit. */
+    public int power() {
+        return module == null ? 0 : ModConfig.SYNCED.fusedPower.get();
+    }
+
+    /** Does it work in what lives in this player? On both sides, on a client for its own player. Says nothing about whether that is worn. */
     public boolean in(Player player) {
-        return ModAttachments.form(player).genome().filter(genome -> genome.growth().has(this)).isPresent();
+        FormState form = ModAttachments.form(player);
+        return fits(form) && (module == null || form.modules().contains(module)) && ModAttachments.growth(player).has(this);
     }
 
     public Component title() {
@@ -120,6 +153,16 @@ public enum Upgrade implements StringRepresentable {
             case WRECKER -> new Object[] {FormStat.plain(config.wrecker.get())};
             case DOUBLE_GRASP -> new Object[] {Component.keybind("key.scultech.strike")};
             case FOUR_HANDS -> new Object[] {config.fourHands.get(), Component.keybind("key.sneak")};
+            case DEEP_WELL -> new Object[] {FormStat.plain(config.deepWell.get())};
+            case BARBS -> new Object[] {FormStat.plain(config.barbs.get()), FormStat.plain(config.barbsHold.get())};
+            case CLEAR_TONE -> new Object[] {FormStat.plain(config.clearTone.get()), FormStat.plain(config.clearToneRange.get())};
+            case WIDE_INFEST -> new Object[] {config.scultechInfestMost.get() + config.wideInfest.get(), config.scultechInfestSeconds.get() + config.wideInfestSeconds.get()};
+            case ECHO_CHAIN -> new Object[] {config.echoChain.get(), FormStat.plain(config.resonanceDamage.get())};
+            case HIVE -> new Object[] {FormStat.plain(config.hive.get()), FormStat.plain(config.burstRange.get())};
+            case UNDERTOW -> new Object[] {FormStat.plain(config.confluenceRange.get() + config.undertow.get()), FormStat.plain(config.undertowHeal.get())};
+            case LIVING_BEAM -> new Object[0];
+            case LIVE_WIRE -> new Object[] {FormStat.plain(config.liveWire.get())};
+            case CLOSED_LOOP -> new Object[] {String.format(Locale.ROOT, "%,d", config.closedLoop.get())};
             case ASH_SKIN, HOOKS, CHAIN_POUNCE, SHOCKWAVE, ARCHERS, FETCH -> new Object[0];
         };
         return Component.translatable("upgrade.scultech." + getSerializedName() + ".text", numbers);
