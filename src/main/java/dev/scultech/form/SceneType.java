@@ -44,7 +44,11 @@ public enum SceneType implements StringRepresentable {
     /** Sculk grows up the left side while plates lock on up the right, and the seam closes over the face. Its wearer goes on with what they are doing. */
     SCULTECH_DEPLOY(50, Kind.ON, false),
     /** The seam opens, and both halves go back the way they came. */
-    SCULTECH_RETRACT(25, Kind.OFF, false);
+    SCULTECH_RETRACT(25, Kind.OFF, false),
+    /** In a fusion chamber: both halves of the suit close around the player and sink in. Like {@link #IMPLANT}, but standing. */
+    SCULTECH_JOIN(80, Kind.NEUTRAL, true),
+    /** And out again. */
+    SCULTECH_PART(200, Kind.NEUTRAL, true);
 
     /** IMPLANT: the bands are shut and the drones out, the shell is whole, it has gone in. EXTRACT: it starts to come out, it is out, it is packed. */
     public static final int SHUT = 60, SHELL = 300, SUNK = 360, OPENS = 30, OUT = 100, PACKED = 170;
@@ -88,9 +92,19 @@ public enum SceneType implements StringRepresentable {
         return this == SILT_DEPLOY || this == SCULTECH_DEPLOY;
     }
 
-    /** Of the nanobot fabricator, see {@link Implanting}. The player lies. */
+    /** In a machine that puts a suit into the player or takes it out, see {@link Implanting}. */
     public boolean surgical() {
+        return lies() || this == SCULTECH_JOIN || this == SCULTECH_PART;
+    }
+
+    /** Of the nanobot fabricator: the player lies. */
+    public boolean lies() {
         return this == IMPLANT || this == EXTRACT;
+    }
+
+    /** What is in the machine goes into them. */
+    public boolean entering() {
+        return this == IMPLANT || this == SCULTECH_JOIN;
     }
 
     /** Nothing but the void and commands can hurt whoever is held in it. */
@@ -283,6 +297,7 @@ public enum SceneType implements StringRepresentable {
                 Beat.sound(18, BodyPart.CHEST, "block.beacon.power_select", 0.5F, 0.9F));
 
         fused();
+        joined();
 
         REFUSE_SUIT.beats(
                 Beat.sound(0, null, "block.piston.extend", 0.7F, 0.8F),
@@ -349,6 +364,19 @@ public enum SceneType implements StringRepresentable {
                     Beat.sound(off[i], rightOff[i], "block.copper_trapdoor.open", 0.6F, 1.1F * down));
         }
         SCULTECH_RETRACT.beats(Beat.sound(24, null, "block.sculk.spread", 0.5F, 0.6F));
+    }
+
+    /** SCULTECH_JOIN: both halves meet around the player, begin to sink in, and are gone. SCULTECH_PART: they come out, are whole, and have parted. */
+    public static final int SHUTS = 46, SINKS_IN = 54, INSIDE = 76, COMES = 30, STANDS = 84, PARTED = 130;
+
+    private static void joined() {
+        SCULTECH_JOIN.beats(Beat.sound(0, null, "block.piston.extend", 0.5F, 0.8F), Beat.sound(4, null, "entity.warden.tendril_clicks", 0.7F, 0.8F), Beat.sound(26, null, "entity.breeze.inhale", 0.6F, 0.7F),
+                Beat.hit(SHUTS, BodyPart.CHEST, "block.heavy_core.place", 0.7F, 10, 0.8F), Beat.sound(SHUTS, BodyPart.CHEST, "entity.warden.heartbeat", 1F, 0.6F), Beat.sound(SHUTS, BodyPart.CHEST, "block.beacon.activate", 0.6F, 0.8F),
+                Beat.sound(SINKS_IN, BodyPart.CHEST, "block.sculk.spread", 0.8F, 0.6F), Beat.sound(SINKS_IN + 8, BodyPart.CHEST, "block.copper_bulb.turn_off", 0.7F, 0.8F), Beat.sound(INSIDE, BodyPart.CHEST, "entity.warden.heartbeat", 1F, 0.7F));
+        SCULTECH_PART.beats(Beat.sound(0, null, "block.beacon.power_select", 0.6F, 0.6F), Beat.sound(COMES, BodyPart.CHEST, "entity.warden.heartbeat", 1F, 0.7F), Beat.sound(COMES, BodyPart.CHEST, "block.sculk.spread", 0.8F, 0.7F),
+                Beat.sound(COMES + 20, BodyPart.CHEST, "block.copper_bulb.turn_on", 0.7F, 0.8F), Beat.sound(STANDS, BodyPart.CHEST, "block.beacon.activate", 0.6F, 0.8F), Beat.sound(STANDS + 10, null, "entity.warden.tendril_clicks", 0.8F, 0.7F),
+                Beat.hit(STANDS + 12, null, "block.iron_door.open", 0.6F, 8, 0.4F), Beat.sound(PARTED, null, "block.piston.contract", 0.6F, 0.7F));
+        for (int at = COMES + 15; at < STANDS; at += 15) SCULTECH_PART.beats(Beat.sound(at, BodyPart.CHEST, "entity.slime.squish", 0.5F, 0.7F));
     }
 
     private static void symbioteOn(SceneType scene, int at) {

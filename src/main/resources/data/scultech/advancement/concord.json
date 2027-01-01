@@ -1,0 +1,11 @@
+{
+  "parent": "scultech:grain_by_grain",
+  "display": {
+    "icon": { "id": "scultech:scultech_suit" },
+    "title": { "translate": "advancements.scultech.concord.title" },
+    "description": { "translate": "advancements.scultech.concord.description" },
+    "frame": "challenge"
+  },
+  "criteria": { "concord": { "trigger": "minecraft:impossible" } },
+  "requirements": [["concord"]]
+}

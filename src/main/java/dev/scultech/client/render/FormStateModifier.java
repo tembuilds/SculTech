@@ -27,7 +27,7 @@ public final class FormStateModifier extends AvatarRenderStateModifier {
     public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
         if (!(avatar instanceof Player player) || player.isSpectator()) return;
         FormState form = ModAttachments.form(player);
-        form.scene().filter(scene -> scene.type().surgical()).ifPresent(scene -> lie(state, scene));
+        form.scene().filter(scene -> scene.type().lies()).ifPresent(scene -> lie(state, scene));
         SiltPulse.extract(player, state);
         FormVisual visual = FormVisual.of(form, player.level().getGameTime(), state.partialTick, state.ageInTicks, ThreatSense.toLeft(player), AbilityEffects.open(player.getId(), state.partialTick));
         if (visual == null) return;

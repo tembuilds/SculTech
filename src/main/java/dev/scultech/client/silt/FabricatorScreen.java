@@ -129,22 +129,12 @@ public final class FabricatorScreen extends SuitScreen<FabricatorMenu> {
         boolean needed = !hosts() && !again(); // the one that is there needs no parts any more
         for (Part part : Part.values()) {
             int left = x + FabricatorMenu.PART_X, top = y + FabricatorMenu.PART_Y + part.ordinal() * FabricatorMenu.PART_STEP, have = menu.stored(part);
-            graphics.fill(left - 1, top - 1, left + 17, top + 17, 0xFF0C0E11);
-            graphics.outline(left - 1, top - 1, 18, 18, 0xFF4A525E);
-            graphics.text(font, own("part." + part.name().toLowerCase(Locale.ROOT)), left + 20, needed ? top : top + 4, !needed ? DULL : have >= part.count ? AMBER : LIGHT, false);
-            if (needed) graphics.text(font, have + "/" + part.count, left + 20, top + 9, have >= part.count ? AMBER : RED, false);
+            row(graphics, left, top, own("part." + part.name().toLowerCase(Locale.ROOT)), have, part.count, needed);
         }
         if (hosts()) return;
         // How much of the price is there: the bar below the monitor shows how full the table is.
-        int price = Implanting.price(again()), left = x + PANEL, top = y + POWER_Y;
-        float share = price == 0 ? 1F : Math.min(1F, (float) menu.energy() / price);
-        graphics.text(font, own("power"), left, top, LIGHT, false);
-        Component percent = Component.literal((int) (share * 100F) + " %");
-        graphics.text(font, percent, left + PANEL_W - font.width(percent), top, share >= 1F ? AMBER : RED, false);
-        graphics.fill(left, top + 11, left + PANEL_W, top + 16, 0xFF0C0E11);
-        int filled = Math.round(share * PANEL_W);
-        graphics.fill(left, top + 11, left + filled, top + 16, DARK_AMBER);
-        graphics.fill(left, top + 11, left + filled, top + 12, AMBER);
+        int price = Implanting.price(again());
+        share(graphics, x + PANEL, y + POWER_Y, own("power"), price == 0 ? 1F : Math.min(1F, (float) menu.energy() / price), DARK_AMBER, AMBER);
     }
 
     @Override

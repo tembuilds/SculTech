@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["HEH", " CT", "YYY"],
+  "key": { "H": "scultech:homing_chip", "E": "scultech:cutter_emitter", "C": "scultech:incubation_cradle", "T": "minecraft:sculk_catalyst", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:fusion_heart", "count": 1 }
+}

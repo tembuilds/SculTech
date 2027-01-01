@@ -3,6 +3,7 @@ package dev.scultech.gametest;
 import dev.scultech.ModConfig;
 import dev.scultech.SculTech;
 import dev.scultech.form.FormType;
+import dev.scultech.fusion.Chamber;
 import dev.scultech.gametest.SiltTests.Ward;
 import dev.scultech.machine.FocusingRecipe;
 import dev.scultech.machine.PressingRecipe;
@@ -60,11 +61,19 @@ final class SiltCostTests {
     }
 
     private static void make(GameTestHelper helper) {
-        Map<String, Integer> all = Map.of("nanobot_fabricator", 310_800, "nano_multitool", 240_100, "nano_combat", 240_100, "adaptive_plating", 553_000, "swarm", 1_974_200, "reconstruction", 1_969_400, "spare_swarm", 3_923_200, "dust_form", 1_969_400, "mirror_swarm", 1_971_800);
+        Map<String, Integer> all = Map.of("nanobot_fabricator", 310_800, "nano_multitool", 240_100, "nano_combat", 240_100, "adaptive_plating", 553_000, "swarm", 1_974_200, "reconstruction", 1_969_400, "spare_swarm", 3_923_200, "dust_form", 1_969_400, "mirror_swarm", 1_971_800, "living_circuit", 1_724_500);
+        all = new java.util.HashMap<>(all);
+        all.put("seam_core", 4 * 1_724_500 + 3_244_000);
         all.forEach((name, expected) -> {
             double is = energy(helper, BuiltInRegistries.ITEM.getValue(SculTech.id(name)));
             helper.assertTrue(Math.abs(is - expected) < 1, name + ": expected " + expected + " FE but was " + is);
         });
+        double chamber = energy(helper, Chamber.HEART_ITEM.get()) + energy(helper, Chamber.FLUX_INJECTOR_ITEM.get()) + energy(helper, Chamber.ICHOR_INJECTOR_ITEM.get()) + 24 * energy(helper, Chamber.CASING_ITEM.get());
+        helper.assertTrue(Math.abs(chamber - 731_800) < 5_000, "the chamber, with one casing too many: " + chamber);
+        double silt = ModConfig.SYNCED.implantCost.get(), suit = ModConfig.SYNCED.fusionPower.get();
+        for (var part : dev.scultech.silt.FabricatorBlockEntity.Part.values()) silt += part.count * energy(helper, part.item());
+        for (var each : dev.scultech.fusion.HeartBlockEntity.Ingredient.values()) suit += each.count * energy(helper, each.item());
+        helper.assertTrue(Math.abs(silt + suit - 59_844_000) < 5_000, "the whole suit: " + (silt + suit) + ", with a SILT of " + silt);
         helper.succeed();
     }
 

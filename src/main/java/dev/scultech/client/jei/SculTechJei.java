@@ -26,6 +26,8 @@ import dev.scultech.registry.ModComponents;
 import dev.scultech.research.Law;
 import dev.scultech.research.Researcher;
 import dev.scultech.silt.FabricatorBlockEntity;
+import dev.scultech.fusion.Chamber;
+import dev.scultech.fusion.HeartBlockEntity;
 import dev.scultech.silt.Silt;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
@@ -69,6 +71,7 @@ public final class SculTechJei implements IModPlugin {
     private static final IRecipeType<Strain> GROWING = IRecipeType.create(SculTech.id("growing"), Strain.class);
     private static final IRecipeType<Strain> RESEARCH = IRecipeType.create(SculTech.id("research"), Strain.class);
     private static final IRecipeType<Integer> IMPLANTING = IRecipeType.create(SculTech.id("implanting"), Integer.class);
+    private static final IRecipeType<Integer> FUSING = IRecipeType.create(SculTech.id("fusing"), Integer.class);
     private static final int GREY = 0xFF606060;
 
     @Override
@@ -90,7 +93,7 @@ public final class SculTechJei implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new Pressing(gui), new Focusing(gui), new Crystals(gui), new Drilling(gui), new Welding(gui), new Implants(gui), new Researching(gui), new Growing(gui));
+        registration.addRecipeCategories(new Pressing(gui), new Focusing(gui), new Crystals(gui), new Drilling(gui), new Welding(gui), new Implants(gui), new Fusing(gui), new Researching(gui), new Growing(gui));
     }
 
     /** Each strand is an ingredient of its own, or all would lead to the same pages. */
@@ -107,6 +110,7 @@ public final class SculTechJei implements IModPlugin {
         registration.addRecipes(DRILLING, RecipesFromServer.ores());
         registration.addRecipes(WELDING, List.of(SuitSection.values()));
         registration.addRecipes(IMPLANTING, List.of(0));
+        registration.addRecipes(FUSING, List.of(0));
         registration.addRecipes(RESEARCH, List.of(Strain.values()));
         registration.addRecipes(GROWING, List.of(Strain.values()));
         registration.addIngredientInfo(Cradle.SYMBIOTE_SPORE, Component.translatable("jei.scultech.spore"));
@@ -121,6 +125,7 @@ public final class SculTechJei implements IModPlugin {
         registration.addCraftingStation(DRILLING, Machines.CORE_DRILL);
         registration.addCraftingStation(WELDING, Gantry.PAD, Gantry.ARM);
         registration.addCraftingStation(IMPLANTING, Silt.FABRICATOR_ITEM);
+        registration.addCraftingStation(FUSING, Chamber.HEART_ITEM);
         registration.addCraftingStation(RESEARCH, Researcher.ITEM);
         registration.addCraftingStation(GROWING, Cradle.INCUBATION_CRADLE);
     }
@@ -353,6 +358,34 @@ public final class SculTechJei implements IModPlugin {
         @Override
         public Identifier getIdentifier(Integer only) {
             return SculTech.id("implanting/silt");
+        }
+    }
+
+    /** The one thing the fusion chamber makes. */
+    private static final class Fusing extends Page<Integer> {
+        Fusing(IGuiHelper gui) {
+            super(gui, FUSING, Chamber.HEART_ITEM, 42);
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder layout, Integer only, IFocusGroup focuses) {
+            int x = 1;
+            for (HeartBlockEntity.Ingredient each : HeartBlockEntity.Ingredient.values()) {
+                layout.addInputSlot(x, 1).setStandardSlotBackground().add(each.example());
+                x += 18;
+            }
+            layout.addOutputSlot(119, 1).setOutputSlotBackground().add(new ItemStack(Silt.SCULTECH.get()));
+        }
+
+        @Override
+        public void createRecipeExtras(IRecipeExtrasBuilder extras, Integer only, IFocusGroup focuses) {
+            text(extras, 22, "fusing.cost", number(ModConfig.SYNCED.fusionPower.get()), number(ModConfig.SYNCED.fusionIchor.get()), ModConfig.SYNCED.fusionSeconds.get());
+            text(extras, 32, "fusing.how");
+        }
+
+        @Override
+        public Identifier getIdentifier(Integer only) {
+            return SculTech.id("fusing/scultech");
         }
     }
 

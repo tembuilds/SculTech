@@ -48,7 +48,7 @@ public final class Hologram {
 
     /** Where a module sits. */
     public static List<SuitPiece> pieces(SuitLook suit, SuitModule module) {
-        if (suit.suit == FormType.SILT) {
+        if (suit.suit == FormType.SILT || suit.suit == FormType.SCULTECH) {
             return switch (module) {
                 case FOCUS_LENS, QUARRY_LENS -> List.of(SiltShape.Piece.RIGHT_ARM);
                 case BORING_GAUNTLET -> List.of(SiltShape.Piece.LEFT_ARM);

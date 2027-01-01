@@ -99,6 +99,7 @@ public final class Guide {
                     page("starling_stats").with(() -> new ItemStack(Items.REDSTONE))), true),
             new Chapter("silt", false, ours("silt_implant"), List.of(page("silt_parts", "lattice_crystal", "layered_wafer", "nano_wafer", "nanobot_canister", "silt_core").with(ours("nano_wafer")), page("nanobot_fabricator", "nanobot_fabricator"), page("silt_implant", "silt_implant"),
                     page("silt_suit").with(ours("silt_implant")), page("silt_swarm").with(ours("nanobot_canister")), page("silt_stats").with(() -> new ItemStack(Items.REDSTONE))), true),
+            new Chapter("scultech", true, ours("scultech_suit"), List.of(page("scultech_parts", "living_circuit", "seam_core").with(ours("living_circuit")), page("fusion_chamber", "fusion_heart", "fusion_casing", "flux_injector", "ichor_injector"), page("fusion", "scultech_suit").with(ours("seam_core"))), true),
             new Chapter("modules", false, ours("blank_module"), List.of(page("modules", "blank_module", "focus_lens", "shock_plating", "cooling_vents", "servo_boosters", "leap_jets",
                     "reserve_cell", "solar_skin", "boring_gauntlet", "sealed_helmet", "ore_scanner").with(ours("blank_module")),
                     page("modules_starling", "overdrive_thrusters", "quarry_lens", "shrike_fins", "reflex_beacon"), page("modules_both", "long_arm", "gyro_frame", "magnet_coil", "deflector"),
@@ -136,6 +137,11 @@ public final class Guide {
             case "weld" -> number(SuitSection.ticks(FormType.STARLING) * SuitSection.power(FormType.STARLING));
             case "implant_cost" -> number(ModConfig.SYNCED.implantCost.get());
             case "implant_again" -> number(ModConfig.SYNCED.implantAgainCost.get());
+            case "fusion_power" -> number(ModConfig.SYNCED.fusionPower.get());
+            case "fusion_ichor" -> number(ModConfig.SYNCED.fusionIchor.get());
+            case "fusion_again" -> number(ModConfig.SYNCED.fusionAgainCost.get());
+            case "fusion_range" -> plain(ModConfig.SYNCED.fusionRange.get());
+            case "fusion_lost" -> number(ModConfig.SYNCED.fusionLost.get());
             case "silt_deploy" -> cost(ModConfig.SYNCED.siltDeploy.get());
             case "silt_hover" -> plain(ModConfig.SYNCED.flyer(FormType.SILT).hoverSpeed().get());
             case "silt_fly" -> plain(ModConfig.SYNCED.flyer(FormType.SILT).flySpeed().get());

@@ -5,6 +5,8 @@ import dev.scultech.machine.FocusingRecipe;
 import dev.scultech.machine.Machines;
 import dev.scultech.machine.PressingRecipe;
 import dev.scultech.silt.FabricatorBlockEntity;
+import dev.scultech.fusion.Chamber;
+import dev.scultech.fusion.HeartBlockEntity;
 import dev.scultech.silt.Silt;
 import java.util.Comparator;
 import java.util.List;
@@ -77,6 +79,12 @@ public record GuideRecipes(List<Shown> recipes) implements CustomPacketPayload {
         return new Shown(2, parts, new SlotDisplay.ItemSlotDisplay(Silt.IMPLANT), new SlotDisplay.ItemSlotDisplay(Silt.FABRICATOR_ITEM));
     }
 
+    /** And what the fusion chamber makes. */
+    static Shown fusion() {
+        List<SlotDisplay> parts = Stream.of(HeartBlockEntity.Ingredient.values()).<SlotDisplay>map(each -> new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(each.example()))).toList();
+        return new Shown(3, parts, new SlotDisplay.ItemSlotDisplay(Silt.SCULTECH), new SlotDisplay.ItemSlotDisplay(Chamber.HEART_ITEM));
+    }
+
     /** With its count, which an ingredient alone does not show. */
     public static SlotDisplay sized(SizedIngredient needed) {
         return new SlotDisplay.Composite(needed.ingredient().items().<SlotDisplay>map(item -> new SlotDisplay.ItemStackSlotDisplay(new ItemStackTemplate(item, needed.count()))).toList());
@@ -89,7 +97,7 @@ public record GuideRecipes(List<Shown> recipes) implements CustomPacketPayload {
 
     @SubscribeEvent
     static void send(OnDatapackSyncEvent event) {
-        GuideRecipes payload = new GuideRecipes(Stream.concat(of(event.getPlayerList().getServer().getRecipeManager().getRecipes().stream()).stream(), Stream.of(implant())).toList());
+        GuideRecipes payload = new GuideRecipes(Stream.concat(of(event.getPlayerList().getServer().getRecipeManager().getRecipes().stream()).stream(), Stream.of(implant(), fusion())).toList());
         event.getRelevantPlayers().filter(player -> player.connection.hasChannel(TYPE)) // the players of the game tests have none
                 .forEach(player -> PacketDistributor.sendToPlayer(player, payload));
     }

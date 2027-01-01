@@ -1,0 +1,11 @@
+{
+  "type": "scultech:focusing",
+  "ingredients": [
+    { "ingredient": "scultech:nano_wafer", "count": 1 },
+    { "ingredient": "scultech:resonant_membrane", "count": 2 },
+    { "ingredient": "minecraft:echo_shard", "count": 1 }
+  ],
+  "result": { "id": "scultech:living_circuit" },
+  "ticks": 750,
+  "energy_per_tick": 2000
+}

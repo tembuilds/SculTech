@@ -48,7 +48,7 @@ public enum FormType implements StringRepresentable {
     }
 
     /** What its wearer hosts. Only for those that are {@link #implanted}. */
-    Host host() {
+    public Host host() {
         return this == SCULTECH ? Host.FUSED : Host.NANITES;
     }
 

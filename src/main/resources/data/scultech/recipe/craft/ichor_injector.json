@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [" T ", "MKM", "B B"],
+  "key": { "T": "minecraft:sculk_catalyst", "M": "scultech:resonant_membrane", "K": "scultech:ichor_tank", "B": "minecraft:bone_block" },
+  "result": { "id": "scultech:ichor_injector", "count": 1 }
+}

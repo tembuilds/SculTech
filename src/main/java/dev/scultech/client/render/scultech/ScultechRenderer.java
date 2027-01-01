@@ -46,7 +46,7 @@ public final class ScultechRenderer implements FormRenderer {
 
     @Override
     public void bake(EntityModelSet models) {
-        if (body == null) body = new ScultechBody();
+        if (body == null) body = ScultechBody.get();
     }
 
     /** The tick of the way on that this looks like; less than 0: whole. */

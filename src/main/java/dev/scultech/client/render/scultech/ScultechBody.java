@@ -3,6 +3,7 @@ package dev.scultech.client.render.scultech;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.scultech.SculTech;
 import dev.scultech.client.WarmUp;
+import dev.scultech.client.render.rivet.RivetShape;
 import dev.scultech.client.render.scultech.ScultechShape.Box;
 import dev.scultech.client.render.scultech.ScultechShape.Kind;
 import dev.scultech.client.render.silt.SiltShape.Piece;
@@ -27,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 public final class ScultechBody {
     /** Pictures of a beat on its way through the veins, and ticks that each is seen. */
     public static final int WAVES = 8;
-    static final float WAVE = 3F;
+    public static final float WAVE = 3F;
     /** Ticks and pixels a plate slides. */
     private static final float SLIDE = 4F, FROM = 5F;
 
@@ -60,10 +61,28 @@ public final class ScultechBody {
 
     private record Limb(Model.Simple whole, Model.Simple shell, Model.@Nullable Simple living, List<Plate> plates) {}
 
-    private final Limb[][] limbs = new Limb[2][Piece.ALL.size()];
+    private static @Nullable ScultechBody instance;
 
-    /** Nothing in it comes from a resource pack. */
-    ScultechBody() {
+    private final Limb[][] limbs = new Limb[2][Piece.ALL.size()];
+    /** Of wide arms, each side alone: tech and sculk. Null where a side has nothing. */
+    private final Model.@Nullable Simple[][] halves = new Model.Simple[2][Piece.ALL.size()];
+
+    /** Render thread. Nothing in it comes from a resource pack, so it is made once. */
+    public static ScultechBody get() {
+        if (instance == null) instance = new ScultechBody();
+        return instance;
+    }
+
+    private ScultechBody() {
+        for (Piece piece : Piece.ALL) {
+            List<Box> boxes = ScultechShape.worn(false).stream().filter(box -> box.piece() == piece).toList();
+            boolean trunk = piece.limb == RivetShape.Limb.HEAD || piece.limb == RivetShape.Limb.BODY, left = piece == Piece.LEFT_ARM || piece == Piece.LEFT_LEG;
+            for (int side = 0; side < 2; side++) {
+                boolean sculk = side == 1;
+                if (trunk) halves[side][piece.ordinal()] = model(boxes, piece, box -> sculk ? box.kind() == Kind.SCULK || box.kind() == Kind.LIVING : box.kind() == Kind.TECH || box.kind() == Kind.PLATE);
+                else if (left == sculk) halves[side][piece.ordinal()] = model(boxes, piece, box -> true);
+            }
+        }
         for (int slim = 0; slim < 2; slim++) for (Piece piece : Piece.ALL) {
             List<Box> boxes = ScultechShape.worn(slim == 1).stream().filter(box -> box.piece() == piece).toList();
             limbs[slim][piece.ordinal()] = new Limb(model(boxes, piece, box -> box.kind() != Kind.LIVING), model(boxes, piece, box -> box.kind() != Kind.LIVING && box.kind() != Kind.PLATE),
@@ -99,6 +118,27 @@ public final class ScultechBody {
             layers(pose, collector, limb.living, look, look.upTo >= 0F, light, overlay, outline);
         }
         pose.popPose();
+    }
+
+    /** All of it, standing. In the space of a player's model. @param gap blocks that each half is away from the middle */
+    public void stand(PoseStack pose, SubmitNodeCollector collector, float gap, Look look, int light) {
+        if (look.upTo == 0F) return;
+        for (Piece piece : Piece.ALL) {
+            RivetShape.Limb limb = piece.limb;
+            Matrix4f at = new Matrix4f().translation(limb.x, limb.y, limb.z);
+            if (gap <= 0F) {
+                submit(pose, collector, piece, false, at, look, light, OverlayTexture.NO_OVERLAY, 0);
+                continue;
+            }
+            for (int side = 0; side < 2; side++) {
+                Model.Simple model = halves[side][piece.ordinal()];
+                if (model == null) continue;
+                pose.pushPose();
+                pose.translate((side == 0 ? -gap : gap) + limb.x / 16F, limb.y / 16F, limb.z / 16F);
+                layers(pose, collector, model, look, look.upTo >= 0F, light, OverlayTexture.NO_OVERLAY, 0);
+                pose.popPose();
+            }
+        }
     }
 
     private static void layers(PoseStack pose, SubmitNodeCollector collector, Model.Simple model, Look look, boolean grows, int light, int overlay, int outline) {

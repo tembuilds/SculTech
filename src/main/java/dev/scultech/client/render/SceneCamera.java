@@ -35,7 +35,7 @@ public final class SceneCamera {
             case RIVET_DRESS -> frame < DRESS_CUT;
             case RIVET_UNDRESS -> frame > 10F;
             case REFUSE_SUIT, STARLING_DRESS -> true;
-            case IMPLANT, EXTRACT -> frame < scene.type().length - 6;
+            case IMPLANT, EXTRACT, SCULTECH_JOIN, SCULTECH_PART -> frame < scene.type().length - 6;
             default -> false;
         };
     }
@@ -93,6 +93,10 @@ public final class SceneCamera {
                     event.setYaw(scene.yaw() + 180F + Mth.lerp(Ease.smooth(t), -42F, 30F));
                     event.setPitch(Mth.lerp(Ease.smooth(Ease.between(frame, 10F, SceneType.LANDS)), 20F, -4F));
                 }
+                case SCULTECH_JOIN, SCULTECH_PART -> { // through the open front of the chamber
+                    event.setYaw(scene.yaw() + 180F + Mth.lerp(Ease.smooth(t), -22F, 18F));
+                    event.setPitch(Mth.lerp(Ease.smooth(t), 10F, 2F));
+                }
                 case IMPLANT, EXTRACT -> { // over the feet, slowly round them, and down to the chest at the end
                     event.setYaw(scene.yaw() + 180F + Mth.lerp(Ease.smooth(t), -52F, 48F));
                     event.setPitch(Mth.lerp(Ease.smooth(t), 26F, 42F));
@@ -122,7 +126,7 @@ if (scene != null && scene.type() == SceneType.STARLING_DRESS) {
             event.setDistance(event.getDistance() * (1F - 0.3F * Ease.smooth(Ease.between(frame, 30F, 80F)) + 0.25F * Ease.smooth(Ease.between(frame, SceneType.SINKS - 4F, SceneType.LANDS))));
             return;
         }
-        if (scene != null && scene.type().surgical()) {
+        if (scene != null && scene.type().lies()) {
             event.setDistance(event.getDistance() * 0.8F);
             return;
         }

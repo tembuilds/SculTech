@@ -1265,12 +1265,16 @@ final class PhaseSixTests {
         helper.assertTrue(ores.equals(ORES), "ores: " + ores);
 
         var focusing = recipes.byType(Machines.FOCUSING.get());
-        equal(helper, focusing.size(), 2, "focusing recipes");
+        equal(helper, focusing.size(), 3, "focusing recipes");
         for (var holder : focusing) {
             FocusingRecipe.STREAM_CODEC.encode(wire, holder.value());
             FocusingRecipe read = FocusingRecipe.STREAM_CODEC.decode(wire);
-            boolean canister = read.result().create().is(dev.scultech.silt.Silt.CANISTER.get());
-            helper.assertTrue((canister || read.result().create().is(Components.STAR_CORE.get())) && read.ticks() == (canister ? 750 : 1_500) && read.energyPerTick() == 2_000, "focusing: " + read);
+            int ticks = switch (BuiltInRegistries.ITEM.getKey(read.result().create().getItem()).getPath()) {
+                case "nanobot_canister", "living_circuit" -> 750;
+                case "star_core" -> 1_500;
+                default -> -1;
+            };
+            helper.assertTrue(read.ticks() == ticks && read.energyPerTick() == 2_000, "focusing: " + read);
         }
         empty.accept(wire);
         for (Item item : new Item[] {Components.CINDERSTEEL_PLATE.get(), Components.FLUX_CORE.get(), Items.NETHER_STAR}) {

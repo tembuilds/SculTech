@@ -57,8 +57,8 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 /** Recipes, drops, tags and advancements: the files, asked through the game. */
 final class DataTests {
     private static final String[] BLOCKS = {"thermal_dynamo", "flux_conduit", "die_press", "gantry_pad", "gantry_arm", "incubation_cradle", "item_pipe", "fluid_pipe", "sculk_coil", "sculk_researcher",
-            "symbiote_generator", "laser_focuser", "ichor_geode", "core_drill", "ichor_tank", "fluid_tank"};
-    private static final String[] ADVANCEMENTS = {"root", "some_assembly_required", "riveted", "it_shrieked_back", "second_skin", "it_will_not_share", "murmuration", "grain_by_grain"};
+            "symbiote_generator", "laser_focuser", "ichor_geode", "core_drill", "ichor_tank", "fluid_tank", "fusion_heart", "fusion_casing", "flux_injector", "ichor_injector"};
+    private static final String[] ADVANCEMENTS = {"root", "some_assembly_required", "riveted", "it_shrieked_back", "second_skin", "it_will_not_share", "murmuration", "grain_by_grain", "concord"};
 
     /** Name, count, three rows; every letter is what a player would put there. */
     private record Craft(String name, int count, String rows) {}
@@ -78,7 +78,8 @@ final class DataTests {
             new Craft("layered_wafer", 2, ".x. LYL ..."), new Craft("silt_core", 1, "vuv OHO vuv"), new Craft("nanobot_fabricator", 1, "qHq VJV YYY"), new Craft("nano_multitool", 1, "iu2 90! ?.."), new Craft("nano_combat", 1, "iu1 3.. ..."),
             new Craft("adaptive_plating", 1, "iuu YY. ..."), new Craft("swarm", 1, "izq q.. ..."), new Craft("reconstruction", 1, "iz4 ... ..."), new Craft("spare_swarm", 1, "izz ... ..."),
             new Craft("ground_slam", 1, "iss 5.. ..."), new Craft("bulwark", 1, "iXX 3.. ..."), new Craft("sonic_burst", 1, "iVM W.. ..."), new Craft("stasis_pulse", 1, "iq6 a.. ..."),
-            new Craft("dust_form", 1, "iz7 7.. ..."), new Craft("mirror_swarm", 1, "izq 8.. ..."));
+            new Craft("dust_form", 1, "iz7 7.. ..."), new Craft("mirror_swarm", 1, "izq 8.. ..."),
+            new Craft("seam_core", 1, "#v# TOT #v#"), new Craft("fusion_casing", 4, ".M. XYX .M."), new Craft("fusion_heart", 1, "qHq .&T YYY"), new Craft("flux_injector", 1, ".Y. cVc .Y."), new Craft("ichor_injector", 1, ".T. M%M B.B"));
 
     static void add(Tests tests) {
         tests.test("data_fresh_player_has_nothing", 20, helper -> {
@@ -177,6 +178,9 @@ final class DataTests {
             case '6' -> Items.CLOCK;
             case '7' -> Items.PHANTOM_MEMBRANE;
             case '8' -> Items.ARMOR_STAND;
+            case '#' -> item("living_circuit");
+            case '&' -> item("incubation_cradle");
+            case '%' -> item("ichor_tank");
             default -> Items.AIR;
         });
     }
@@ -484,7 +488,8 @@ private static void make(GameTestHelper helper, Map<Item, Integer> bag, String n
                 {"scultech:servo", "gantry_pad", "gantry_arm", "rivet_suit"}, {"minecraft:amethyst_shard", "biopsy_probe"}, {"scultech:biopsy_probe", "incubation_cradle"},
                 {"minecraft:netherite_scrap", "layered_cindersteel"}, {"minecraft:echo_shard", "homing_chip", "ichor_geode", "lattice_crystal"},
                 {"scultech:cindersteel_plate", "thruster", "cutter_emitter", "core_drill", "starling_suit"}, {"scultech:cutter_emitter", "laser_focuser"}, {"scultech:lattice_crystal", "layered_wafer"},
-                {"scultech:nano_wafer", "silt_core", "nanobot_fabricator", "nano_multitool", "nano_combat", "adaptive_plating"}, {"scultech:nanobot_canister", "swarm", "reconstruction", "spare_swarm", "dust_form", "mirror_swarm"}, {"scultech:blank_module", "ground_slam", "bulwark", "sonic_burst", "stasis_pulse"}};
+                {"scultech:nano_wafer", "silt_core", "nanobot_fabricator", "nano_multitool", "nano_combat", "adaptive_plating"}, {"scultech:nanobot_canister", "swarm", "reconstruction", "spare_swarm", "dust_form", "mirror_swarm"}, {"scultech:blank_module", "ground_slam", "bulwark", "sonic_burst", "stasis_pulse"},
+                {"scultech:silt_core", "fusion_heart", "fusion_casing", "flux_injector", "ichor_injector"}, {"scultech:living_circuit", "seam_core"}};
         for (String[] step : steps) {
             for (int i = 1; i < step.length; i++) helper.assertFalse(knows(player, step[i]), step[i] + " known before " + step[0]);
             player.getInventory().add(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(step[0]))));

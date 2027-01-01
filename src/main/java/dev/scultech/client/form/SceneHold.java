@@ -55,7 +55,7 @@ final class SceneHold {
     static void beforeTick(PlayerTickEvent.Pre event) {
         if (!(event.getEntity() instanceof LocalPlayer player)) return;
         Scene scene = clamping(player);
-        lie(player, scene != null && scene.type().surgical());
+        held(player, scene != null && scene.type().surgical(), scene != null && scene.type().lies());
         if (scene == null) {
             if (player.input instanceof Clamped) player.input = new KeyboardInput(Minecraft.getInstance().options);
             return;
@@ -69,14 +69,14 @@ final class SceneHold {
         player.setDeltaMovement(flat.x, fall, flat.z);
     }
 
-    private static boolean lying;
+    private static boolean held;
 
     /** The client decides the pose of its own player, so it has to be told as well. */
-    private static void lie(LocalPlayer player, boolean lies) {
-        if (lies == lying) return;
-        lying = lies;
+    private static void held(LocalPlayer player, boolean now, boolean lies) {
+        if (now == held) return;
+        held = now;
         player.setForcedPose(lies ? Pose.SLEEPING : null);
-        if (lies) player.sendOverlayMessage(Component.translatable("message.scultech.fabricator.stop", Component.keybind("key.sneak")));
+        if (now) player.sendOverlayMessage(Component.translatable("message.scultech.fabricator.stop", Component.keybind("key.sneak")));
     }
 
     /** After the tick, so that the old angles are kept and the turn is drawn smoothly. Also turns the bodies of other held players. */

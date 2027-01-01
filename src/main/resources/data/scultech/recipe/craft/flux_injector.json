@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [" Y ", "FVF", " Y "],
+  "key": { "Y": "scultech:cindersteel_plate", "F": "scultech:flux_core", "V": "scultech:thruster" },
+  "result": { "id": "scultech:flux_injector", "count": 1 }
+}

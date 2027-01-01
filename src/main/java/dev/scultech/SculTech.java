@@ -14,6 +14,7 @@ import dev.scultech.registry.ModAttachments;
 import dev.scultech.registry.ModComponents;
 import dev.scultech.registry.ModTab;
 import dev.scultech.research.Researcher;
+import dev.scultech.fusion.Chamber;
 import dev.scultech.silt.Silt;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -34,6 +35,7 @@ public class SculTech {
         Components.register(modBus);
         Gantry.register(modBus);
         Silt.register(modBus);
+        Chamber.register(modBus);
         Cradle.register(modBus);
         Researcher.register(modBus);
         CreativeSources.register(modBus);

@@ -64,7 +64,7 @@ public final class Tests {
 
     static {
         List.<Consumer<Tests>>of(FormTests::add, GantryTests::add, MachineTests::add, CradleTests::add, ResearchTests::add, ModelTests::add, AbilityTests::add, RepulsorTests::add, ModuleTests::add, AbilityCardTests::add, StarlingTests::add, StarlingFlightTests::add, UpgradeTests::add, StrandTests::add, GrapplerTests::add, DataTests::add, PeaceTests::add,
-                        ComponentTests::add, CreativeTests::add, GuideTests::add, FlowTests::add, FlowRateTests::add, SculkCoilTests::add, SiltTests::add, SiltSuitTests::add, SiltModuleTests::add, SiltCostTests::add, ScultechTests::add, ScultechAbilityTests::add, NodeTests::add, NodeMenuTests::add,
+                        ComponentTests::add, CreativeTests::add, GuideTests::add, FlowTests::add, FlowRateTests::add, SculkCoilTests::add, SiltTests::add, SiltSuitTests::add, SiltModuleTests::add, SiltCostTests::add, FusionTests::add, ScultechTests::add, ScultechAbilityTests::add, NodeTests::add, NodeMenuTests::add,
                         PipeTests::add, IchorTests::add, PhaseSixTests::add, HarvesterTests::add, ExtractionTests::add,
                         FlowAttackTests::add, PipesAttackTests::add, ServerAttackTests::add, ClientAttackTests::add)
                 .forEach(suite -> suite.accept(TESTS));

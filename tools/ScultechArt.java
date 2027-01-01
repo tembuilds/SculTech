@@ -17,7 +17,7 @@ public final class ScultechArt {
     static final int GLOW = Logo.GLOW, DIM = Logo.GLOW_DIM, WHITE = 0xE8FFFF;
 
     static final int SIZE = ScultechShape.TEXTURE_SIZE * SiltSuitArt.S;
-    static final BufferedImage base = image(), paint = image(), trim = image(), lamp = image(), glow = image(), vein = image(), seam = image(), spread = image();
+    static final BufferedImage base = image(), paint = image(), trim = image(), lamp = image(), glow = image(), vein = image(), seam = image(), spread = image(), wire = image(), flash = image();
     /** A beat of the heart on its way through the veins. */
     static final BufferedImage[] wave = new BufferedImage[ScultechBody.WAVES];
 
@@ -31,8 +31,8 @@ public final class ScultechArt {
             double ox = b.tilt() == null ? 0 : b.tilt().px(), oy = b.tilt() == null ? 0 : b.tilt().py(), oz = b.tilt() == null ? 0 : b.tilt().pz();
             SiltSuitArt.faces(b, (px, py, x, y, z, nx, ny, nz, edge) -> pixel(b, px, py, x + ox, y + oy, z + oz, nx, ny, nz, edge));
         }
-        String[] names = {"", "_paint", "_trim", "_lamp", "_glow", "_vein", "_seam", "_spread"};
-        BufferedImage[] all = {base, paint, trim, lamp, glow, vein, seam, spread};
+        String[] names = {"", "_paint", "_trim", "_lamp", "_glow", "_vein", "_seam", "_spread", "_wire", "_flash"};
+        BufferedImage[] all = {base, paint, trim, lamp, glow, vein, seam, spread, wire, flash};
         for (int i = 0; i < all.length; i++) ArtMaker.save(all[i], "entity/scultech/suit" + names[i]);
         for (int i = 0; i < wave.length; i++) ArtMaker.save(wave[i], "entity/scultech/suit_wave" + i);
         item();
@@ -46,6 +46,9 @@ public final class ScultechArt {
         boolean right = piece == Piece.RIGHT_ARM || piece == Piece.RIGHT_LEG || trunk && off < 0;
         int row = row(y);
         float reach = ScultechShape.reach(piece, (float) y);
+        // For the hologram in the chamber.
+        flash.setRGB(px, py, -1);
+        if (edge && box.kind() != Kind.UNDER) wire.setRGB(px, py, -1);
 
         if (box.kind() == Kind.UNDER) {
             double value = 0.35 + 0.25 * (ArtMaker.hash((int) Math.floor(x * 2) + 31 * (int) Math.floor(z * 2), row, 500) - 0.5);

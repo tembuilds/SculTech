@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [" M ", "XYX", " M "],
+  "key": { "M": "scultech:resonant_membrane", "X": "scultech:composite_plate", "Y": "scultech:cindersteel_plate" },
+  "result": { "id": "scultech:fusion_casing", "count": 4 }
+}

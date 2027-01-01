@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,look=loose": {"model": "scultech:block/ichor_injector"},
+    "facing=east,look=loose": {"model": "scultech:block/ichor_injector", "y": 90},
+    "facing=south,look=loose": {"model": "scultech:block/ichor_injector", "y": 180},
+    "facing=west,look=loose": {"model": "scultech:block/ichor_injector", "y": 270},
+    "facing=north,look=tech": {"model": "scultech:block/ichor_injector_on"},
+    "facing=east,look=tech": {"model": "scultech:block/ichor_injector_on", "y": 90},
+    "facing=south,look=tech": {"model": "scultech:block/ichor_injector_on", "y": 180},
+    "facing=west,look=tech": {"model": "scultech:block/ichor_injector_on", "y": 270},
+    "facing=north,look=sculk": {"model": "scultech:block/ichor_injector_on"},
+    "facing=east,look=sculk": {"model": "scultech:block/ichor_injector_on", "y": 90},
+    "facing=south,look=sculk": {"model": "scultech:block/ichor_injector_on", "y": 180},
+    "facing=west,look=sculk": {"model": "scultech:block/ichor_injector_on", "y": 270},
+    "facing=north,look=seam": {"model": "scultech:block/ichor_injector_on"},
+    "facing=east,look=seam": {"model": "scultech:block/ichor_injector_on", "y": 90},
+    "facing=south,look=seam": {"model": "scultech:block/ichor_injector_on", "y": 180},
+    "facing=west,look=seam": {"model": "scultech:block/ichor_injector_on", "y": 270}
+  }
+}

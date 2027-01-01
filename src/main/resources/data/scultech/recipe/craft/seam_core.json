@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["CNC", "TST", "CNC"],
+  "key": { "C": "scultech:living_circuit", "N": "#c:ingots/netherite", "T": "minecraft:sculk_catalyst", "S": "scultech:star_core" },
+  "result": { "id": "scultech:seam_core", "count": 1 }
+}

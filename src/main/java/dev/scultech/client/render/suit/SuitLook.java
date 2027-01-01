@@ -3,6 +3,8 @@ package dev.scultech.client.render.suit;
 import dev.scultech.client.render.FormRenderers;
 import dev.scultech.client.render.rivet.RivetMotion;
 import dev.scultech.client.render.rivet.RivetShape;
+import dev.scultech.client.render.scultech.ScultechPlates;
+import dev.scultech.client.render.scultech.ScultechShape;
 import dev.scultech.client.render.silt.SiltPlates;
 import dev.scultech.client.render.silt.SiltShape;
 import dev.scultech.client.render.starling.StarlingShape;
@@ -18,6 +20,7 @@ public final class SuitLook {
     public static final SuitLook RIVET = new SuitLook(FormType.RIVET, RivetShape.Piece.ALL, RivetShape.BOXES, () -> FormRenderers.RIVET.plates());
     public static final SuitLook STARLING = new SuitLook(FormType.STARLING, StarlingShape.Piece.ALL, StarlingShape.BOXES, () -> FormRenderers.STARLING.plates());
     public static final SuitLook SILT = new SuitLook(FormType.SILT, SiltShape.Piece.ALL, SiltShape.BOXES, SiltPlates::get);
+    public static final SuitLook SCULTECH = new SuitLook(FormType.SCULTECH, SiltShape.Piece.ALL, ScultechShape.worn(false), ScultechPlates::get);
 
     public final FormType suit;
     /** All of them, for the hologram, the docked suit and the worn one. */
@@ -38,6 +41,7 @@ public final class SuitLook {
         return switch (suit) {
             case STARLING -> STARLING;
             case SILT -> SILT;
+            case SCULTECH -> SCULTECH;
             default -> RIVET;
         };
     }

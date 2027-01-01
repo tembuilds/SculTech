@@ -91,6 +91,8 @@ public final class ModConfig {
 
         // The SculTech suit.
         public ModConfigSpec.IntValue scultechEnergy, scultechReserve, scultechDeploy, scultechHit, scultechSolar;
+        public ModConfigSpec.IntValue fusionPower, fusionIchor, fusionAgainCost, fusionInput, fusionCharge, fusionSeconds, fusionSwing, fusionLost;
+        public ModConfigSpec.DoubleValue fusionRange, fusionClose, fusionNear, fusionRecover, fusionLoss, fusionHeavyLoss;
         public ModConfigSpec.DoubleValue scultechHeal;
         public ModConfigSpec.DoubleValue scultechBlade, scultechCharge, scultechRefill, scultechKill, scultechTendrilRange, scultechTendrilPull, scultechTendrilHold, scultechTendrilCooldown,
                 scultechBlastDamage, scultechBlastRange, scultechBlastCharge, scultechBlastCooldown, scultechInfestTouch, crossfireRange, crossfireSeconds, crossfireDamage, crossfireCooldown,
@@ -437,6 +439,20 @@ public final class ModConfig {
             confluenceSeconds = number(b, "confluenceSeconds", "Confluence: seconds it pulls before it bursts.", 2.5, 0.5, 60.0);
             confluenceDamage = number(b, "confluenceDamage", "Confluence: damage of the burst.", 60.0, 0.0, 10_000.0);
             confluenceCooldown = number(b, "confluenceCooldown", "Confluence: seconds until the next one.", 180.0, 0.0, 86_400.0);
+            fusionPower = whole(b, "fusionPower", "FE for fusing the suit. The chamber holds 32,000,000.", 30_000_000, 0, 32_000_000);
+            fusionIchor = whole(b, "fusionIchor", "mB of ichor for fusing the suit, and what the chamber holds.", 16_000, 0, 1_000_000);
+            fusionAgainCost = whole(b, "fusionAgainCost", "FE for putting a suit that was taken out into somebody.", 500_000, 0, 32_000_000);
+            fusionInput = whole(b, "fusionInput", "FE per tick the fusion chamber takes from cables.", 40_000, 1, 32_000_000);
+            fusionCharge = whole(b, "fusionCharge", "FE per tick the fusion chamber charges a suit with.", 10_000, 1, 32_000_000);
+            fusionRange = number(b, "fusionRange", "How far from it the fusion chamber still charges you, in blocks.", 6.0, 0.0, 32.0);
+            fusionSeconds = whole(b, "fusionSeconds", "Seconds a fusion takes at full speed.", 60, 5, 3_600);
+            fusionSwing = whole(b, "fusionSwing", "Percent by which the pressure behind the valves changes.", 35, 0, 90);
+            fusionClose = number(b, "fusionClose", "Percent the flows may be apart at full speed.", 8.0, 0.0, 100.0);
+            fusionNear = number(b, "fusionNear", "Percent the flows may be apart at half speed.", 20.0, 0.0, 100.0);
+            fusionRecover = number(b, "fusionRecover", "Percent of stability that comes back per second at full speed.", 6.0, 0.0, 100.0);
+            fusionLoss = number(b, "fusionLoss", "Percent of stability lost per second at half speed.", 2.0, 0.0, 100.0);
+            fusionHeavyLoss = number(b, "fusionHeavyLoss", "Percent of stability lost per second when the flows are further apart.", 8.0, 0.0, 100.0);
+            fusionLost = whole(b, "fusionLost", "Percent of the FE and ichor used so far that a failed fusion costs.", 50, 0, 100);
         }
 
         private void silt(ModConfigSpec.Builder b) {

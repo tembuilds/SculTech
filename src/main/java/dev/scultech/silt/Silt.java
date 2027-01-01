@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import dev.scultech.SculTech;
 import dev.scultech.form.FormType;
 import dev.scultech.form.SuitData;
+import dev.scultech.fusion.HeartBlockEntity;
 import dev.scultech.registry.ModComponents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -34,7 +35,7 @@ public final class Silt {
     public static final DeferredBlock<FabricatorBlock> FABRICATOR = BLOCKS.registerBlock("nanobot_fabricator", FabricatorBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4F, 8F).sound(BlockSoundSets.COPPER).requiresCorrectToolForDrops()
                     .noOcclusion().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> new int[] {0, 5, 12}[state.getValue(FabricatorBlock.LIGHT)]));
-    public static final DeferredItem<FabricatorItem> FABRICATOR_ITEM = ITEMS.registerItem("nanobot_fabricator", properties -> new FabricatorItem(FABRICATOR.get(), properties),
+    public static final DeferredItem<FabricatorItem> FABRICATOR_ITEM = ITEMS.registerItem("nanobot_fabricator", properties -> new FabricatorItem(FABRICATOR.get(), FabricatorBlockEntity.CAPACITY, properties),
             () -> new Item.Properties().useBlockDescriptionPrefix());
 
     public static final DeferredItem<Item> CORE = ITEMS.registerSimpleItem("silt_core", properties -> properties.fireResistant());
@@ -47,9 +48,9 @@ public final class Silt {
     public static final DeferredItem<SculTechItem> SCULTECH = ITEMS.registerItem("scultech_suit", SculTechItem::new,
             () -> new Item.Properties().stacksTo(1).fireResistant().component(ModComponents.SUIT, SuitData.core(FormType.SCULTECH)));
 
-    /** FE that a fabricator taken up as an item still holds. */
+    /** FE that a fabricator or the heart of a chamber still holds, taken up as an item. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED = ModComponents.TYPES.registerComponentType("stored_energy",
-            b -> b.persistent(Codec.intRange(0, FabricatorBlockEntity.CAPACITY)).networkSynchronized(ByteBufCodecs.VAR_INT));
+            b -> b.persistent(Codec.intRange(0, HeartBlockEntity.CAPACITY)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FabricatorBlockEntity>> FABRICATOR_ENTITY = BLOCK_ENTITIES.register("nanobot_fabricator",
             () -> new BlockEntityType<>(FabricatorBlockEntity::new, FABRICATOR.get()));

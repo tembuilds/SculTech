@@ -7,6 +7,7 @@ Design: `docs/PHASE10_DESIGN.md`. Package `silt` (table, items, menu), `form/Imp
 - The implant is an attachment (`ModAttachments.implant`), an item stack with `SuitData`. It is not synced: clients know `Host.NANITES` from `FormState`, the screen gets the
   stack through a hidden slot (`FabricatorMenu.SHOWN`), and the colours of the grains come with `FabricatorBlockEntity.View`.
 - Nothing changes hands before the last tick of IMPLANT and EXTRACT. Whatever ends the scene earlier ends in `Implanting.interrupted`.
+- `ImplantStation` and `StationMenu` hold what the fabricator shares with the fusion chamber (scultech.md): the implant inside, stepping in and out, charging, modules, colours. `ImplantTable` is what the scenes ask.
 - Saving in the last tick: the side that gives is written last. A crash can leave a second implant, `FabricatorBlockEntity.dropCopy` throws the one in the table away.
 - The grains are always slate and only their lights take the colour of the implant: painted red it looked like blood.
 - Lying is a forced pose, not vanilla sleep: no spawn point, no skipped night. The server forces it in `Implanting.tick`, the client of that player in `SceneHold.lie`.

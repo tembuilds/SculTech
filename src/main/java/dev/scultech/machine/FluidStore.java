@@ -42,7 +42,7 @@ public class FluidStore extends FluidStacksResourceHandler {
     }
 
     /** For the machine it belongs to, outside of transactions. */
-    void use(int amount) {
+    public void use(int amount) {
         if (amount > 0) set(stack().copyWithAmount(amount() - amount));
     }
 

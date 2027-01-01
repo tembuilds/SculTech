@@ -8,6 +8,7 @@ import dev.scultech.form.Genome;
 import dev.scultech.form.Strain;
 import dev.scultech.form.SuitData;
 import dev.scultech.form.SymbioteData;
+import dev.scultech.fusion.Chamber;
 import dev.scultech.gantry.Gantry;
 import dev.scultech.guide.Guide;
 import dev.scultech.logistics.NodeThings;
@@ -76,6 +77,11 @@ public final class ModTab {
         output.accept(Silt.CORE);
         output.accept(Silt.FABRICATOR_ITEM);
         output.accept(Gantry.sample(FormType.SILT));
+        output.accept(Chamber.LIVING_CIRCUIT);
+        output.accept(Chamber.SEAM_CORE);
+        output.accept(Chamber.HEART);
+        output.accept(Chamber.CASING);
+        output.accept(Chamber.FLUX_INJECTOR);
         output.accept(Gantry.sample(FormType.SCULTECH));
         output.accept(Components.BLANK_MODULE);
         Gantry.MODULES.values().forEach(output::accept);
@@ -102,6 +108,7 @@ public final class ModTab {
         output.accept(Machines.SPAWNER_HARVESTER);
         output.accept(Machines.ICHOR_GEODE);
         output.accept(Machines.ICHOR_TANK);
+        output.accept(Chamber.ICHOR_INJECTOR);
         output.accept(Ichor.BUCKET);
         output.accept(CreativeSources.ICHOR);
     }

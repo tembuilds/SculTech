@@ -373,7 +373,26 @@ public abstract class SuitScreen<T extends AbstractContainerMenu & SuitMenu> ext
         for (int i = 1; i < 10; i++) graphics.fill(ex + i * ENERGY_W / 10, ey + (i == 5 ? 0 : 3), ex + i * ENERGY_W / 10 + 1, ey + ENERGY_H, 0x90000000);
     }
 
-    private void monitor(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
+    /** A row of the first tab: the slot of a part, its name, and how many of them are there. */
+    protected final void row(GuiGraphicsExtractor graphics, int left, int top, Component name, int have, int count, boolean needed) {
+        graphics.fill(left - 1, top - 1, left + 17, top + 17, 0xFF0C0E11);
+        graphics.outline(left - 1, top - 1, 18, 18, 0xFF4A525E);
+        graphics.text(font, name, left + 20, needed ? top : top + 4, !needed ? DULL : have >= count ? AMBER : LIGHT, false);
+        if (needed) graphics.text(font, have + "/" + count, left + 20, top + 9, have >= count ? AMBER : RED, false);
+    }
+
+    /** How much of a price is there. */
+    protected final void share(GuiGraphicsExtractor graphics, int left, int top, Component name, float share, int dark, int bright) {
+        graphics.text(font, name, left, top, LIGHT, false);
+        Component percent = Component.literal((int) (share * 100F) + " %");
+        graphics.text(font, percent, left + PANEL_W - font.width(percent), top, share >= 1F ? bright : RED, false);
+        graphics.fill(left, top + 11, left + PANEL_W, top + 16, 0xFF0C0E11);
+        int filled = Math.round(share * PANEL_W);
+        graphics.fill(left, top + 11, left + filled, top + 16, dark);
+        graphics.fill(left, top + 11, left + filled, top + 12, bright);
+    }
+
+    protected void monitor(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
         SuitData suit = menu.suit();
         float turn = Hologram.turn();
         Hologram.Look look = new Hologram.Look(SuitLook.of(menu.kind()), suit == null ? -1 : suit.sections(), progress(), shown, suit == null ? List.of() : suit.modules(),

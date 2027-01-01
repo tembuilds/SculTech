@@ -5,6 +5,7 @@ import dev.scultech.client.ability.AbilityClient;
 import dev.scultech.client.ability.BroodRenderer;
 import dev.scultech.client.cradle.CradleClient;
 import dev.scultech.client.gantry.GantryClient;
+import dev.scultech.client.fusion.ChamberClient;
 import dev.scultech.client.silt.SiltClient;
 import dev.scultech.client.guide.GuideClient;
 import dev.scultech.client.hud.HudClient;
@@ -54,6 +55,7 @@ public final class SculTechClient {
         modBus.addListener(SculTechClient::addLayers);
         GantryClient.register(modBus);
         SiltClient.register(modBus);
+        ChamberClient.register(modBus);
         MachinesClient.register(modBus);
         CradleClient.register(modBus);
         ResearcherClient.register(modBus);

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [{ "items": "scultech:living_circuit" }] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": "scultech:craft/seam_core" } }
+  },
+  "requirements": [["has_the_recipe", "has_material"]],
+  "rewards": { "recipes": ["scultech:craft/seam_core"] }
+}

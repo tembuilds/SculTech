@@ -11,14 +11,17 @@ import net.minecraft.world.level.block.Block;
 
 /** Says what FE it still holds. */
 public final class FabricatorItem extends BlockItem {
-    FabricatorItem(Block block, Properties properties) {
+    private final int capacity;
+
+    public FabricatorItem(Block block, int capacity, Properties properties) {
         super(block, properties);
+        this.capacity = capacity;
     }
 
     @SuppressWarnings("deprecation") // still the simplest hook for one item
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         int stored = stack.getOrDefault(Silt.STORED, 0);
-        if (stored > 0) out.accept(Component.translatable("tooltip.scultech.rivet_suit.energy", String.format("%,d", stored), String.format("%,d", FabricatorBlockEntity.CAPACITY)).withStyle(ChatFormatting.GRAY));
+        if (stored > 0) out.accept(Component.translatable("tooltip.scultech.rivet_suit.energy", String.format("%,d", stored), String.format("%,d", capacity)).withStyle(ChatFormatting.GRAY));
     }
 }

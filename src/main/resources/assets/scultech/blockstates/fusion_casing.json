@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,look=loose": {"model": "scultech:block/fusion_casing_loose"},
+    "facing=east,look=loose": {"model": "scultech:block/fusion_casing_loose", "y": 90},
+    "facing=south,look=loose": {"model": "scultech:block/fusion_casing_loose", "y": 180},
+    "facing=west,look=loose": {"model": "scultech:block/fusion_casing_loose", "y": 270},
+    "facing=north,look=tech": {"model": "scultech:block/fusion_casing_tech"},
+    "facing=east,look=tech": {"model": "scultech:block/fusion_casing_tech", "y": 90},
+    "facing=south,look=tech": {"model": "scultech:block/fusion_casing_tech", "y": 180},
+    "facing=west,look=tech": {"model": "scultech:block/fusion_casing_tech", "y": 270},
+    "facing=north,look=sculk": {"model": "scultech:block/fusion_casing_sculk"},
+    "facing=east,look=sculk": {"model": "scultech:block/fusion_casing_sculk", "y": 90},
+    "facing=south,look=sculk": {"model": "scultech:block/fusion_casing_sculk", "y": 180},
+    "facing=west,look=sculk": {"model": "scultech:block/fusion_casing_sculk", "y": 270},
+    "facing=north,look=seam": {"model": "scultech:block/fusion_casing_seam"},
+    "facing=east,look=seam": {"model": "scultech:block/fusion_casing_seam", "y": 90},
+    "facing=south,look=seam": {"model": "scultech:block/fusion_casing_seam", "y": 180},
+    "facing=west,look=seam": {"model": "scultech:block/fusion_casing_seam", "y": 270}
+  }
+}

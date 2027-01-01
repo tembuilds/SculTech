@@ -4,8 +4,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-/** What the form code needs from a nanobot fabricator. Implemented by its block entity. */
+/** What the form code needs from a nanobot fabricator or a fusion chamber. Implemented by their block entities. */
 public interface ImplantTable {
+    /** The suit it is made for. */
+    FormType kind();
+
+    /** What its messages begin with. */
+    String key();
+
     /** An implant that was taken out lies in it, so nothing has to be made. */
     boolean holdsImplant();
 
@@ -27,10 +33,10 @@ public interface ImplantTable {
     /** To disk, at once. */
     void save();
 
-    /** Still there, both halves. */
+    /** Still there, all of it. */
     boolean intact();
 
-    /** Where the player's head rests, and which way they look when they look at their feet. */
+    /** Where the player's head rests, or where they stand, and which way they look when they look at their feet. */
     Vec3 anchor();
 
     float yaw();

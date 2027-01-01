@@ -576,9 +576,9 @@ Tested = by the automatic tests, by scripts that play the real game, or both.
 
 # Update 10, phase 3: look of the SculTech suit
 
-Creative only so far, it has no recipe yet. Take the SculTech Suit from the SculTech tab and right-click with it: it moves into you.
+In survival the Fusion Chamber makes it (phase 5). To look at it in creative, take the SculTech Suit from the SculTech tab and right-click with it: it moves into you.
 
-Painted, until its chamber exists: `/give @s scultech:scultech_suit[dyed_color=11546912,scultech:suit={kind:"scultech",energy:8000000}]`
+Painted: `/give @s scultech:scultech_suit[dyed_color=11546912,scultech:suit={kind:"scultech",energy:8000000}]`
 
 ## Deploying
 - [ ] Hold G: sculk grows over your left side while plates lock onto the right. They meet in the middle and fuse with a flash and one sound.
@@ -624,3 +624,28 @@ In survival, with `/summon husk ~ ~ ~8` to try them on. R is the tech arm, V the
 - [ ] The charge comes back slowly and with every kill. After death it is 0.
 - [ ] Night vision, and wardens, shriekers and sensors ignore you, also with the suit inside you.
 - [ ] A second player sees arms, tendrils, beam and both fusion abilities.
+
+# Update 10, phase 5: fusion chamber
+
+Blocks and parts are in the SculTech tab. Creative sources of energy and ichor fill it quickly.
+
+## Building
+- [ ] Place the Fusion Heart: an outline shows all missing blocks, casings, the Flux Injector and the Ichor Injector each in their place. A wrong block there turns red.
+- [ ] The last block: the chamber wakes up, one half tech, the other sculk. Break one: it goes back to single blocks and nothing is lost.
+- [ ] Conduits or cables fill the Flux Injector, pipes the Ichor Injector, item pipes the Heart. Break the Heart: everything in it drops.
+- [ ] Each block, Living Circuit and Seam Core has a recipe, a guide page and JEI entries. JEI shows what the chamber needs.
+
+## Fusing
+- [ ] A Howler, a Brood and a Grappler without one of their last upgrades, or a SILT that still lives in you, are refused.
+- [ ] Press Fuse: two valves. Mouse, wheel, and W/S with the arrow keys move them. In balance it is fast, apart the stability falls.
+- [ ] Close the screen: it pauses and goes on when you come back. Save and quit in the middle: the same.
+- [ ] Let it fail: part of the FE and ichor is gone, symbiotes, SILT and parts are all still there.
+- [ ] Finish it: both halves meet, one big pulse, and the suit stands in the chamber. The SILT's modules drop, its FE are in the suit.
+- [ ] Two players, one valve each.
+
+## The suit in the chamber
+- [ ] Step in: the suit closes around you. The first time is free, later it costs FE. Take it out the same way.
+- [ ] Modules and colours go in on the other two pages, with the hologram beside them.
+- [ ] Close to the chamber the suit in you charges.
+- [ ] Leave, die or go through a portal during each scene: the suit is in exactly one place.
+- [ ] *Concord* comes with the first suit that moves into you.
