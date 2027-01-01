@@ -59,7 +59,7 @@ The old forms keep their specialities: climbing and building (Grappler), stealth
 |---|---|---|---|---|---|
 | **Beam** | Tech | Hold R | Laser, 12 damage every half second, 20 after 2 s on one target. Overheats after 7 s | 600 FE/t | 3 s after overheating |
 | **Nanoforge** | Tech | None, with an empty hand | Hit: blade, 12 damage. Mine: the right tool. Hold use: shield | 200 FE per use | - |
-| **Thrusters** | Tech | Jump twice. Boost: hold Jump while flying | Hover 9, fly 30, boost 54 blocks/s | 160 / 320 / 1,000 FE/t | - |
+| **Thrusters** | Tech | As on the other suits: Jump twice. Boost: press Sprint again while flying, and hold it | Full flight, see below | 160 / 320 / 1,000 FE/t | - |
 | **Tendril** | Sculk | Tap V | Pulls in an enemy of up to 80 max health and holds it 1.5 s. Anything heavier, or a block, pulls you. 32 blocks | 10 charge | 0.8 s |
 | **Sonic Blast** | Sculk | Hold V for 0.6 s, let go | 16 damage through armour, 32 blocks | 30 charge | 3 s |
 | **Infest** | Sculk | None | Monsters that the sculk arm touched in the last 5 s rise again when they die and fight for you. 3 at once, 30 s | 15 charge each | - |
@@ -71,6 +71,19 @@ The old forms keep their specialities: climbing and building (Grappler), stealth
 - **Players** take 0.6 times the damage, as with all abilities. Teams and the PvP rule count.
 - **Passive:** night vision in the dark, no fall damage with power, 1 block step. Wardens, shriekers and sensors take you for their own, also while the suit is off. Warden darkness does not touch you.
 - **Left out:** the sense of the symbiotes and the ability cards. Both would need a third key.
+
+**Flight:** the suit flies fully from the moment you have it, without any module.
+
+| | Keys | Speed |
+|---|---|---|
+| Start, also out of a fall | Jump twice | - |
+| Hover | Walk keys, Jump up, Sneak down | 9 blocks/s |
+| Fly | Sprint and forward, you go where you look | 30 blocks/s |
+| Boost | Sprint again, hold | 54 blocks/s |
+| Stop | Land, or Jump twice | - |
+
+- Every ability works in the air. A tendril to a block pulls you there, then you fly on. During Confluence you hover on the spot.
+- Without FE, or for 2 s after a sonic boom, you sink slowly and land unhurt, as with the other suits.
 
 **HUD:** one dial beside the hotbar, split like the chest. Left half tech: FE, and heat as a thin line. Right half sculk: charge. In the seam the two fusion cooldowns. It uses the same place as the other panels.
 
@@ -149,7 +162,7 @@ With both valves low nothing is lost, but it is slow. At 0% stability the fusion
 ## 6. Please decide
 1. **Is the SILT used up?** I recommend yes: it makes the suit the end of the tech path, and its modules come back to you. Otherwise the chamber takes a SILT Core and 4 Nanobot Canisters instead, for 4,000,000 FE less, and you keep your SILT.
 2. **Three symbiotes, used up?** I recommend yes, one for each sculk ability. The cheaper version takes only one fully grown symbiote of any strand.
-3. **Boost on Jump.** V boosts on the other suits, but here V is the sculk arm. I recommend holding Jump while flying.
+3. **Boost on Sprint.** V boosts on the other suits, but here V is the sculk arm. I recommend pressing Sprint a second time and holding it. Not Jump: that already means up, and twice means stop.
 
 ## 7. Upgrades, for phase 6
 **Modules that fit:** Focus Lens, Shock Plating, Cooling Vents, Servo Boosters, Reserve Cell, Solar Skin, Boring Gauntlet, Sealed Helmet, Ore Scanner (Sneak + R), Overdrive Thrusters, Quarry Lens, Reflex Beacon, Long Arm, Gyro Frame, Magnet Coil, Deflector, Adaptive Plating. Not the nanobot modules, they need a SILT, and not Strike Fins and Leap Jets.
@@ -180,6 +193,7 @@ Guide: a chapter of its own with a large turning model, and a place on the openi
 - **Implant:** the same attachment as the SILT's. `Implanting`, `ImplantTable` and `Deploying` move it, no second way in or out. Charge is a new field of `Vitals`; `Vitals.STREAM_CODEC` still has room, `FormState.STREAM_CODEC` does not (11 of 11): pack into the levels.
 - **Learned upgrades** are a `Growth` in the suit's own component, not a `Genome`: a new `Strain` would appear in research, cradles and samples.
 - **Keys:** the second key that goes down while the first is held makes it fusion. V acts when it comes up (tap) or after 0.6 s (hold). R starts the beam at once and gives it up when V follows.
+- **Flight:** `FormType.flies()` says yes, its own `Flyer` in the config (`flyer()` gives every unknown suit the numbers of the STARLING). `FlightControl.press` is called by V today: boost needs its own way in, from the raw sprint key as `GrappleControl.listen` reads jump, so that "toggle sprint" works too. `AbilityClient.key` sends both keys of a flying suit to laser and boost before it looks at a tendril: branch off earlier. Reeling has to pause `FlightControl.steer`. Tests: start from the ground and out of a fall, all three speeds and prices, each ability in the air, empty, relog in the air, dedicated server.
 - **Infest:** the creature itself comes back with a marker attachment and its targets replaced. Those with a brain instead of goals (piglins, hoglins, breeze) rise as a `Broodling`. Never saved, as the Brood's. Whom they may hurt: `Brood.mayHurt`. Tag `scultech:cannot_be_infested`.
 - **Reuse:** `Cutter` beam, `Howl` blast, `Grapple` and `Tendrils`, `Multitool`, `NanoCombat`, `Flight`, `Swarm` targets. Nano Multitool and Combat Kit count as built in.
 - **Seam:** one closed under layer over the whole body as in `SiltShape`, both halves above it at different heights. `flat_check.sh` and `skin_check.sh` for wide and slim.
